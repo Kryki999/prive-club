@@ -286,3 +286,14 @@ html.mpm-open, html.mpm-open body { overflow: hidden; }
 .mpm__hint { margin: 0; font: var(--t-small); font-size: 13.5px; line-height: 1.4; color: var(--ink-3); max-width: 46ch; transition: opacity .25s; }
 .mpm:has(.mp.is-zoom) .mpm__hint { display: none; }
 .mpm__x { top: 12px; margin-top: 0; }
+
+/* Telefon: mniejsze kropki, żeby nie zasłaniały sylwetki — obszar dotyku zostaje 44×44 px (niewidoczny przycisk wokół kropki) */
+@container bm (max-width: 760px) {
+.mpw .spot__b::before, .mpw .spot__b::after {width: 10px; height: 10px; }
+.mpw .spot__b::before {box-shadow: 0 0 0 2.5px #fff, 0 3px 10px rgba(117,31,94,.4); }
+.mpw .spot__b::after {border-width: 1.5px; }
+.mpw .spot.is-sel .spot__b::before {transform: scale(1.35); box-shadow: 0 0 0 2.5px #fff, 0 0 0 6px rgba(229,0,126,.2), 0 4px 12px rgba(229,0,126,.45); }
+.mpw .spot--f .spot__b::before, .mpw .spot--f .spot__b::after {width: 9px; height: 9px; }
+.mpw .mp__chips {gap: 5px; }
+.mpw .mp__chips .pill {height: 30px; padding: 0 10px; font-size: 12.5px; }
+}

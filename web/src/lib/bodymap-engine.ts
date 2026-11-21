@@ -50,10 +50,10 @@ const fromVB = ([x, y]) => S.model === "line" ? [x / 200, y / 520] : [0.5 + ((x 
 // punkty skalibrowane na zdjęciach z media/bodymap (ChatGPT, 11.2026); kalibracja w przeglądarce ma pierwszeństwo
 const BAKED = {
   kf: { czolo: [0.5, 0.045], oczy: [0.537, 0.077], policzki: [0.461, 0.099], nos: [0.5, 0.103], owal: [0.531, 0.133],
-        wlosy: [0.5, 0.028], twarz: [0.5, 0.075], szyja: [0.5, 0.158], dekolt: [0.5, 0.215], pachy: [0.37, 0.24], brzuch: [0.5, 0.36], dlonie: [0.705, 0.55], intymne: [0.5, 0.49], nogi: [0.418, 0.62] },
+        wlosy: [0.5, 0.022], twarz: [0.5, 0.093], szyja: [0.5, 0.158], dekolt: [0.5, 0.215], pachy: [0.37, 0.24], brzuch: [0.5, 0.36], dlonie: [0.705, 0.55], intymne: [0.5, 0.49], nogi: [0.418, 0.62] },
   kb: { wlosy: [0.5, 0.03], posladki: [0.5, 0.468], nogi: [0.41, 0.585] },
   mf: { czolo: [0.5, 0.042], oczy: [0.537, 0.072], policzki: [0.466, 0.095], nos: [0.5, 0.099], owal: [0.533, 0.13],
-        wlosy: [0.5, 0.022], twarz: [0.5, 0.075], szyja: [0.5, 0.162], klatka: [0.5, 0.235], pachy: [0.36, 0.255], brzuch: [0.5, 0.4], dlonie: [0.725, 0.56], intymne: [0.5, 0.53], nogi: [0.395, 0.68] },
+        wlosy: [0.5, 0.018], twarz: [0.5, 0.09], szyja: [0.5, 0.162], klatka: [0.5, 0.235], pachy: [0.36, 0.255], brzuch: [0.5, 0.4], dlonie: [0.725, 0.56], intymne: [0.5, 0.53], nogi: [0.395, 0.68] },
   mb: { wlosy: [0.5, 0.025], posladki: [0.5, 0.525], nogi: [0.395, 0.66] },
   kface: { czolo: [0.5, 0.2], oczy: [0.6, 0.42], policzki: [0.36, 0.57], nos: [0.5, 0.52], owal: [0.6, 0.8] },
   mface: { czolo: [0.5, 0.18], oczy: [0.6, 0.44], policzki: [0.36, 0.57], nos: [0.5, 0.53], owal: [0.6, 0.83] }
@@ -324,7 +324,8 @@ function insets(focus = !!S.zone) {
   const top = focus ? 8 : (nv ? hh + 8 : 0);
   const cr = !focus && cta && getComputedStyle(cta).display !== "none" ? cta.getBoundingClientRect() : null;
   const bot = cr && cr.height ? cr.height + 12 + 8 : 0;
-  host.style.setProperty("--mp-top", top + "px"); host.style.setProperty("--mp-bot", bot + "px");
+  if (host.style.getPropertyValue("--mp-top") !== top + "px") host.style.setProperty("--mp-top", top + "px");
+  if (host.style.getPropertyValue("--mp-bot") !== bot + "px") host.style.setProperty("--mp-bot", bot + "px");
   return top;
 }
 function frame(focus = !!S.zone) { // telefon: po wyborze strefy dosuń mapę tak, by wypełniła ekran
@@ -332,7 +333,9 @@ function frame(focus = !!S.zone) { // telefon: po wyborze strefy dosuń mapę ta
   const top = insets(focus) || 0, r = root.getBoundingClientRect();
   if (Math.abs(r.top - top) > 4) window.scrollTo({ top: scrollY + r.top - top, behavior: "smooth" });
 }
-addEventListener("resize", () => insets()); insets(); // bez argumentu: zdarzenie resize nie może trafić do parametru „focus”
+// pasek adresu na telefonie wywołuje „resize” przy zmianie kierunku przewijania — marginesy liczymy wtedy tylko, gdy coś się zmieniło
+let lastIns = "";
+addEventListener("resize", () => { const k = innerWidth + "x" + Math.round(innerHeight / 120) + ":" + !!S.zone; if (k !== lastIns) { lastIns = k; insets(); } }); insets(); // bez argumentu: zdarzenie resize nie może trafić do parametru „focus”
 new ResizeObserver(() => layout()).observe(root);
 
 render();

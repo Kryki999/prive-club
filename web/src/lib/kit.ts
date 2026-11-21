@@ -22,6 +22,18 @@ export function initKit(): void {
   const ease = (t) => 1 - Math.pow(1 - t, 3);
   if (render) document.documentElement.classList.add("is-render");
   const still = reduce || render;
+  // Na telefonie pasek adresu przeglądarki chowa się i wraca przy zmianie kierunku przewijania — to też jest „resize”.
+  // Przeliczanie układu (przyklejenie paneli, pomiary) przy każdym takim drgnięciu dawało szarpnięcie, więc
+  // na ekranach dotykowych reagujemy tylko na zmianę szerokości (obrót) albo dużą zmianę wysokości.
+  const touchUI = matchMedia("(pointer: coarse)").matches;
+  let rzW = innerWidth, rzH = innerHeight;
+  const rzFns = [];
+  addEventListener("resize", () => {
+    const w = innerWidth, h = innerHeight;
+    if (touchUI && w === rzW && Math.abs(h - rzH) < 160) return;
+    rzW = w; rzH = h; rzFns.forEach((f) => f());
+  });
+  const onLayoutResize = (f) => rzFns.push(f);
 
   /* 0. Podmiana placeholderów na prawdziwe wideo (przed autoplayem z bloku 4) */
   const lazyIO = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
@@ -262,7 +274,7 @@ export function initKit(): void {
     });
     const resume = () => { if (anim && visible && anim.playState === "paused") anim.play(); };
     fly.addEventListener("pointerup", resume); fly.addEventListener("pointercancel", resume);
-    addEventListener("resize", build);
+    onLayoutResize(build);
     build();
   }
 
@@ -382,7 +394,7 @@ export function initKit(): void {
   };
   if (sayText) {
     sayText.style.setProperty("--soft", "0.45em");
-    sayMeasure(); addEventListener("resize", sayMeasure); document.fonts?.ready.then(sayMeasure);
+    sayMeasure(); onLayoutResize(sayMeasure); document.fonts?.ready.then(sayMeasure);
     if (still) sweep(1);
   }
 
@@ -459,7 +471,7 @@ export function initKit(): void {
         paint();
         if (i === orig.length) setTimeout(() => { feed.classList.add("is-jump"); i = 0; paint(); feed.offsetHeight; feed.classList.remove("is-jump"); }, 950);
       };
-      paint(); addEventListener("resize", paint);
+      paint(); onLayoutResize(paint);
       new IntersectionObserver(([e]) => (vis = e.isIntersecting), { threshold: 0.25 }).observe(win);
       win.addEventListener("mouseenter", () => (hov = true)); win.addEventListener("mouseleave", () => (hov = false));
       setInterval(step, 2800);
@@ -522,7 +534,7 @@ export function initKit(): void {
   // położenia, potem zapisy — i tylko tych wartości, które się zmieniły. Zapisujemy transform/opacity bezpośrednio
   // na małych elementach (nie zmienne CSS na dużych sekcjach, które przeliczałyby style całego poddrzewa).
   let HH = headerH();
-  addEventListener("resize", () => { HH = headerH(); });
+  onLayoutResize(() => { HH = headerH(); });
   const memo = new WeakMap();
   const put = (el, prop, val) => { if (!el) return; let m = memo.get(el); if (!m) memo.set(el, (m = {})); if (m[prop] !== val) { m[prop] = val; el.style[prop] = val; } };
   const sayInset = () => (desk.matches ? { side: innerWidth * 0.09, top: HH + 8, bot: innerHeight * 0.06 } : { side: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--frame")) || 8, top: HH + 8, bot: innerHeight * 0.04 });
@@ -535,7 +547,7 @@ export function initKit(): void {
     sayFilm.style.setProperty("--say-ty", ((SI.top - SI.bot) / 2).toFixed(1) + "px");
   };
   sayVars();
-  addEventListener("resize", () => { SI = sayInset(); sayVars(); });
+  onLayoutResize(() => { SI = sayInset(); sayVars(); });
   let lastY = scrollY;
   let ticking = false;
   const update = () => {
@@ -617,16 +629,19 @@ export function initKit(): void {
     panels.forEach((pn) => {
       pn._q = null;
       const st = Math.min(hh, innerHeight - pn.offsetHeight - bot);
-      pn._st = st; pn.style.setProperty("--st", st + "px");
+      if (pn._st !== st) { pn._st = st; pn.style.setProperty("--st", st + "px"); }
     });
     // animacje sterowane scrollem: panel j cofa się na osi czasu panelu j+1 (od wjazdu do momentu przyklejenia)
     panels.forEach((pn, j) => {
       const nx = panels[j + 1];
-      pn.style.setProperty("view-timeline", `--pn${j} block`);
-      if (nx) { pn.style.setProperty("--tl", `--pn${j + 1}`); pn.style.setProperty("--rng", Math.max(1, innerHeight - nx._st) + "px"); pn.dataset.recede = ""; }
+      if (!pn._vt) { pn._vt = true; pn.style.setProperty("view-timeline", `--pn${j} block`); }
+      if (nx) {
+        const rng = Math.max(1, innerHeight - nx._st) + "px";
+        if (pn._rng !== rng) { pn._rng = rng; pn.style.setProperty("--tl", `--pn${j + 1}`); pn.style.setProperty("--rng", rng); pn.dataset.recede = ""; }
+      }
     });
   };
-  if (!render) { placePanels(); addEventListener("resize", placePanels); document.fonts?.ready.then(placePanels); }
+  if (!render) { placePanels(); onLayoutResize(placePanels); document.fonts?.ready.then(placePanels); }
 
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener("scroll", onScroll, { passive: true });
