@@ -1308,3 +1308,19 @@ html.mp-focus .mobile-cta--fixed { transform: translateY(calc(100% + 24px)); opa
 .mobile-cta { background: color-mix(in srgb, var(--surface) 97%, transparent); }
 .nv.is-scrolled .nv__pill { background: color-mix(in srgb, var(--surface) 96%, transparent); }
 .lightbox .icon-btn--glass { -webkit-backdrop-filter: blur(var(--glass-blur)) !important; backdrop-filter: blur(var(--glass-blur)) !important; }
+
+/* ═════ Animacje sterowane scrollem (html.sda — ustawia JS, gdy przeglądarka je obsługuje) ═════
+   Liczy je kompozytor, więc idą równo z przewijaniem, także na ekranach 120 Hz. W starszych przeglądarkach robi to JS. */
+@keyframes hxZoom { to { transform: scale(1.12); } }
+@keyframes sayGrow { from { transform: translate3d(0, var(--say-ty, 0px), 0) scale(var(--say-s, .82)); } to { transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes recede { to { transform: scale(.94); } }
+@keyframes dim { to { opacity: .08; } }
+html.sda .hx__media { animation: hxZoom linear both; animation-timeline: scroll(root); animation-range: 0 110vh; }
+html.sda .say { view-timeline: --say block; }
+html.sda .say__film { animation: sayGrow cubic-bezier(.33, 1, .68, 1) both; animation-timeline: --say; animation-range: cover 0% cover 95vh; }
+html.sda .say__brand { animation: fadeIn cubic-bezier(.33, 1, .68, 1) both; animation-timeline: --say; animation-range: cover 0% cover 95vh; }
+html.sda .stack { timeline-scope: --pn0, --pn1, --pn2, --pn3, --pn4, --pn5, --pn6; }
+html.sda .stack > .panel[data-recede] { will-change: auto; animation: recede linear both; animation-timeline: var(--tl); animation-range: cover 0px cover var(--rng); }
+html.sda .stack > .panel[data-recede] > .panel__dim { will-change: auto; animation: dim linear both; animation-timeline: var(--tl); animation-range: cover 0px cover var(--rng); }
+html.sda .stack > .panel:not([data-recede]) { will-change: auto; }

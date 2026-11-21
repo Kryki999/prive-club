@@ -345,8 +345,11 @@ return inst;
 const LBL = { kf: 1, kb: 1, mf: 1, mb: 1 };
 function setPhoto(k, src) {
   const im = new Image();
-  im.onload = () => { PHOTOS[k] = { src, ar: im.naturalWidth / im.naturalHeight }; instances.forEach((i) => { if (i.S.model === "photo" && k === i.key()) i.refresh(); }); };
+  im.decoding = "async";
+  const done = () => { PHOTOS[k] = { src, ar: im.naturalWidth / im.naturalHeight }; instances.forEach((i) => { if (i.S.model === "photo" && k === i.key()) i.refresh(); }); };
   im.src = src;
+  // dekodowanie poza głównym wątkiem, zanim zdjęcie trafi na stronę — bez szarpnięcia przy pierwszym wyświetleniu
+  (im.decode ? im.decode() : new Promise((r) => (im.onload = r))).then(done, () => { im.onload = done; });
 }
 let photosLoaded = false;
 function loadPhotos() { if (photosLoaded) return; photosLoaded = true; Object.keys(LBL).forEach((k) => setPhoto(k, `/media/bodymap/${k}.webp`)); }
@@ -362,6 +365,10 @@ const near = first || $("#mapa");
 if (near && "IntersectionObserver" in window) {
   const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); loadPhotos(); } }, { rootMargin: "200% 0px 200% 0px" });
   io.observe(near);
+  // …a najlepiej wcześniej, w wolnej chwili po załadowaniu strony (nie w trakcie szybkiego przewijania)
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 2500));
+  const later = () => idle(() => { io.disconnect(); loadPhotos(); }, { timeout: 6000 });
+  if (document.readyState === "complete") later(); else addEventListener("load", later, { once: true });
 } else loadPhotos();
 const modal = $("[data-mpm]");
 if (modal) {

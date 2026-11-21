@@ -211,15 +211,11 @@ export function initKit(): void {
   let flyDragged = false;
   if (fly && !still) {
     const items = [...flyTrack.children];
-    let setW = 0, x = 0, mul = 1, hover = false, visible = true, last = performance.now(), drag = null;
+    let setW = 0, x = 0, visible = true, drag = null;
     const measure = () => {
       const gap = parseFloat(getComputedStyle(flyTrack).columnGap) || 0;
       setW = flySet.reduce((s, el) => s + el.offsetWidth + gap, 0);
     };
-    measure(); addEventListener("resize", measure);
-    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(fly);
-    fly.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
-    fly.addEventListener("pointerleave", () => (hover = false));
     fly.addEventListener("pointerdown", (e) => { drag = { last: e.clientX, t: performance.now(), vel: 0, moved: 0, id: e.pointerId }; flyDragged = false; });
     fly.addEventListener("pointermove", (e) => {
       if (!drag) return;
@@ -231,18 +227,43 @@ export function initKit(): void {
     });
     const end = () => { drag = null; fly.classList.remove("is-drag"); };
     fly.addEventListener("pointerup", end); fly.addEventListener("pointercancel", end);
-    const tick = (now) => {
-      const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      if (visible && setW) {
-        const base = innerWidth < 900 ? 28 : 42;  // px/s — stała
-        mul = lerp(mul, hover ? 0 : 1, 0.08);
-        if (!drag?.cap) x -= base * mul * dt;
-        x = ((x % setW) + setW) % setW - setW;
-        flyTrack.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
-      }
-      requestAnimationFrame(tick);
+    // Ruch paska robi animacja przeglądarki (Web Animations) — kompozytor karty graficznej przesuwa pasek płynnie
+    // także przy 120 Hz i gdy główny wątek jest zajęty. JS wtrąca się tylko przy hoverze (płynne hamowanie) i przeciąganiu.
+    const base = () => (innerWidth < 900 ? 28 : 42); // px/s — stała prędkość
+    let anim = null, rate = 1, ramp = 0;
+    let builtW = 0, builtB = 0;
+    const build = () => {
+      measure(); if (!setW) return;
+      if (anim && setW === builtW && base() === builtB) return; // np. pasek adresu na telefonie — nic się nie zmieniło
+      builtW = setW; builtB = base();
+      const t = anim ? (anim.currentTime || 0) / (anim.effect.getTiming().duration || 1) : 0;
+      anim?.cancel();
+      const duration = (setW / base()) * 1000;
+      anim = flyTrack.animate([{ transform: "translate3d(0,0,0)" }, { transform: `translate3d(${-setW}px,0,0)` }], { duration, iterations: Infinity });
+      anim.currentTime = (t % 1) * duration; anim.playbackRate = rate;
+      if (!visible) anim.pause();
     };
-    requestAnimationFrame(tick);
+    const rampTo = (target) => {
+      cancelAnimationFrame(ramp);
+      const step = () => { rate = lerp(rate, target, 0.12); if (Math.abs(rate - target) < 0.01) rate = target; anim?.updatePlaybackRate(rate); if (rate !== target) ramp = requestAnimationFrame(step); };
+      ramp = requestAnimationFrame(step);
+    };
+    fly.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") rampTo(0); });
+    fly.addEventListener("pointerleave", () => { if (!drag) rampTo(1); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (!anim) return; if (visible && !drag?.cap) anim.play(); else anim.pause(); }).observe(fly);
+    // przeciąganie: pauza animacji i przesuwanie jej czasu za palcem/myszką
+    fly.addEventListener("pointermove", () => {
+      if (!drag?.cap || !anim) return;
+      if (anim.playState !== "paused") anim.pause();
+      const d = anim.effect.getTiming().duration;
+      const pos = -(((anim.currentTime || 0) / d) % 1) * setW + x; x = 0;
+      const wrapped = ((-pos % setW) + setW) % setW;
+      anim.currentTime = (wrapped / setW) * d;
+    });
+    const resume = () => { if (anim && visible && anim.playState === "paused") anim.play(); };
+    fly.addEventListener("pointerup", resume); fly.addEventListener("pointercancel", resume);
+    addEventListener("resize", build);
+    build();
   }
 
   /* 12. Lightbox rolek: klik w dowolną .reel[data-reel]; strzałki, Esc, klik w tło */
@@ -490,6 +511,10 @@ export function initKit(): void {
   const prog = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
   const headerH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 80;
 
+  // Efekty powiązane ze scrollem (zoom hero, kadr „rozmowy”, cofanie paneli) robią animacje CSS sterowane scrollem —
+  // liczy je kompozytor, więc idą równo z przewijaniem (też 120 Hz). JS zostaje tylko jako zapas dla starszych przeglądarek.
+  const sda = !still && typeof CSS !== "undefined" && CSS.supports("animation-timeline: view()") && CSS.supports("timeline-scope: --a");
+  document.documentElement.classList.toggle("sda", sda);
   const mapSec = $("#mapa");
   const heroMedia = $("[data-hero-media]");
   const sayBrand = $(".say__brand");
@@ -502,7 +527,15 @@ export function initKit(): void {
   const put = (el, prop, val) => { if (!el) return; let m = memo.get(el); if (!m) memo.set(el, (m = {})); if (m[prop] !== val) { m[prop] = val; el.style[prop] = val; } };
   const sayInset = () => (desk.matches ? { side: innerWidth * 0.09, top: HH + 8, bot: innerHeight * 0.06 } : { side: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--frame")) || 8, top: HH + 8, bot: innerHeight * 0.04 });
   let SI = sayInset();
-  addEventListener("resize", () => { SI = sayInset(); });
+  // początkowy (najmniejszy) kadr sceny „rozmowy” jako zmienne CSS dla animacji sterowanej scrollem
+  const sayVars = () => {
+    if (!sayFilm) return;
+    const sx = 1 - (2 * SI.side) / innerWidth, sy = 1 - (SI.top + SI.bot) / innerHeight;
+    sayFilm.style.setProperty("--say-s", Math.min(sx, sy).toFixed(4));
+    sayFilm.style.setProperty("--say-ty", ((SI.top - SI.bot) / 2).toFixed(1) + "px");
+  };
+  sayVars();
+  addEventListener("resize", () => { SI = sayInset(); sayVars(); });
   let lastY = scrollY;
   let ticking = false;
   const update = () => {
@@ -517,7 +550,7 @@ export function initKit(): void {
     const sayR = say && !still ? say.getBoundingClientRect() : null;
     const sayOn = sayR && sayR.top < vh && sayR.bottom > 0;
     const textR = sayOn ? sayText.getBoundingClientRect() : null;
-    const panelTops = !still ? panels.map((pn) => { const r = pn.getBoundingClientRect(); return r.top; }) : [];
+    const panelTops = !still && !sda ? panels.map((pn) => pn.getBoundingClientRect().top) : [];
     const accTops = accItems.length && desk.matches && performance.now() - accManual > 1500 ? accItems.map((it) => it.getBoundingClientRect().top) : null;
 
     // ── 2. zapisy ──
@@ -534,19 +567,19 @@ export function initKit(): void {
     if (still) return;
 
     // Hero: lekki zoom tła (tylko gdy hero jest na ekranie)
-    if (heroMedia && y < heroH + 40) put(heroMedia, "transform", `scale(${(1 + clamp(y / heroH) * 0.12).toFixed(4)})`);
+    if (!sda && heroMedia && y < heroH + 40) put(heroMedia, "transform", `scale(${(1 + clamp(y / heroH) * 0.12).toFixed(4)})`);
 
     // Zdanie: kadr wideo rośnie do pełnego ekranu (transform zamiast clip-path — liczy to karta graficzna),
     // a napis zapala się miękką krawędzią
     if (sayOn) {
       const k = 1 - ease(clamp((vh - sayR.top) / (vh * 0.95)));
-      if (sayFilm) {
+      if (sayFilm && !sda) {
         const sx = 1 - (2 * SI.side * k) / vw, sy = 1 - ((SI.top + SI.bot) * k) / vh;
         const s = Math.min(sx, sy), ty = ((SI.top - SI.bot) * k) / 2;
         put(sayFilm, "transform", `translate3d(0,${ty.toFixed(1)}px,0) scale(${s.toFixed(4)})`);
         put(sayFilm, "borderRadius", k > 0.02 ? "" : "0px");
       }
-      put(sayBrand, "opacity", (1 - k).toFixed(3));
+      if (!sda) put(sayBrand, "opacity", (1 - k).toFixed(3));
       // start dopiero, gdy cały napis jest na ekranie; koniec, gdy jego górna krawędź dojedzie pod nagłówek
       const y0 = vh * 0.97, y1 = HH + 12;
       const p = clamp((y0 - textR.bottom) / Math.max(vh * 0.25, y0 - textR.height - y1));
@@ -556,7 +589,7 @@ export function initKit(): void {
     }
 
     // Panele: następny najeżdża na poprzedni, a poprzedni lekko się cofa (skala + przyciemnienie nakładką)
-    panels.forEach((pn, j) => {
+    if (!sda) panels.forEach((pn, j) => {
       const nx = panels[j + 1];
       const st = nx ? (nx._st ?? HH) : 0;
       const q = nx ? clamp(1 - (panelTops[j + 1] - st) / (vh - st)) : 0;
@@ -585,6 +618,12 @@ export function initKit(): void {
       pn._q = null;
       const st = Math.min(hh, innerHeight - pn.offsetHeight - bot);
       pn._st = st; pn.style.setProperty("--st", st + "px");
+    });
+    // animacje sterowane scrollem: panel j cofa się na osi czasu panelu j+1 (od wjazdu do momentu przyklejenia)
+    panels.forEach((pn, j) => {
+      const nx = panels[j + 1];
+      pn.style.setProperty("view-timeline", `--pn${j} block`);
+      if (nx) { pn.style.setProperty("--tl", `--pn${j + 1}`); pn.style.setProperty("--rng", Math.max(1, innerHeight - nx._st) + "px"); pn.dataset.recede = ""; }
     });
   };
   if (!render) { placePanels(); addEventListener("resize", placePanels); document.fonts?.ready.then(placePanels); }
