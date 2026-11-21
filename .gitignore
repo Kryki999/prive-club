@@ -1,0 +1,28 @@
+# ── Privé — repozytorium całego projektu (docs + web) ──
+
+# zależności i buildy
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+
+# zmienne środowiskowe (klucze Mux, Sanity itd.) — nigdy do repo
+.env*
+!.env.example
+
+# surowe materiały salonu (wideo, zdjęcia) — zostają tylko na dysku;
+# to, czego używa strona, jest już przycięte i skompresowane w web/public/media
+materiały/
+
+# ciężkie zrzuty referencyjne (~37 MB) i kopia mediów makiety (te same pliki są w web/public/media)
+docs/reference/ui/golden/*.png
+docs/reference/ui/lookdev/media/
+
+# przypadkowy plik po „npm install” uruchomionym poza folderem web
+/package-lock.json
+
+# system
+.DS_Store
+Thumbs.db
+desktop.ini

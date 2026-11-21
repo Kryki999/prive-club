@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privé — Problemy i wskazania · 4 propozycje</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="body-map.css">
+</head>
+<body>
+<main class="bm-page">
+  <div class="bm-wrap">
+    <header class="bm-intro">
+      <div>
+        <span class="kicker">Komponent · Problemy i wskazania</span>
+        <h1 class="h1">Znajdź zabieg <em>po</em> problemie</h1>
+        <p class="lead" style="margin-top:18px">Cztery sposoby na tę samą bazę: 11 stref, 23 problemy, ~50 zabiegów ze starej strony. Każdy wariant działa na komputerze i telefonie — przełącz podgląd w pasku.</p>
+      </div>
+      <ul class="bm-fix" aria-label="Co poprawiamy względem starej wersji">
+        <li data-n="1"><b>Zamiast ściany nazw</b>Do 24 zabiegów na problem — pokazujemy 4, resztę na żądanie, pogrupowane po metodzie.</li>
+        <li data-n="2"><b>Twarz ma 15 problemów</b>Drugi poziom zoomu: czoło, oczy, policzki, strefa T, owal.</li>
+        <li data-n="3"><b>Pośladki z tyłu</b>Przód / tył sylwetki zamiast ukrytych punktów.</li>
+        <li data-n="4"><b>Nie każdy szuka na ciele</b>Każda strefa także jako lista i wyszukiwarka (klawiatura, czytniki).</li>
+        <li data-n="5"><b>Telefon to nie mniejszy komputer</b>Panel wysuwa się od dołu, sylwetka zostaje widoczna.</li>
+        <li data-n="6"><b>Każda ścieżka kończy się rozmową</b>CTA konsultacji przy każdym wyniku.</li>
+      </ul>
+    </header>
+
+    <div class="bm-bar">
+      <div class="bm-tabs" role="tablist" aria-label="Warianty">
+        <button class="bm-tab" role="tab" aria-selected="true" data-v="A"><i>A</i>Mapa z zoomem</button>
+        <button class="bm-tab" role="tab" aria-selected="false" data-v="B"><i>B</i>Najpierw problem</button>
+        <button class="bm-tab" role="tab" aria-selected="false" data-v="C"><i>C</i>Kreator 4 kroków</button>
+        <button class="bm-tab" role="tab" aria-selected="false" data-v="D"><i>D</i>Indeks redakcyjny</button>
+      </div>
+      <div class="bm-dev" aria-label="Podgląd">
+        <button aria-pressed="true" data-dev="desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Komputer</button>
+        <button aria-pressed="false" data-dev="phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Telefon</button>
+      </div>
+    </div>
+
+    <div class="bm-about" id="about"></div>
+
+    <div class="bm-stage" id="stage">
+      <div class="bm-screen">
+        <div class="bm-phonebar"><span>9:41</span><i></i><span>●●●</span></div>
+        <section class="bm-v is-on" data-v="A" id="vA"></section>
+        <section class="bm-v" data-v="B" id="vB"></section>
+        <section class="bm-v" data-v="C" id="vC"></section>
+        <section class="bm-v" data-v="D" id="vD"></section>
+      </div>
+    </div>
+
+    <section class="bm-cmp">
+      <span class="kicker">Porównanie</span>
+      <h2 class="h2">Który <em>wariant</em> do czego</h2>
+      <div class="bm-tblw">
+        <table class="bm-tbl">
+          <thead><tr><th></th><th>Najlepszy do</th><th>Efekt „wow”</th><th>Telefon</th><th>Szybkość znalezienia</th><th>Wdrożenie</th><th>Uwaga</th></tr></thead>
+          <tbody>
+            <tr><th>A · Mapa</th><td>Strona główna / sekcja oferty. Klientka „pokazuje palcem”, co jej przeszkadza.</td><td class="dots">●●●●●</td><td class="dots">●●●●<s>●</s></td><td class="dots">●●●<s>●●</s></td><td>Średnie — SVG + JS, bez bibliotek</td><td>Wymaga dopracowanej ilustracji sylwetki (tu: wersja robocza).</td></tr>
+            <tr><th>B · Problem</th><td>Podstrona „Problemy i wskazania”, SEO, osoby, które wiedzą, czego szukają.</td><td class="dots">●●<s>●●●</s></td><td class="dots">●●●●●</td><td class="dots">●●●●●</td><td>Najprostsze — lista + filtr</td><td>Wyszukiwarka rozumie potoczne słowa („pajączki”, „boczki”, „łysienie”).</td></tr>
+            <tr><th>C · Kreator</th><td>Pozyskanie kontaktu: każdy wynik kończy się zapisem na konsultację.</td><td class="dots">●●●<s>●●</s></td><td class="dots">●●●●●</td><td class="dots">●●<s>●●●</s></td><td>Średnie — stan kroków, można dodać formularz</td><td>„Propozycje na start” musi wskazać salon (teraz: pierwsze 3 ze starej listy).</td></tr>
+            <tr><th>D · Indeks</th><td>Wizerunek — duża typografia i zdjęcia z salonu zamiast manekina.</td><td class="dots">●●●●<s>●</s></td><td class="dots">●●●<s>●●</s></td><td class="dots">●●●<s>●●</s></td><td>Proste</td><td>Potrzebne zdjęcia „per strefa” (lista ujęć do sesji).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bm-rec">
+        <div>
+          <span class="caption" style="color:rgba(255,255,255,.55)">Rekomendacja</span>
+          <h3>A na główną, B jako podstrona — jedne dane</h3>
+          <p>Mapa z zoomem robi wrażenie i od razu tłumaczy, czym salon się zajmuje. Ta sama baza zasila listę z wyszukiwarką (B) na podstronie i w menu — dla osób, które wolą wpisać „cellulit”, niż szukać punktu na udzie.</p>
+          <ul>
+            <li>Kreator (C) jako krótka ścieżka „Nie wiesz, od czego zacząć?” z formularzem kontaktu.</li>
+            <li>Indeks (D) — gdy będą zdjęcia stref z sesji.</li>
+          </ul>
+        </div>
+        <div>
+          <span class="caption">Do decyzji przed wdrożeniem</span>
+          <h3>Dane od salonu</h3>
+          <ul>
+            <li>Top 3 zabiegi dla każdego problemu (kolejność w listach pochodzi ze starej strony).</li>
+            <li>Czy przeszczep (Hair Clinic Privé) pokazujemy w każdym wyniku „Wypadanie włosów”.</li>
+            <li>Krótki opis 1 zdania dla problemu — dziś go nie ma.</li>
+            <li>Ilustracja sylwetki: zostajemy przy linii (bez zdjęć modelek) — do dopracowania przez ilustratora.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="bodymap-data.js"></script>
+<script src="bodymap-figure.js"></script>
+<script src="body-map.js"></script>
+</body>
+</html>

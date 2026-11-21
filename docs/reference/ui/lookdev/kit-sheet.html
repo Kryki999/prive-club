@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privé Club — UI kit</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Tylko układ planszy — nie część kitu */
+  body { background: var(--bg-2); }
+  .sheet { max-width: 1440px; margin: 0 auto; padding: 48px 40px 96px; display: grid; gap: 20px; }
+  .sheet__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding: 8px 4px 20px; }
+  .sheet__head .h1 { font-size: 64px; }
+  .sheet__meta { text-align: right; font: var(--t-small); color: var(--ink-3); }
+  .sheet__meta b { color: var(--ink); font-weight: 600; }
+  .row { display: grid; gap: 20px; }
+  .r-2 { grid-template-columns: 1fr 1fr; }
+  .r-21 { grid-template-columns: 2fr 1fr; }
+  .r-12 { grid-template-columns: 1fr 2fr; }
+  .r-3 { grid-template-columns: repeat(3, 1fr); }
+  .panel { position: relative; background: var(--bg); border: 1px solid var(--line); border-radius: 28px; padding: 28px; display: grid; gap: 20px; align-content: start; overflow: hidden; }
+  .panel.tone-dark { border-color: transparent; }
+  .plabel { font: var(--t-caption); font-stretch: var(--stretch-label); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+  .plabel b { color: var(--accent-text); font-weight: 600; }
+  .sw { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
+  .sw div { display: grid; gap: 6px; font: 500 11px/1.3 var(--font-sans); color: var(--ink-2); }
+  .sw i { display: block; height: 64px; border-radius: 14px; border: 1px solid var(--line); }
+  .sw span { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .type { display: grid; gap: 22px; }
+  .type__row { display: grid; grid-template-columns: 130px 1fr; gap: 20px; align-items: baseline; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .type__row:last-child { border: 0; padding: 0; }
+  .icons { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px 8px; color: var(--ink); }
+  .icons svg { width: 22px; height: 22px; }
+  .radii { display: flex; gap: 10px; align-items: end; }
+  .radii i { width: 52px; height: 52px; border: 1.5px solid var(--line-strong); }
+  .stack { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .stage { position: relative; border-radius: 20px; overflow: hidden; min-height: 300px; padding: 28px; display: grid; gap: 16px; align-content: end; color: var(--on-image); isolation: isolate; }
+  .stage > .ph { z-index: -1; }
+  .stage::after { content:""; position:absolute; inset:0; background: var(--scrim-bottom); z-index: -1; }
+  .reels3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .note { font: var(--t-small); color: var(--ink-3); margin: 0; }
+  .tone-dark .note { color: var(--ink-3); }
+  .demo-header { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .demo-header .site-header { position: relative; }
+  .lb-wrap { position: relative; border-radius: 22px; overflow: hidden; }
+  .lb-wrap > .ph { z-index: 0; filter: blur(14px) brightness(.5); }
+  .lb-wrap .lightbox { background: rgba(10,4,8,.6); }
+</style>
+</head>
+<body>
+<!--ICONS:START-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.4-7.2c.6-.4.6-1.4 0-1.8L8.6 3.9C7.9 3.5 7 4 7 4.8Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><path d="M16 5.2a3.4 3.4 0 0 1 0 6.6M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 20.5h7M12 17v3.5"/><path d="m10.5 8.5 4 2.3-4 2.3z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-cert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.5" r="5.5"/><path d="m8.8 14 -1.8 7 5-2.5 5 2.5-1.8-7"/><path d="m10 9.5 1.5 1.5 2.8-3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 4h3.5l1.8 4.5-2.3 1.5a11 11 0 0 0 6 6l1.5-2.3L20 15.5V19a2 2 0 0 1-2 2C10.3 21 3 13.7 3 6a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.5 4.8 2.7 7 7.5 7.5v.1c-4.8.5-7 2.7-7.5 7.5h-.1c-.5-4.8-2.7-7-7.5-7.5V10c4.8-.5 7-2.7 7.5-7.5Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </defs>
+</svg>
+<!--ICONS:END-->
+<main class="sheet">
+
+  <header class="sheet__head">
+    <div>
+      <span class="kicker">Koncepcja wizualna · v0.1</span>
+      <h1 class="h1" style="margin-top:14px">Privé Club — UI <em>kit</em></h1>
+    </div>
+    <div class="sheet__meta">
+      Źródło wartości: <b>tokens.css</b> · <b>components.css</b> · ikony: sprite SVG<br>
+      Reguły: <b>design-bible.md</b> · Ton: <b>jasny</b> (biel + śliwka), sceny wideo <b>.tone-dark</b>
+    </div>
+  </header>
+
+  <!-- KOLOR -->
+  <section class="panel">
+    <div class="plabel">Kolor · tokens.css <b>(jasny — domyślny)</b></div>
+    <div class="sw">
+      <div><i style="background:#fff"></i>bg / surface<span>#FFFFFF</span></div>
+      <div><i style="background:#f8f5f7"></i>bg-2<span>#F8F5F7</span></div>
+      <div><i style="background:#ede4ea"></i>surface-3<span>#EDE4EA</span></div>
+      <div><i style="background:#1b1219"></i>ink<span>#1B1219</span></div>
+      <div><i style="background:#5f5059"></i>ink-2<span>#5F5059</span></div>
+      <div><i style="background:#8e7f88"></i>ink-3<span>#8E7F88</span></div>
+      <div><i style="background:#751f5e"></i><b>accent · fiolet marki</b><span>#751F5E</span></div>
+      <div><i style="background:#8f2c74"></i>accent-hi (hover)<span>#8F2C74</span></div>
+      <div><i style="background:#561444"></i>accent-deep<span>#561444</span></div>
+      <div><i style="background:#f3e8f0"></i>accent-tint<span>#F3E8F0</span></div>
+      <div><i style="background:#e5007e"></i><b>spark · iskra</b><span>#E5007E · tylko punktowo</span></div>
+      <div><i style="background:#120c10"></i>tone-dark bg<span>#120C10</span></div>
+      <div><i style="background:#1d141b"></i>tone-dark surface<span>#1D141B</span></div>
+      <div><i style="background:#b9579f"></i>tone-dark accent<span>#B9579F</span></div>
+      <div><i style="background:#2f8a5a"></i>ok<span>#2F8A5A</span></div>
+      <div><i style="background:#c8323f"></i>error<span>#C8323F</span></div>
+    </div>
+    <p class="note">Proporcja na stronie ≈ 80% biel / 15% śliwkowa czerń (tekst, sceny kinowe) / 5% fiolet (akcja). Róż marki to „iskra”: kropka na żywo, kursor — nigdy tło ani przycisk.</p>
+  </section>
+
+  <!-- TYPOGRAFIA + IKONY -->
+  <div class="row r-21">
+    <section class="panel">
+      <div class="plabel">Typografia · Archivo (oś szerokości) + Instrument Serif <b>italic — jedno słowo</b></div>
+      <div class="type">
+        <div class="type__row"><span class="caption">Display<br>800 · 118 · stretch 112</span><p class="display">Twoje piękno w&nbsp;rękach <em>ekspertki</em>.</p></div>
+        <div class="type__row"><span class="caption">H1 · 800 · 76</span><p class="h1">Zabiegi szyte na <em>miarę</em></p></div>
+        <div class="type__row"><span class="caption">H2 · 800 · 50<br>H3 · 700 · 26</span><div style="display:grid;gap:10px"><p class="h2">Prosto z <em>salonu</em></p><p class="h3">Koloryzacja premium</p></div></div>
+        <div class="type__row"><span class="caption">Num · 300 · 78</span><p class="num" style="margin:0">4.9<small>/5</small> &nbsp; 12<small>lat</small></p></div>
+        <div class="type__row"><span class="caption">Lead · Body · Small</span><div style="display:grid;gap:8px"><p class="lead">Lead 20 — akapit pod nagłówkiem sekcji. Spokojnie i konkretnie.</p><p class="body">Body 16 — opisy usług, treść szkoleń, formularze.</p><p class="small" style="margin:0">Small 14 — meta w kartach, czas zabiegu, podpisy.</p></div></div>
+        <div class="type__row"><span class="caption">Label · Caption<br>stretch 82 · wersaliki</span><div class="stack"><span class="label">Umów wizytę</span><span class="kicker">Oferta</span><span class="kicker kicker--live">Nowe terminy</span><span class="caption">00:42 · koloryzacja</span></div></div>
+      </div>
+    </section>
+    <div class="row" style="grid-template-rows:auto 1fr">
+      <section class="panel">
+        <div class="plabel">Ikony · sprite SVG (24 · obrys 1.6)</div>
+        <div class="icons">
+          <svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow-ur"/></svg><svg><use href="#i-arrow-l"/></svg><svg><use href="#i-play"/></svg><svg><use href="#i-pause"/></svg><svg><use href="#i-mute"/></svg><svg><use href="#i-close"/></svg>
+          <svg><use href="#i-star"/></svg><svg><use href="#i-clock"/></svg><svg><use href="#i-cal"/></svg><svg><use href="#i-users"/></svg><svg><use href="#i-screen"/></svg><svg><use href="#i-pin"/></svg><svg><use href="#i-cert"/></svg>
+          <svg><use href="#i-split"/></svg><svg><use href="#i-ig"/></svg><svg><use href="#i-phone"/></svg><svg><use href="#i-menu"/></svg><svg><use href="#i-spark"/></svg><svg><use href="#i-check"/></svg>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="plabel">Logo (robocze — do podmiany na plik marki)</div>
+        <a class="logo" href="#"><span class="logo__word">Privé</span><span class="logo__club">Club</span></a>
+        <a class="logo" href="#"><span class="logo__word">Privé</span><span class="logo__club">Akademia</span></a>
+        <div class="plabel" style="margin-top:8px">Promienie · 6 · 12 · 18 · 26 · pill</div>
+        <div class="radii"><i style="border-radius:6px"></i><i style="border-radius:12px"></i><i style="border-radius:18px"></i><i style="border-radius:26px"></i><i style="border-radius:999px;width:96px"></i></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- PRZYCISKI -->
+  <div class="row r-2">
+    <section class="panel">
+      <div class="plabel">Button · primary <b>(1 na sekcję)</b> · ghost · sm · link · icon · FAB</div>
+      <div class="stack">
+        <a class="btn btn-primary" href="#">Umów wizytę <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="btn btn-ghost" href="#">Zobacz efekty <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a>
+      </div>
+      <div class="stack">
+        <a class="btn btn-primary btn-sm" href="#">Zapisz się <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="btn btn-ghost btn-sm btn--noic" href="#">Cennik</a>
+        <a class="btn-link" href="#">Pełna oferta <svg><use href="#i-arrow"/></svg></a>
+        <button class="icon-btn" aria-label="Wstecz"><svg><use href="#i-arrow-l"/></svg></button>
+        <button class="icon-btn" aria-label="Dalej"><svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="plabel" style="margin-top:6px">FAB · pływające CTA w prawym dolnym rogu (desktop) · na mobile → MobileCTA</div>
+      <div class="stack"><a class="btn btn-primary fab fab--static" href="#">Umów wizytę <span class="btn__ic"><svg><use href="#i-cal"/></svg></span></a></div>
+      <div class="plabel" style="margin-top:6px">Chip (filtr) · Tag</div>
+      <div class="chips" data-group>
+        <button class="chip is-active">Wszystko <span class="chip__count">24</span></button>
+        <button class="chip">Włosy <span class="chip__count">9</span></button>
+        <button class="chip">Twarz <span class="chip__count">7</span></button>
+        <button class="chip">Paznokcie <span class="chip__count">5</span></button>
+        <button class="chip">Brwi i rzęsy</button>
+      </div>
+      <div class="stack"><span class="tag">Nowość</span><span class="tag tag--line">90 min</span><span class="tag tag--line">Online</span><span class="tag">Bestseller</span></div>
+    </section>
+
+    <section class="panel tone-dark">
+      <div class="plabel">Na wideo · glass <b>(tylko na obrazie)</b> · play · tagi · timecode</div>
+      <div class="stage">
+        <div class="ph ph--salon"></div>
+        <div class="stack"><span class="tag tag--glass tag--live">Nowa rolka</span><span class="tag tag--glass">4K · 0:48</span><span class="tag tag--solid">Nowość</span></div>
+        <div class="stack">
+          <a class="btn btn-glass" href="#">Obejrzyj film <span class="btn__ic"><svg><use href="#i-play"/></svg></span></a>
+          <a class="btn btn-light" href="#">Umów wizytę <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a>
+        </div>
+        <div class="stack" style="gap:14px">
+          <button class="play play--sm" aria-label="Odtwórz"><svg><use href="#i-play"/></svg></button>
+          <button class="play" aria-label="Odtwórz"><svg><use href="#i-play"/></svg></button>
+          <button class="play play--lg play--solid" aria-label="Odtwórz"><svg><use href="#i-play"/></svg></button>
+          <button class="icon-btn icon-btn--glass" aria-label="Wycisz"><svg><use href="#i-mute"/></svg></button>
+          <span class="timecode">00:12 / 00:48</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ROLKI -->
+  <section class="panel tone-dark">
+    <div class="section-head" style="margin-bottom:8px">
+      <div class="section-head__main">
+        <span class="kicker">Z naszego Instagrama</span>
+        <h2 class="h2">Prosto z <em>salonu</em></h2>
+      </div>
+      <div class="section-head__aside"><a class="btn btn-ghost btn-sm" href="#">@priveclub <span class="btn__ic"><svg><use href="#i-ig"/></svg></span></a></div>
+    </div>
+    <div class="plabel">ReelCard 9:16 · pasek rolek (marquee, stop na hover) · autoplay bez dźwięku gdy widoczne · klik = lightbox z dźwiękiem</div>
+    <div class="reel-rail">
+      <div class="reel-rail__track">
+        <a class="reel" href="#"><div class="ph ph--hair"></div><div class="reel__top"><span class="reel__handle">@priveclub</span><span class="reel__mute"><svg><use href="#i-mute"/></svg></span></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Balayage w 1 wizycie</p><span class="reel__meta">0:32 · 18,4 tys.</span></div></div><div class="reel__progress"><span></span></div></a>
+        <a class="reel" href="#"><div class="ph ph--skin"></div><div class="reel__top"><span class="reel__handle">@priveclub</span><span class="reel__mute"><svg><use href="#i-mute"/></svg></span></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Rytuał na twarz</p><span class="reel__meta">0:45 · 9,1 tys.</span></div></div><div class="reel__progress"><span></span></div></a>
+        <a class="reel" href="#"><div class="ph ph--nails"></div><div class="reel__top"><span class="reel__handle">@priveclub</span><span class="reel__mute"><svg><use href="#i-mute"/></svg></span></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Manicure japoński</p><span class="reel__meta">0:21 · 6,7 tys.</span></div></div><div class="reel__progress"><span></span></div></a>
+        <a class="reel" href="#"><div class="ph ph--neon"></div><div class="reel__top"><span class="reel__handle">@priveclub</span><span class="reel__mute"><svg><use href="#i-mute"/></svg></span></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Makijaż wieczorowy</p><span class="reel__meta">0:58 · 22 tys.</span></div></div><div class="reel__progress"><span></span></div></a>
+        <a class="reel" href="#"><div class="ph ph--studio"></div><div class="reel__top"><span class="reel__handle">@priveclub</span><span class="reel__mute"><svg><use href="#i-mute"/></svg></span></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Strzyżenie bob</p><span class="reel__meta">0:27 · 4,3 tys.</span></div></div><div class="reel__progress"><span></span></div></a>
+        <a class="reel" href="#"><div class="ph ph--plum"></div><div class="reel__top"><span class="reel__handle">@priveclub</span><span class="reel__mute"><svg><use href="#i-mute"/></svg></span></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Szkolenie z koloryzacji</p><span class="reel__meta">1:02 · 11 tys.</span></div></div><div class="reel__progress"><span></span></div></a>
+      </div>
+    </div>
+    <p class="note">Liczby wyświetleń na planszy to przykłady — na stronie tylko z Instagram API albo wcale.</p>
+  </section>
+
+  <!-- FILM + LIGHTBOX -->
+  <div class="row r-2">
+    <section class="panel">
+      <div class="plabel">FilmCard 16:9 · materiał kinowy · na hover wjeżdżają pasy kinowe</div>
+      <a class="film" href="#">
+        <div class="ph ph--salon"></div><span class="film__bars"></span>
+        <div class="film__top"><span class="tag tag--glass">Film wizerunkowy</span><span class="timecode">01:24</span></div>
+        <div class="film__body"><div><span class="kicker" style="color:var(--on-image-2)">Film o salonie</span><p class="film__title">Poznaj <em>Privé</em></p></div><span class="play play--lg"><svg><use href="#i-play"/></svg></span></div>
+      </a>
+      <div class="plabel">Wariant scope 2.39:1 — tylko hero / zwiastun</div>
+      <a class="film film--scope" href="#">
+        <div class="ph ph--plum"></div><span class="film__bars"></span>
+        <div class="film__body"><div><p class="film__title" style="font-size:30px">Akademia <em>Privé</em></p></div><span class="play"><svg><use href="#i-play"/></svg></span></div>
+      </a>
+    </section>
+    <section class="panel tone-dark">
+      <div class="plabel">Lightbox · pełny ekran z dźwiękiem · strzałki = następna rolka · Esc zamyka</div>
+      <div class="lb-wrap">
+        <div class="ph ph--hair"></div>
+        <div class="lightbox">
+          <div class="lightbox__player"><div class="ph ph--hair"></div><div class="reel__progress" style="bottom:12px"><span style="width:58%"></span></div></div>
+          <div class="lightbox__info">
+            <span class="kicker">Rolka 2 / 12</span>
+            <p class="h3">Balayage w jednej <em>wizycie</em></p>
+            <p class="body">Opis rolki: co robimy, ile trwa, dla kogo. Pod spodem jedno CTA prowadzące do usługi.</p>
+            <a class="btn btn-light btn-sm" href="#">Ta usługa <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a>
+            <div class="lightbox__nav"><button class="icon-btn icon-btn--glass"><svg><use href="#i-arrow-l"/></svg></button><button class="icon-btn icon-btn--glass"><svg><use href="#i-arrow"/></svg></button></div>
+          </div>
+          <button class="icon-btn icon-btn--glass lightbox__close" aria-label="Zamknij"><svg><use href="#i-close"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- REALIZACJE + OFERTA -->
+  <section class="panel">
+    <div class="plabel">WorkCard · realizacja / metamorfoza 3:4 · wideo rusza na hover · licznik filmów</div>
+    <div class="works">
+      <a class="work" href="#"><div class="ph ph--hair"></div><div class="work__top"><span class="tag tag--glass">Włosy</span></div><div class="work__body"><div><p class="work__title">Platynowy blond</p><p class="work__meta">Koloryzacja · 4 h</p></div><span class="play play--sm"><svg><use href="#i-play"/></svg></span></div></a>
+      <a class="work" href="#"><div class="ph ph--skin"></div><div class="work__top"><span class="tag tag--glass">Twarz</span></div><div class="work__body"><div><p class="work__title">Pielęgnacja przed ślubem</p><p class="work__meta">Seria 4 zabiegów</p></div><span class="tag tag--solid">3 filmy →</span></div></a>
+      <a class="work" href="#"><div class="ph ph--neon"></div><div class="work__top"><span class="tag tag--glass">Makijaż</span></div><div class="work__body"><div><p class="work__title">Makijaż ślubny</p><p class="work__meta">Próba + dzień ślubu</p></div><span class="play play--sm"><svg><use href="#i-play"/></svg></span></div></a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="plabel">ServiceCard · oferta · okrągłe „Zobacz” podąża za kursorem · tytuł zmienia kolor na hover</div>
+    <div class="svcs">
+      <a class="svc" href="#"><div class="svc__media"><div class="ph ph--hair"></div><span class="tag tag--solid">Zobacz →</span><span class="svc__cursor">Zobacz</span></div><p class="svc__title">Fryzjerstwo</p><p class="svc__desc">Strzyżenie, koloryzacja i regeneracja włosów.</p><span class="svc__from">od <b>180 zł</b> · 60–240 min</span></a>
+      <a class="svc" href="#"><div class="svc__media"><div class="ph ph--skin"></div><span class="tag tag--solid">Zobacz →</span><span class="svc__cursor">Zobacz</span></div><p class="svc__title">Kosmetologia</p><p class="svc__desc">Zabiegi na twarz i ciało dobierane po diagnozie skóry.</p><span class="svc__from">od <b>220 zł</b> · 45–90 min</span></a>
+      <a class="svc" href="#"><div class="svc__media"><div class="ph ph--nails"></div><span class="tag tag--solid">Zobacz →</span><span class="svc__cursor">Zobacz</span></div><p class="svc__title">Stylizacja dłoni</p><p class="svc__desc">Manicure, pedicure i przedłużanie paznokci.</p><span class="svc__from">od <b>120 zł</b> · 60–120 min</span></a>
+    </div>
+    <p class="note">Ceny i czasy na planszy są przykładowe — na stronie wyłącznie z cennika salonu.</p>
+  </section>
+
+  <!-- AKADEMIA + OSOBY -->
+  <div class="row r-2">
+    <section class="panel">
+      <div class="plabel">CourseCard · szkolenie (platforma online / stacjonarnie) · zwiastun w karcie</div>
+      <article class="course">
+        <div class="course__media"><div class="ph ph--plum"></div><div class="course__tags"><span class="tag tag--solid">Online</span><span class="tag tag--glass">Poziom: średni</span></div><span class="play"><svg><use href="#i-play"/></svg></span></div>
+        <div class="course__body">
+          <span class="kicker">Akademia Privé</span>
+          <p class="course__title">Balayage od <em>A do Z</em></p>
+          <ul class="course__facts"><li><svg><use href="#i-screen"/></svg>12 lekcji wideo</li><li><svg><use href="#i-clock"/></svg>6 h 40 min</li><li><svg><use href="#i-cert"/></svg>Certyfikat</li><li><svg><use href="#i-users"/></svg>Grupa wsparcia</li></ul>
+          <div class="course__foot"><span class="price"><s>1 490 zł</s>1 190 zł</span><a class="btn btn-primary btn-sm" href="#">Zapisz się <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a></div>
+        </div>
+      </article>
+    </section>
+    <section class="panel">
+      <div class="plabel">PersonCard · zespół / właścicielka · czarno-białe → kolor na hover</div>
+      <div class="row r-2">
+        <div class="person"><div class="person__media"><div class="ph ph--studio"></div></div><p class="person__name">Imię Nazwisko</p><span class="person__role">Właścicielka · trenerka akademii</span><a class="person__link" href="#">Więcej o mnie →</a></div>
+        <div class="person"><div class="person__media"><div class="ph ph--salon"></div></div><p class="person__name">Imię Nazwisko</p><span class="person__role">Stylistka fryzur · 8 lat</span><a class="person__link" href="#">Umów u mnie →</a></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CENNIK + PRZED/PO + OPINIA -->
+  <div class="row r-3">
+    <section class="panel">
+      <div class="plabel">Pricelist · cennik (hover = fioletowe tło)</div>
+      <ul class="pricelist">
+        <li><span class="pricelist__name">Strzyżenie damskie<small>z myciem i modelowaniem</small></span><span class="pricelist__time">60 min</span><span class="pricelist__price">180 zł</span></li>
+        <li><span class="pricelist__name">Balayage<small>z tonowaniem</small></span><span class="pricelist__time">240 min</span><span class="pricelist__price">od 650 zł</span></li>
+        <li><span class="pricelist__name">Oczyszczanie wodorowe</span><span class="pricelist__time">60 min</span><span class="pricelist__price">260 zł</span></li>
+        <li><span class="pricelist__name">Manicure japoński</span><span class="pricelist__time">45 min</span><span class="pricelist__price">140 zł</span></li>
+      </ul>
+    </section>
+    <section class="panel">
+      <div class="plabel">Przed / po · suwak (także dotyk)</div>
+      <div class="ba">
+        <div class="ph ph--studio"></div>
+        <div class="ba__after"><div class="ph ph--hair"></div></div>
+        <span class="tag tag--glass ba__lbl ba__lbl--l">Przed</span><span class="tag tag--solid ba__lbl ba__lbl--r">Po</span>
+        <span class="ba__line"></span><span class="ba__knob"><svg><use href="#i-split"/></svg></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Porównaj przed i po">
+      </div>
+    </section>
+    <section class="panel">
+      <div class="plabel">Opinia · tylko prawdziwe (Google / Booksy) z podpisem źródła</div>
+      <figure class="quote" style="margin:0">
+        <div class="quote__stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+        <blockquote class="quote__text">Tu wstawiamy prawdziwą opinię klientki — dwa, trzy zdania, bez skracania sensu.</blockquote>
+        <figcaption class="quote__who"><span class="avatar"><span class="ph ph--skin"></span></span><span><b>Imię N.</b>Google · data</span></figcaption>
+      </figure>
+      <div class="stats" style="grid-template-columns:1fr 1fr">
+        <div class="stat"><span class="num">4.9<small>★</small></span><span class="small"><span class="todo">ocena Google</span></span></div>
+        <div class="stat"><span class="num">12<small>lat</small></span><span class="small"><span class="todo">na rynku</span></span></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FORMULARZ + FAQ -->
+  <div class="row r-2">
+    <section class="panel">
+      <div class="plabel">Rezerwacja · field (ok / błąd) · sloty · zgoda</div>
+      <div class="chips" data-group><button class="chip is-active">Fryzjer</button><button class="chip">Kosmetolog</button><button class="chip">Stylistka paznokci</button></div>
+      <div class="slots" data-group>
+        <button class="slot">09:00</button><button class="slot is-active">10:30</button><button class="slot" disabled>12:00</button><button class="slot">13:30</button>
+        <button class="slot">15:00</button><button class="slot" disabled>16:30</button><button class="slot">18:00</button><button class="slot">19:30</button>
+      </div>
+      <div class="row r-2">
+        <label class="field"><span class="field__label">Imię</span><input class="input" value="Anna"></label>
+        <label class="field field--error"><span class="field__label">Telefon</span><input class="input" value="+48 512"><span class="field__msg">Sprawdź numer telefonu</span></label>
+      </div>
+      <label class="check"><input type="checkbox" checked> Zgadzam się na kontakt w sprawie wizyty.</label>
+      <a class="btn btn-primary" href="#" style="justify-self:start">Potwierdź wizytę <span class="btn__ic"><svg><use href="#i-check"/></svg></span></a>
+    </section>
+    <section class="panel">
+      <div class="plabel">FAQ · jedna obiekcja = jedno pytanie</div>
+      <div class="faq">
+        <details open><summary>Czy mogę przyjść tylko na konsultację?</summary><p>Tak — odpowiedź krótka, konkretna, z jednym linkiem do rezerwacji.</p></details>
+        <details><summary>Jak wygląda dostęp do kursu online?</summary><p>…</p></details>
+        <details><summary>Czy dostanę fakturę na szkolenie?</summary><p>…</p></details>
+      </div>
+      <div class="plabel" style="margin-top:8px">MobileCTA · przyklejony pasek na telefonie (po zjechaniu z hero)</div>
+      <div class="mobile-cta" style="max-width:380px"><a class="icon-btn" href="#" aria-label="Zadzwoń"><svg><use href="#i-phone"/></svg></a><a class="btn btn-primary btn-sm" href="#">Umów wizytę <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a></div>
+    </section>
+  </div>
+
+  <!-- NAGŁÓWKI -->
+  <section class="panel">
+    <div class="plabel">SiteHeader · solid (podstrony) i --over (na hero wideo) · aktywna strona = fioletowa kropka</div>
+    <div class="demo-header"><header class="site-header"><div class="container site-header__in"><a class="logo" href="#"><span class="logo__word">Privé</span><span class="logo__club">Club</span></a><nav class="nav"><a href="#" aria-current="page">Oferta</a><a href="#">Efekty</a><a href="#">Rolki</a><a href="#">Akademia</a><a href="#">O nas</a><a href="#">Cennik</a></nav><span class="site-header__sep"></span><a class="btn btn-primary btn-sm" href="#">Umów wizytę <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a></div></header></div>
+    <div class="demo-header" style="position:relative;height:88px;border:0"><div class="ph ph--salon"></div><header class="site-header site-header--over" style="position:absolute"><div class="container site-header__in"><a class="logo" href="#"><span class="logo__word">Privé</span><span class="logo__club">Club</span></a><nav class="nav"><a href="#">Oferta</a><a href="#">Efekty</a><a href="#">Rolki</a><a href="#">Akademia</a><a href="#">O nas</a><a href="#">Cennik</a></nav><span class="site-header__sep"></span><a class="btn btn-light btn-sm" href="#">Umów wizytę <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a></div></header></div>
+    <div class="plabel" style="margin-top:12px">SectionHead · kicker + H2 z jednym słowem kursywą + lead / CTA po prawej</div>
+    <div class="section-head" style="margin:0">
+      <div class="section-head__main"><span class="kicker">Oferta</span><h2 class="h2">Zabiegi szyte na <em>miarę</em></h2></div>
+      <div class="section-head__aside"><p class="lead">Lead: 1–2 spokojne, konkretne zdania. Opcjonalnie btn-link.</p><a class="btn-link" href="#">Pełna oferta <svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+
+</main>
+<script src="kit.js"></script>
+</body>
+</html>

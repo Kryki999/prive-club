@@ -1,0 +1,542 @@
+// @ts-nocheck — zachowania strony przeniesione 1:1 z lookdevu (vanilla DOM). Do stopniowego rozbicia na hooki/komponenty.
+import { MEDIA } from "@/data/media";
+declare global { interface Window { __priveKit?: boolean } }
+
+/* Privé — zachowania lookdevu. Bez bibliotek, działa z file://.
+   W Next.js każdy blok = osobny hook/komponent kliencki.
+   v0.2: bloki 0 i 9–17 = flow inspirowany ploy.ai (rolki, sceny scrollowe, akordeon, lightbox, stopka). */
+
+/* Prawdziwe wideo: mapa materiałów jest w media.js (window.PRIVE_MEDIA = { scenes, reels }).
+   Wartość = ścieżka albo { loop, full, poster }. Brak wpisu = zostaje placeholder. */
+
+export function initKit(): void {
+  if (window.__priveKit) return; // jedna inicjalizacja na załadowanie strony (StrictMode woła efekty dwa razy)
+  window.__priveKit = true;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const render = new URLSearchParams(location.search).has("render");
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  if (render) document.documentElement.classList.add("is-render");
+  const still = reduce || render;
+
+  /* 0. Podmiana placeholderów na prawdziwe wideo (przed autoplayem z bloku 4) */
+  const mountVideo = (host, entry, opts = {}) => {
+    if (!host || !entry) return null;
+    const e = typeof entry === "string" ? { loop: entry } : entry;
+    const src = opts.sound ? (e.full || e.loop) : e.loop;
+    if (!src) return null;
+    const v = document.createElement("video");
+    v.className = "media"; v.src = src; v.muted = !opts.sound; v.loop = !opts.sound; v.playsInline = true; v.preload = opts.sound ? "auto" : "metadata";
+    if (e.poster) v.poster = e.poster;
+    if (!opts.sound) v.setAttribute("data-autoplay", ""); else v.autoplay = true;
+    v.addEventListener("error", () => v.remove());
+    const ph = host.querySelector(".ph");
+    ph ? ph.after(v) : host.prepend(v);
+    return v;
+  };
+  const SC = MEDIA.scenes || {}, RL = MEDIA.reels || {};
+  $$("[data-media]").forEach((el) => mountVideo(el, SC[el.dataset.media]));
+  // Rolki (pasek, panele) grają same, gdy są widoczne. Karty (filary, kategorie, realizacje) pokazują wybrany kadr,
+  // a pętla rusza dopiero po najechaniu myszką — zasada „jeden ruchomy element na ekran”. Na dotyku zostaje samo zdjęcie.
+  $$("a.reel[data-title]").forEach((r) => mountVideo(r, RL[r.dataset.title]));
+  const mountHover = (host, entry, opts = {}) => {
+    if (!host || !entry) return;
+    const e = typeof entry === "string" ? { loop: entry } : entry;
+    const still = e.still || e.poster;
+    if (still) {
+      const img = document.createElement("img");
+      img.className = "media media--still"; img.src = still; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+      const ph = host.querySelector(".ph"); ph ? ph.after(img) : host.prepend(img);
+    }
+    if (!fine || reduce || !e.loop || opts.still) return;
+    const v = document.createElement("video");
+    v.className = "media media--hover"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
+    v.addEventListener("error", () => v.remove());
+    (host.querySelector(".media--still") || host.querySelector(".ph") || host.firstChild).after(v);
+    let src = false;
+    host.addEventListener("mouseenter", () => {
+      if (!src) { v.src = e.loop; src = true; }
+      v.play().then(() => host.classList.add("is-hover-play")).catch(() => {});
+    });
+    host.addEventListener("mouseleave", () => { host.classList.remove("is-hover-play"); v.pause(); try { v.currentTime = 0; } catch (_) {} });
+  };
+  $$("a.vid[data-title], a.wcard[data-title]").forEach((r) => mountHover(r, RL[r.dataset.title]));
+  // karty zabiegów w panelach (01 Włosy, 02 Twarz, 03 Ciało, Dla panów): same zdjęcia — wideo ma tylko czwarta karta (rolka)
+  $$("a.vcard[data-title]").forEach((r) => mountHover(r, RL[r.dataset.title], { still: true }));
+
+  /* 0b. Pasek latających rolek: klonujemy zestaw, aż pokryje szerokość ekranu + zapas */
+  const fly = $("[data-fly]");
+  const flyTrack = fly && $("[data-fly-track]", fly);
+  const flySet = flyTrack ? [...flyTrack.children] : [];
+  if (flyTrack && !still) {
+    const setW0 = flyTrack.scrollWidth;
+    let guard = 0;
+    while (flyTrack.scrollWidth < setW0 + Math.max(innerWidth, 1600) * 1.2 && guard < 6) {
+      flySet.forEach((el) => {
+        const c = el.cloneNode(true);
+        c.setAttribute("aria-hidden", "true");
+        c.querySelectorAll("a").forEach((a) => (a.tabIndex = -1));
+        flyTrack.appendChild(c);
+      });
+      guard++;
+    }
+  }
+
+  /* 1. Kropka-kursor: rośnie nad elementami [data-cursor] (karty wideo, linki). Delegacja = działa też na klonach. */
+  if (fine && !render) {
+    const dot = document.createElement("div");
+    dot.className = "cursor-dot";
+    document.body.appendChild(dot);
+    let x = 0, y = 0, cx = 0, cy = 0;
+    addEventListener("mousemove", (e) => { x = e.clientX; y = e.clientY; dot.classList.add("is-on"); });
+    document.addEventListener("mouseleave", () => dot.classList.remove("is-on"));
+    const loop = () => { cx += (x - cx) * 0.22; cy += (y - cy) * 0.22; dot.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); };
+    loop();
+    const big = "a, button, .reel, .film, .work, .vid, .tcard, .acc__i, [data-cursor]";
+    document.addEventListener("mouseover", (e) => dot.classList.toggle("is-big", !!e.target.closest(big)));
+  }
+
+  /* 2. Okrągłe „ZOBACZ” podąża za kursorem w karcie oferty */
+  $$(".svc__media").forEach((m) => {
+    const c = m.querySelector(".svc__cursor");
+    if (!c) return;
+    m.addEventListener("mousemove", (e) => {
+      const r = m.getBoundingClientRect();
+      c.style.left = e.clientX - r.left + "px";
+      c.style.top = e.clientY - r.top + "px";
+    });
+  });
+
+  /* 3. Pasek rolek (v0.1, CSS marquee): duplikujemy ścieżkę, żeby marquee było bez szwu */
+  $$(".reel-rail__track").forEach((t) => {
+    if (t.dataset.cloned) return;
+    [...t.children].forEach((ch) => { const c = ch.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.tabIndex = -1; t.appendChild(c); });
+    t.dataset.cloned = "1";
+  });
+
+  /* 4. Prawdziwe wideo: autoplay bez dźwięku tylko gdy widoczne; przy reduced-motion sam poster */
+  const vids = $$("video[data-autoplay]");
+  if (!reduce && vids.length) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.35 });
+    vids.forEach((v) => { v.muted = true; v.playsInline = true; v.loop = true; io.observe(v); });
+  }
+
+  /* 5. Przed / po */
+  $$(".ba").forEach((ba) => {
+    const r = ba.querySelector('input[type="range"]');
+    if (!r) return;
+    const set = () => ba.style.setProperty("--pos", r.value + "%");
+    r.addEventListener("input", set); set();
+  });
+
+  /* 6. Chipy filtra i sloty — wybór jednego */
+  $$("[data-group]").forEach((g) => {
+    g.addEventListener("click", (e) => {
+      const b = e.target.closest(".chip, .slot");
+      if (!b || b.disabled) return;
+      g.querySelectorAll(".chip, .slot").forEach((x) => x.classList.toggle("is-active", x === b));
+    });
+  });
+
+  /* 7. Wejście sekcji */
+  const rv = $$(".reveal");
+  if (still) rv.forEach((el) => el.classList.add("is-in"));
+  else {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+    rv.forEach((el) => io.observe(el));
+  }
+
+  /* 8. ?render=1 zatrzymuje animacje do zrzutów (klasa ustawiona na górze) */
+
+  /* ═════ v0.2 — FLOW ═════ */
+
+  /* 9. Nawigacja: pigułka dostaje tło po zjechaniu; burger otwiera arkusz */
+  const nv = $("[data-nv]");
+  const sheet = $("[data-sheet]");
+  // telefon: pigułka [☰ logo] rozwija się w kartę menu (jak w ploy), ☰ zamienia się w ×
+  const burger = $("[data-burger]");
+  const setMenu = (open) => {
+    if (!sheet || !burger) return;
+    sheet.classList.toggle("is-open", open); nv?.classList.toggle("is-menu", open);
+    burger.setAttribute("aria-expanded", String(open)); burger.setAttribute("aria-label", open ? "Zamknij menu" : "Menu");
+    burger.innerHTML = `<svg><use href="#i-${open ? "close" : "menu"}"/></svg>`;
+  };
+  burger?.addEventListener("click", (e) => { e.stopPropagation(); setMenu(!sheet.classList.contains("is-open")); });
+  sheet?.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", (e) => { if (sheet?.classList.contains("is-open") && !e.target.closest("[data-sheet], [data-nv]")) setMenu(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+
+  /* 10. Hero: wjazd nagłówka po wczytaniu fontów; pauza tła; zamknięcie ogłoszenia */
+  const hero = $("[data-hero]");
+  const loaded = () => document.body.classList.add("is-loaded");
+  if (still) loaded(); else (document.fonts?.ready || Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(loaded)));
+  $("[data-note-x]")?.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); $("[data-note]").hidden = true; });
+  // desktop: kafelek promocji „płynie” w lewym dolnym rogu ekranu, dopóki nie zjedziemy poniżej rolek; wraca po przewinięciu w górę
+  const note = $("[data-note]"), railSec = $("#rolki");
+
+  /* 11. Pasek rolek (jak MOTH): prosty rząd, STAŁA prędkość w tle (scroll jej nie zmienia); hover zatrzymuje, żeby kliknąć; można przeciągać */
+  let flyDragged = false;
+  if (fly && !still) {
+    const items = [...flyTrack.children];
+    let setW = 0, x = 0, mul = 1, hover = false, visible = true, last = performance.now(), drag = null;
+    const measure = () => {
+      const gap = parseFloat(getComputedStyle(flyTrack).columnGap) || 0;
+      setW = flySet.reduce((s, el) => s + el.offsetWidth + gap, 0);
+    };
+    measure(); addEventListener("resize", measure);
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(fly);
+    fly.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
+    fly.addEventListener("pointerleave", () => (hover = false));
+    fly.addEventListener("pointerdown", (e) => { drag = { last: e.clientX, t: performance.now(), vel: 0, moved: 0, id: e.pointerId }; flyDragged = false; });
+    fly.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const now = performance.now(), dx = e.clientX - drag.last;
+      drag.last = e.clientX; drag.moved += Math.abs(dx);
+      drag.vel = dx / Math.max(1, now - drag.t) * 1000; drag.t = now;
+      if (drag.moved > 6 && !drag.cap) { drag.cap = true; flyDragged = true; fly.setPointerCapture(drag.id); fly.classList.add("is-drag"); }
+      if (drag.cap) x += dx;
+    });
+    const end = () => { drag = null; fly.classList.remove("is-drag"); };
+    fly.addEventListener("pointerup", end); fly.addEventListener("pointercancel", end);
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (visible && setW) {
+        const base = innerWidth < 900 ? 28 : 42;  // px/s — stała
+        mul = lerp(mul, hover ? 0 : 1, 0.08);
+        if (!drag?.cap) x -= base * mul * dt;
+        x = ((x % setW) + setW) % setW - setW;
+        flyTrack.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  /* 12. Lightbox rolek: klik w dowolną .reel[data-reel]; strzałki, Esc, klik w tło */
+  const lb = $("[data-lb]");
+  if (lb) {
+    let list = [], i = 0, lastFocus = null;
+    const show = () => {
+      const r = list[i], player = $("[data-lb-player]", lb);
+      player.innerHTML = `<div class="ph ph--${r.dataset.ph || "plum"}"></div>`;
+      mountVideo(player, MEDIA.reels[r.dataset.title], { sound: true });
+      $("[data-lb-title]", lb).textContent = r.dataset.title;
+      $("[data-lb-cat]", lb).textContent = r.dataset.cat || "";
+      $("[data-lb-prev]", lb).disabled = $("[data-lb-next]", lb).disabled = list.length < 2;
+    };
+    const open = (r) => {
+      const base = flySet.map((el) => el.querySelector(".reel"));
+      const inFly = r.closest("[data-fly]");
+      list = inFly ? base : [r];
+      i = Math.max(0, list.findIndex((b) => b.dataset.title === r.dataset.title));
+      lastFocus = document.activeElement; lb.hidden = false; document.body.style.overflow = "hidden";
+      show(); $("[data-lb-close]", lb).focus();
+    };
+    const close = () => { lb.hidden = true; document.body.style.overflow = ""; $("[data-lb-player]", lb).innerHTML = ""; lastFocus?.focus?.(); };
+    const step = (d) => { if (list.length < 2) return; i = (i + d + list.length) % list.length; show(); };
+    document.addEventListener("click", (e) => {
+      const r = e.target.closest("a.reel[data-reel]");
+      if (!r) return;
+      e.preventDefault();
+      if (r.closest("[data-fly]") && flyDragged) return;
+      open(r);
+    });
+    $("[data-lb-close]", lb).addEventListener("click", close);
+    $("[data-lb-cta]", lb).addEventListener("click", close);
+    $("[data-lb-prev]", lb).addEventListener("click", () => step(-1));
+    $("[data-lb-next]", lb).addEventListener("click", () => step(1));
+    lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+    addEventListener("keydown", (e) => { if (lb.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+  }
+
+  /* 12b. Odtwarzacz realizacji (jak MOTH): klik w .vid otwiera pionowy film z kontrolkami i dźwiękiem; „Odtwórz” podąża za kursorem */
+  const vm = $("[data-vm]");
+  if (vm) {
+    let lastF = null;
+    const player = $("[data-vm-player]", vm);
+    const close = () => { vm.hidden = true; document.body.style.overflow = ""; player.innerHTML = ""; lastF?.focus?.(); };
+    const open = (from, entry, cap, ph = "plum") => {
+      lastF = from; vm.hidden = false; document.body.style.overflow = "hidden";
+      player.innerHTML = `<div class="ph ph--${ph}"></div>`;
+      const v = mountVideo(player, entry, { sound: true });
+      if (v) v.controls = true;
+      $("[data-vm-cap]", vm).textContent = cap;
+      $("[data-vm-close]", vm).focus();
+    };
+    document.addEventListener("click", (e) => {
+      // ▶ w hero: film o salonie z lektorem
+      const f = e.target.closest("[data-film-open]");
+      if (f) { e.preventDefault(); open(f, SC.film, "Poznaj salon · Privé Beauty & Hair"); return; }
+      const c = e.target.closest("a.vid[data-vid]");
+      if (!c) return;
+      e.preventDefault();
+      open(c, RL[c.dataset.title], `${c.dataset.title} · ${c.dataset.cat} · Privé Beauty & Hair`, c.dataset.ph);
+    });
+    $("[data-vm-close]", vm).addEventListener("click", close);
+    vm.addEventListener("click", (e) => { if (e.target === vm) close(); });
+    addEventListener("keydown", (e) => { if (!vm.hidden && e.key === "Escape") close(); });
+    $$(".vid").forEach((c) => c.addEventListener("mousemove", (e) => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px");
+    }));
+  }
+
+  /* 13. Zdanie odsłaniane scrollem: dzielimy na słowa (<em> zostaje jednym słowem) */
+  const sayText = $("[data-say-text]");
+  const sayWords = [];
+  if (sayText) {
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(part); return; }
+          const s = document.createElement("span"); s.className = "wd"; s.textContent = part; frag.append(s); sayWords.push(s);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) { n.classList.add("wd"); sayWords.push(n); }
+    });
+    walk(sayText);
+  }
+  // Płynne „zapalanie” jak w ploy.ai: miękka krawędź przesuwa się po tekście linia po linii, przez środek liter (nie słowo po słowie).
+  // Każde słowo ma maskę z gradientem; --e = pozycja krawędzi w pikselach względem lewego brzegu słowa.
+  let sayPath = [], sayLen = 1, sayLast = -1;
+  const sayMeasure = () => {
+    if (!sayWords.length) return;
+    const lines = [];
+    sayWords.forEach((w) => { // offset* = układ bez transformacji (scena skaluje się przy wjeździe)
+      const r = { top: w.offsetTop, left: w.offsetLeft, right: w.offsetLeft + w.offsetWidth, height: w.offsetHeight };
+      let ln = lines.find((l) => Math.abs(l.top - r.top) < r.height * 0.5);
+      if (!ln) { ln = { top: r.top, left: r.left, right: r.right, words: [] }; lines.push(ln); }
+      ln.left = Math.min(ln.left, r.left); ln.right = Math.max(ln.right, r.right); ln.words.push({ w, left: r.left });
+    });
+    lines.sort((a, b) => a.top - b.top);
+    let acc = 0; sayPath = [];
+    lines.forEach((ln) => { ln.words.forEach(({ w, left }) => sayPath.push({ w, at: acc + (left - ln.left) })); acc += ln.right - ln.left; });
+    sayLen = Math.max(1, acc); sayLast = -1;
+  };
+  const sweep = (p) => {
+    if (!sayPath.length) return;
+    const soft = parseFloat(getComputedStyle(sayText).fontSize) * 0.9 || 60; // szerokość miękkiej krawędzi
+    const x = -soft + p * (sayLen + 2 * soft);
+    if (Math.abs(x - sayLast) < 0.5) return; sayLast = x;
+    sayPath.forEach(({ w, at }) => w.style.setProperty("--e", (x - at).toFixed(1) + "px"));
+  };
+  if (sayText) {
+    sayText.style.setProperty("--soft", "0.45em");
+    sayMeasure(); addEventListener("resize", sayMeasure); document.fonts?.ready.then(sayMeasure);
+    if (still) sweep(1);
+  }
+
+  /* 14. Stopka: litery „PRIVÉ” wskakują sprężyście, gdy stopka wjedzie */
+  const ftBig = $("[data-ft-big]");
+  if (ftBig) {
+    const em = ftBig.querySelector("em");
+    const txt = ftBig.firstChild.textContent.trim();
+    ftBig.innerHTML = "";
+    [...txt].forEach((c, k) => { const s = document.createElement("span"); s.className = "ch"; s.textContent = c; s.setAttribute("aria-hidden", "true"); s.style.setProperty("--d", k * 0.06 + "s"); s.style.setProperty("--r", (k % 2 ? 8 : -8) + "deg"); ftBig.append(s); });
+    const sp = document.createElement("span"); sp.className = "ch ch--sp"; ftBig.append(sp);
+    if (em) { em.classList.add("ch"); em.setAttribute("aria-hidden", "true"); em.style.setProperty("--d", txt.length * 0.06 + 0.1 + "s"); em.style.setProperty("--r", "6deg"); ftBig.append(em); }
+    const ft = $("[data-ft]");
+    if (still) ft.classList.add("is-in");
+    else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { ft.classList.add("is-in"); o.disconnect(); } }, { threshold: 0.2 }).observe(ft);
+  }
+
+  /* 14b. Logo „PRIVÉ / beauty & hair”: litery wskakują sprężyście, gdy logo wjedzie na ekran (data-pv-enter);
+          na myszce podskakuje litera pod kursorem (CSS :hover), na telefonie dotknięcie puszcza falę przez całe logo */
+  $$("[data-pv]").forEach((pv) => {
+    const ls = $$(".pl:not(.pl--sp)", pv);
+    if (pv.hasAttribute("data-pv-enter")) {
+      if (still) pv.classList.add("is-in");
+      else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { pv.classList.add("is-in"); o.disconnect(); } }, { threshold: 0.4 }).observe(pv);
+    }
+    const wave = () => ls.forEach((l, i) => {
+      l.classList.remove("is-wob"); void l.offsetWidth;
+      l.style.setProperty("--wd", i * 0.045 + "s"); l.classList.add("is-wob");
+    });
+    ls.forEach((l) => l.addEventListener("animationend", () => l.classList.remove("is-wob")));
+    pv.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" && !still) wave(); });
+  });
+
+  /* 15. Karuzela efektów: strzałki przewijają o jedną kartę */
+  const car = $("[data-car]");
+  if (car) {
+    const prev = $("[data-car-prev]"), next = $("[data-car-next]");
+    const by = () => (car.firstElementChild?.offsetWidth || 300) + 16;
+    prev?.addEventListener("click", () => car.scrollBy({ left: -by() }));
+    next?.addEventListener("click", () => car.scrollBy({ left: by() }));
+    const upd = () => { if (prev) prev.disabled = car.scrollLeft < 8; if (next) next.disabled = car.scrollLeft > car.scrollWidth - car.clientWidth - 8; };
+    car.addEventListener("scroll", upd, { passive: true }); upd();
+  }
+
+  /* 16. Akordeon akademii: na desktopie otwiera się karta, która minęła 55% ekranu; klik działa zawsze */
+  const accItems = $$("[data-acc-i]");
+  let accManual = 0;
+  const setAcc = (k) => accItems.forEach((it, j) => it.classList.toggle("is-open", j === k));
+  accItems.forEach((it, k) => it.querySelector(".acc__h").addEventListener("click", () => { setAcc(k); accManual = performance.now(); }));
+
+  /* 16b. Opinie: karty same przewijają się w oknie co ~2,8 s (górna gaśnie i rozmywa się, od dołu wjeżdża następna).
+         Działa w tle, tylko gdy sekcja jest widoczna; hover zatrzymuje. Pętla bez szwu dzięki klonom. */
+  const ops = $("[data-ops]")?.closest(".ops");
+  if (ops) {
+    const win = $("[data-ops-win]", ops), feed = $("[data-ops-feed]", ops);
+    const orig = [...feed.children];
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { ops.classList.add("is-in"); o.disconnect(); } }, { threshold: 0.3 }).observe(ops);
+    if (!still && orig.length > 3) {
+      orig.forEach((c) => { const k = c.cloneNode(true); k.setAttribute("aria-hidden", "true"); feed.appendChild(k); });
+      const cards = [...feed.children];
+      let i = 0, vis = false, hov = false;
+      const paint = () => {
+        const sY = cards[i].offsetTop, W = win.clientHeight;
+        feed.style.transform = `translate3d(0,${-sY}px,0)`;
+        cards.forEach((c) => {
+          const t = c.offsetTop - sY;
+          c.classList.toggle("is-out", t < -4);
+          c.classList.toggle("is-below", t + c.offsetHeight > W + 4);
+        });
+      };
+      const step = () => {
+        if (!vis || hov || document.hidden) return;
+        i++;
+        paint();
+        if (i === orig.length) setTimeout(() => { feed.classList.add("is-jump"); i = 0; paint(); feed.offsetHeight; feed.classList.remove("is-jump"); }, 950);
+      };
+      paint(); addEventListener("resize", paint);
+      new IntersectionObserver(([e]) => (vis = e.isIntersecting), { threshold: 0.25 }).observe(win);
+      win.addEventListener("mouseenter", () => (hov = true)); win.addEventListener("mouseleave", () => (hov = false));
+      setInterval(step, 2800);
+    }
+  }
+
+  /* 16c. Trzy światy: gdy sekcja wejdzie w kadr, słowa wjeżdżają z boków, a karty wlatują pod kątem (CSS, raz) */
+  const worlds = $("[data-worlds]")?.closest(".worlds");
+  if (worlds) {
+    if (still) worlds.classList.add("is-in");
+    else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { worlds.classList.add("is-in"); o.disconnect(); } }, { threshold: 0.3 }).observe(worlds);
+  }
+
+  /* 16b. Kropki pod karuzelami — gdy rząd kart zamienia się w poziomą karuzelę (telefon/tablet):
+         pokazują liczbę kart i aktualną, klik przewija do karty. Na szerokim ekranie same się chowają. */
+  $$(".wcards, .panel__grid, .bas, .vids").forEach((row) => {
+    const items = Array.from(row.children);
+    if (items.length < 2) return;
+    const dots = document.createElement("div");
+    dots.className = "cdots"; dots.setAttribute("role", "tablist"); dots.setAttribute("aria-label", "Przewijanie kart");
+    dots.innerHTML = items.map((_, i) => `<button type="button" role="tab" aria-label="Karta ${i + 1} z ${items.length}"></button>`).join("");
+    row.after(dots);
+    const btns = Array.from(dots.children);
+    const at = (it) => row.scrollLeft + it.getBoundingClientRect().left - row.getBoundingClientRect().left;
+    const cur = () => {
+      const x = row.scrollLeft + row.clientWidth / 2;
+      let best = 0, bd = Infinity;
+      items.forEach((it, i) => { const d = Math.abs(at(it) + it.offsetWidth / 2 - x); if (d < bd) { bd = d; best = i; } });
+      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) best = items.length - 1;
+      if (row.scrollLeft <= 4) best = 0;
+      btns.forEach((b, i) => { b.setAttribute("aria-selected", String(i === best)); });
+    };
+    const sync = () => { const ox = getComputedStyle(row).overflowX; dots.hidden = (ox !== "auto" && ox !== "scroll") || row.scrollWidth <= row.clientWidth + 4; cur(); };
+    btns.forEach((b, i) => b.addEventListener("click", () => {
+      const pad = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+      row.scrollTo({ left: at(items[i]) - pad, behavior: "smooth" });
+    }));
+    let raf = 0;
+    row.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(cur); }, { passive: true });
+    new ResizeObserver(sync).observe(row);
+    sync();
+  });
+
+  /* 17. Efekty zależne od scrolla — bez przypinania strony; jedna pętla rAF */
+  const say = $("[data-say]"), sayFilm = $("[data-say-film]"), saySub = $("[data-say-sub]");
+  const panels = $$("[data-panel]");
+  const desk = matchMedia("(min-width: 901px)");
+  const prog = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
+  const headerH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 80;
+
+  const mapSec = $("#mapa");
+  let lastY = scrollY;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = innerHeight, y = scrollY;
+    nv?.classList.toggle("is-scrolled", y > 12);
+    // Nagłówek: chowa się przy przewijaniu w dół, wraca przy lekkim ruchu w górę
+    const dy = y - lastY;
+    if (y < 80 || sheet?.classList.contains("is-open")) nv?.classList.remove("is-hidden");
+    else if (dy > 6) nv?.classList.add("is-hidden");
+    else if (dy < -6) nv?.classList.remove("is-hidden");
+    if (Math.abs(dy) > 6 || y < 80) lastY = y;
+    // Mapa na stronie (telefon): po wybraniu strefy chowamy nagłówek i dolny pasek, żeby nie zasłaniały karty
+    if (mapSec) {
+      const r = mapSec.getBoundingClientRect();
+      const on = !desk.matches && !!mapSec.querySelector(".mp.is-zoom") && r.top < vh * 0.5 && r.bottom > vh * 0.5;
+      document.documentElement.classList.toggle("mp-focus", on);
+    }
+    if (note && railSec) note.classList.toggle("is-away", desk.matches && railSec.getBoundingClientRect().bottom < vh * 0.55);
+    if (still) return;
+
+    // Hero: lekki zoom tła i odjazd treści
+    if (hero) {
+      const p = clamp(y / (hero.offsetHeight || vh));
+      hero.style.setProperty("--hs", (1 + p * 0.12).toFixed(4));
+    }
+
+    // Zdanie: bez przypinania. Gdy sekcja wjeżdża, kadr rozszerza się do pełnego ekranu, a słowa zapalają się po kolei
+    if (say) {
+      const r = say.getBoundingClientRect();
+      const k = 1 - ease(clamp((vh - r.top) / (vh * 0.95)));
+      if (sayFilm) sayFilm.style.setProperty("--k", k.toFixed(4));
+      say.style.setProperty("--k", k.toFixed(4));
+      // słowa zapalają się względem samego napisu (nie sekcji): start, gdy środek napisu wchodzi na ~88% wysokości ekranu,
+      // komplet, gdy dochodzi do ~52% — tak samo na każdej rozdzielczości i proporcji ekranu
+      // start dopiero, gdy cały napis jest na ekranie; koniec, gdy jego górna krawędź dojedzie pod nagłówek —
+      // dzięki temu zapalanie rozkłada się na możliwie długi odcinek przewijania
+      const tr = sayText.getBoundingClientRect(), y0 = vh * 0.97, y1 = headerH() + 12;
+      const p = clamp((y0 - tr.bottom) / Math.max(vh * 0.25, y0 - tr.height - y1));
+      sweep(p);
+      if (saySub) saySub.style.setProperty("--lit", clamp(p * 1.8 - 0.8).toFixed(3));
+    }
+
+    // Panele: następny najeżdża na poprzedni, a poprzedni lekko się cofa (skala i jasność)
+    {
+      panels.forEach((pn, j) => {
+        const nx = panels[j + 1];
+        const st = nx ? (nx._st ?? headerH()) : 0;
+        const q = nx ? clamp(1 - (nx.getBoundingClientRect().top - st) / (vh - st)) : 0;
+        pn.style.setProperty("--q", q.toFixed(3));
+      });
+    }
+
+    // Akordeon: aktywna karta wg pozycji (chyba że ktoś niedawno kliknął)
+    if (accItems.length && desk.matches && performance.now() - accManual > 1500) {
+      let k = 0;
+      accItems.forEach((it, j) => { if (it.getBoundingClientRect().top < vh * 0.55) k = j; });
+      setAcc(k);
+    }
+  };
+  // Stos paneli: panel przykleja się dopiero, gdy CAŁY jest na ekranie (wysoki panel — gdy jego dół dojedzie do dołu ekranu).
+  // Dzięki temu następny panel nigdy nie zakrywa kart, których jeszcze nie było widać.
+  const placePanels = () => {
+    const hh = headerH(), fr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--frame")) || 12;
+    // telefon: dolny pasek (telefon + konfigurator) zasłania dół ekranu — panel przykleja się nad nim, żeby kropki pod kartami były widoczne
+    const cta = document.querySelector(".mobile-cta--fixed");
+    const ctaOn = cta && getComputedStyle(cta).display !== "none" && cta.offsetHeight;
+    const bot = ctaOn ? cta.offsetHeight + (parseFloat(getComputedStyle(cta).bottom) || 12) + 8 : fr;
+    panels.forEach((pn) => {
+      pn.style.setProperty("--q", 0);
+      const st = Math.min(hh, innerHeight - pn.offsetHeight - bot);
+      pn._st = st; pn.style.setProperty("--st", st + "px");
+    });
+  };
+  if (!render) { placePanels(); addEventListener("resize", placePanels); document.fonts?.ready.then(placePanels); }
+
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  // wybór/zamknięcie strefy w mapie nie zawsze przewija stronę — sprawdzamy stan po kliknięciu
+  mapSec?.addEventListener("click", () => { setTimeout(onScroll, 60); setTimeout(onScroll, 700); });
+  update();
+}

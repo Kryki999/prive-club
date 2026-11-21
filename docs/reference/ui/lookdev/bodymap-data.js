@@ -1,0 +1,223 @@
+/* Privé — „Problemy i wskazania”: dane strefa → problem → zabiegi.
+   Źródło: sekcja „Problemy i wskazania” na prive-club.pl (sprawdzone 21.11.2026). Nazwy zabiegów jak na stronie (poprawione literówki),
+   nazwy problemów skrócone, „Rozstępy, blizny, wiotkość” (dekolt/klatka) rozdzielone na 3 problemy z tą samą listą.
+   Kolejność zabiegów = kolejność ze starej strony. Pole `top` (pierwsze 3) do wskazania przez salon. */
+(function () {
+  // Zabiegi: kod → [nazwa, grupa metody, kadr]
+  const T = {
+    mezo:   ["Mezoterapia igłowa", "ini", "panowie-twarz"],
+    aqua:   ["Mezoterapia igłowa (Aquashine, Nuavia Hydro)", "ini", "panowie-twarz"],
+    prp:    ["Osocze bogatopłytkowe (PRP)", "ini", "panowie-wlosy"],
+    prf:    ["Fibryna (PRF)", "ini", "panowie-wlosy"],
+    stym:   ["Stymulatory tkankowe", "ini", "panowie-twarz"],
+    guna:   ["Tropokolagen Guna", "ini", "panowie-twarz"],
+    lipo:   ["Lipoliza iniekcyjna", "ini", "modelowanie"],
+    cyj:    ["Dr. CYJ Hair Filler + lampa LED", "ini", "panowie-wlosy"],
+    karbo:  ["Karboksyterapia Julie", "ini", "karboksyterapia"],
+    dp:     ["Dermapen 4.0", "mik", "kosmetologia"],
+    dpex:   ["Mezoterapia mikroigłowa Dermapen 4.0 + egzosomy", "mik", "kosmetologia"],
+    dpprp:  ["Dermapen 4.0 + osocze bogatopłytkowe", "mik", "vid-rozstepy"],
+    prpmik: ["Osocze bogatopłytkowe + mikronakłuwanie", "ini", "panowie-wlosy"],
+    rfmprp: ["RF mikroigłowa + osocze bogatopłytkowe", "mik", "kosmetologia"],
+    rfm:    ["RF mikroigłowa", "mik", "kosmetologia"],
+    bio:    ["BioRePeel + mikronakłuwanie", "mik", "kosmetologia"],
+    rf:     ["Radiofrekwencja", "mik", "kosmetologia"],
+    elight: ["Laserowe usuwanie przebarwień E-Light IPL + RF", "las", "peelingi-laser"],
+    elightN:["Laserowe zamykanie naczynek E-Light IPL + RF", "las", "peelingi-laser"],
+    elightR:["Laserowe usuwanie rumienia E-Light IPL + RF", "las", "peelingi-laser"],
+    elightT:["Laserowe leczenie trądziku E-Light IPL + RF", "las", "peelingi-laser"],
+    efoto:  ["Fotoodmładzanie E-Light IPL + RF", "las", "peelingi-laser"],
+    ssr:    ["Fotoodmładzanie światłem SSR", "las", "peelingi-laser"],
+    led:    ["Lampa LED (światłoterapia)", "las", "filar-twarz"],
+    shr:    ["Depilacja laserowa SHR Epil Motion", "dep", "depilacja"],
+    wosk:   ["Depilacja woskiem", "dep", "depilacja"],
+    pca:    ["Peelingi chemiczne PCA Skin", "pee", "peelingi-laser"],
+    prx:    ["PRX-T33", "pee", "peelingi-laser"],
+    pqage:  ["PQAge", "pee", "peelingi-laser"],
+    fer:    ["Ferulic Xpress", "pee", "peelingi-laser"],
+    mlift:  ["Mangolift Collagen Therapy DermaQuest", "pee", "peelingi-laser"],
+    mpeel:  ["Mangopeel DermaQuest", "pee", "peelingi-laser"],
+    azel:   ["Azelaicpeel DermaQuest", "pee", "peelingi-laser"],
+    pump:   ["Terapeutyczny zabieg dyniowy DermaQuest", "pee", "peelingi-laser"],
+    sky:    ["SkyBioPeel", "pee", "peelingi-laser"],
+    biop:   ["BioRePeel", "pee", "peelingi-laser"],
+    peel:   ["Peelingi chemiczne", "pee", "peelingi-laser"],
+    kaw:    ["Peeling kawitacyjny", "pie", "filar-twarz"],
+    storz:  ["Fala uderzeniowa Storz Medical", "mod", "modelowanie"],
+    storzf: ["Storz Medical — twarz", "mod", "modelowanie"],
+    xwave:  ["Fala akustyczna BTL X-Wave", "mod", "modelowanie"],
+    lpg:    ["Endermologia LPG Alliance", "mod", "vid-endermologia"],
+    cavi:   ["Endermologia Cavi Lipo Dex", "mod", "vid-endermologia"],
+    elift:  ["Endermolift LPG Alliance", "mod", "vid-endermologia"],
+    geneo:  ["Geneo", "pie", "filar-twarz"],
+    kobido: ["Masaż Kobido", "pie", "filar-twarz"],
+    masaz:  ["Masaż twarzy", "pie", "filar-twarz"],
+    nmf:    ["Dottore NMF Xpress", "pie", "filar-twarz"],
+    ross:   ["Dottore Rossatore", "pie", "filar-twarz"],
+    oxy:    ["Oksybrazja", "pie", "filar-twarz"],
+    manual: ["Oczyszczanie manualne", "pie", "filar-twarz"],
+    mikro:  ["Mikrodermabrazja", "pie", "filar-twarz"],
+    pcaoxy: ["Oxygenating Trio PCA", "pie", "filar-twarz"],
+    hc:     ["Przeszczep włosów Hair Clinic Privé", "hc", "panowie-wlosy"]
+  };
+
+  const GROUPS = {
+    las: "Laser i światło",
+    mik: "Mikronakłuwanie i RF",
+    ini: "Iniekcje i osocze",
+    mod: "Modelowanie i endermologia",
+    pee: "Peelingi medyczne",
+    pie: "Pielęgnacja i masaż",
+    dep: "Depilacja",
+    hc:  "Hair Clinic Privé"
+  };
+
+  const P = {
+    wypadanie: "Wypadanie włosów", owlosienie: "Niechciane owłosienie", rozstepy: "Rozstępy", blizny: "Blizny",
+    cesarka: "Blizna po cesarce", cellulit: "Cellulit", tluszcz: "Tkanka tłuszczowa", jedrnosc: "Utrata jędrności",
+    wiotkosc: "Wiotkość skóry", obrzeki: "Obrzęki", przebarwienia: "Przebarwienia", odmladzanie: "Odmładzanie skóry",
+    zmarszczki: "Zmarszczki", oczy: "Okolice oczu", podbrodek: "Podwójny podbródek", naczynka: "Naczynka",
+    owal: "Owal twarzy", pory: "Rozszerzone pory", suchosc: "Suchość skóry", oczyszczanie: "Oczyszczanie skóry",
+    tradzik: "Trądzik i zaczerwienienia", objetosc: "Utrata objętości", blask: "Utrata blasku"
+  };
+
+  // wspólne listy
+  const L = {
+    wyp: ["mezo", "prp", "prf", "cyj", "karbo", "hc", "dpex"],
+    dlOdm: ["mezo", "stym", "karbo", "prp", "prf", "ssr", "dp", "rfm", "guna", "led"],
+    dlPrz: ["elight", "pca", "ssr", "dp", "prx"],
+    dek: ["dp", "karbo", "rfm", "prp", "prf", "mezo", "stym", "bio", "prx", "pqage", "fer", "mlift", "mpeel", "ssr", "guna", "peel"],
+    brzRoz: ["dpprp", "rfm", "karbo", "prp", "prf", "mezo", "bio"],
+    brzJed: ["dp", "rfm", "storz", "xwave", "lpg", "cavi", "guna"],
+    szyBl: ["dp", "mezo", "prf", "prp", "karbo", "bio"],
+    szyOdm: ["ssr", "prf", "stym", "rfm", "dp", "geneo", "mezo", "mlift", "mpeel", "prp", "pqage", "sky", "biop", "prx", "pca", "elift", "rf", "karbo"],
+    szyWio: ["rfm", "mezo", "prp", "stym", "karbo", "dp"],
+    szyZm: ["rfm", "dp", "mezo", "prf", "prp", "stym", "mlift", "mpeel", "pqage", "sky", "biop", "prx", "pca", "efoto", "karbo", "elift", "rf", "geneo"],
+    tw: {
+      blizny: ["dp", "bio", "rfm", "prp", "peel"],
+      oczy: ["karbo", "mezo", "stym", "prf", "prp", "rfm", "dp"],
+      zmarszczki: ["rfm", "dp", "mezo", "prf", "prp", "stym", "mlift", "mpeel", "pqage", "sky", "biop", "prx", "pca", "fer", "ssr", "karbo", "elift", "rf", "geneo", "kobido", "masaz", "led", "storzf", "guna"],
+      podbrodek: ["lipo", "cavi", "elift", "karbo", "storzf"],
+      naczynka: ["elightN"],
+      owal: ["elift", "cavi", "stym", "aqua", "prf", "guna", "kobido", "mlift"],
+      przebarwienia: ["elight", "ssr", "led", "pca", "mpeel", "mlift", "azel", "biop", "bio", "prx", "dp", "mezo"],
+      pory: ["dp", "rfm", "pca", "bio", "prx", "pump", "geneo"],
+      suchosc: ["nmf", "oxy", "dp", "mezo", "geneo", "prp", "prf", "stym", "pcaoxy", "kobido"],
+      oczyszczanie: ["geneo", "manual", "oxy", "kaw", "mikro"],
+      tradzik: ["elightR", "elightT", "pca", "azel", "ross", "nmf", "mezo", "stym", "karbo", "dp", "led"],
+      jedrnosc: ["rfm", "dp", "mezo", "stym", "prp", "prf", "mlift", "mpeel", "kobido", "efoto", "elift", "storzf"],
+      objetosc: ["mezo", "stym", "prx", "prp", "prf", "dp", "rfm", "pqage"],
+      blask: ["peel", "pca", "fer", "prx", "geneo", "oxy", "dp", "rfm", "mezo", "stym", "prp", "prf", "efoto", "pqage"],
+      wiotkosc: ["dp", "rfm", "stym", "mezo", "mlift", "mpeel", "prp", "efoto", "karbo", "kobido", "masaz", "storzf", "elift", "prx", "geneo"]
+    }
+  };
+
+  const face = (extra) =>
+    ["oczy", "zmarszczki", "przebarwienia", "naczynka", "tradzik", "pory", "owal", "podbrodek", "jedrnosc", "wiotkosc", "objetosc", "blask", "suchosc", "oczyszczanie", "blizny"]
+      .map((k) => [k, L.tw[k]]).concat(extra || []);
+
+  const common = {
+    wlosy: [["wypadanie", L.wyp]],
+    szyja: [["zmarszczki", L.szyZm], ["wiotkosc", L.szyWio], ["odmladzanie", L.szyOdm], ["blizny", L.szyBl]],
+    pachy: [["owlosienie", ["shr"]]],
+    intymne: [["owlosienie", ["shr"]]],
+    posladki: [
+      ["cellulit", ["lpg", "storz", "xwave", "cavi", "karbo", "lipo"]],
+      ["jedrnosc", ["lpg", "storz", "cavi", "karbo", "guna", "mezo"]],
+      ["wiotkosc", ["storz", "lpg", "karbo", "cavi", "rfmprp", "dpprp", "mezo"]],
+      ["rozstepy", ["dpprp", "karbo", "rfm", "stym", "bio"]],
+      ["blizny", ["dp", "bio", "rfm", "prp", "peel"]],
+      ["owlosienie", ["shr"]]
+    ],
+    nogi: [
+      ["cellulit", ["lpg", "cavi", "karbo", "storz", "xwave", "lipo", "mezo"]],
+      ["tluszcz", ["lpg", "lipo", "storz", "cavi", "karbo"]],
+      ["obrzeki", ["storz", "lpg", "cavi"]],
+      ["jedrnosc", ["lpg", "storz", "xwave", "dp", "karbo", "cavi"]],
+      ["wiotkosc", ["rfm", "storz", "xwave", "lpg", "cavi", "karbo"]],
+      ["rozstepy", ["bio", "dpprp", "karbo", "rfmprp", "storz", "prp"]],
+      ["blizny", ["dp", "karbo", "bio", "led", "rfm"]],
+      ["owlosienie", ["shr"]]
+    ]
+  };
+
+  // Strefy: id → [nazwa, widok (f/b), kadr kobieta, kadr mężczyzna]
+  const Z = {
+    wlosy: ["Włosy i skóra głowy", "f", "karboksyterapia", "panowie-wlosy"],
+    twarz: ["Twarz", "f", "kosmetologia", "panowie-twarz"],
+    szyja: ["Szyja", "f", "filar-twarz", "panowie-twarz"],
+    dekolt: ["Dekolt i piersi", "f", "peelingi-laser", ""],
+    klatka: ["Klatka piersiowa", "f", "", "depilacja"],
+    dlonie: ["Dłonie", "f", "peelingi-laser", "peelingi-laser"],
+    pachy: ["Pachy", "f", "depilacja", "depilacja"],
+    brzuch: ["Brzuch i talia", "f", "modelowanie", "modelowanie"],
+    intymne: ["Okolice intymne", "f", "filar-cialo", "panowie-cialo"],
+    posladki: ["Pośladki", "b", "vid-endermologia", "panowie-cialo"],
+    nogi: ["Nogi", "f", "vid-endermologia", "panowie-cialo"]
+  };
+
+  const zonesK = {
+    wlosy: common.wlosy,
+    twarz: face([["owlosienie", ["shr"]]]),
+    szyja: common.szyja,
+    dekolt: [["rozstepy", L.dek], ["blizny", L.dek], ["wiotkosc", L.dek]],
+    dlonie: [["odmladzanie", L.dlOdm], ["przebarwienia", L.dlPrz], ["owlosienie", ["shr", "wosk"]]],
+    pachy: common.pachy,
+    brzuch: [
+      ["cellulit", ["storz", "xwave", "lpg", "cavi", "karbo", "lipo", "mezo"], "Cellulit i tkanka tłuszczowa"],
+      ["jedrnosc", L.brzJed, "Utrata jędrności i wiotkość"],
+      ["rozstepy", L.brzRoz],
+      ["cesarka", ["dp", "rfm", "karbo", "prpmik", "led", "bio", "prf"]]
+    ],
+    intymne: common.intymne,
+    posladki: common.posladki,
+    nogi: common.nogi
+  };
+  const zonesM = {
+    wlosy: common.wlosy,
+    twarz: face([["owlosienie", ["shr"]]]),
+    szyja: common.szyja,
+    klatka: [["owlosienie", ["shr"]], ["rozstepy", L.dek], ["blizny", L.dek], ["wiotkosc", L.dek]],
+    dlonie: [["owlosienie", ["shr", "wosk"]], ["odmladzanie", L.dlOdm], ["przebarwienia", L.dlPrz]],
+    pachy: common.pachy,
+    brzuch: [
+      ["tluszcz", ["storz", "xwave", "lpg", "cavi", "karbo", "lipo"]],
+      ["jedrnosc", L.brzJed, "Utrata jędrności i wiotkość"],
+      ["rozstepy", L.brzRoz],
+      ["owlosienie", ["shr"]]
+    ],
+    intymne: common.intymne,
+    posladki: [
+      ["cellulit", ["lpg", "storz", "xwave", "lipo"]],
+      ["jedrnosc", ["lpg", "storz", "cavi", "karbo", "guna", "mezo"]],
+      ["wiotkosc", ["storz", "lpg", "karbo", "cavi", "rfmprp", "dpprp", "mezo"]],
+      ["rozstepy", ["dpprp", "karbo", "rfm", "stym", "bio"]],
+      ["blizny", ["dp", "bio", "rfm", "prp"]],
+      ["owlosienie", ["shr"]]
+    ],
+    nogi: common.nogi
+  };
+
+  // Podstrefy twarzy (drugi poziom zoomu)
+  const FACE = [
+    ["czolo", "Czoło", ["zmarszczki"]],
+    ["oczy", "Okolice oczu", ["oczy"]],
+    ["policzki", "Policzki", ["przebarwienia", "naczynka", "tradzik", "objetosc"]],
+    ["nos", "Strefa T i pory", ["pory", "oczyszczanie"]],
+    ["owal", "Owal i podbródek", ["owal", "podbrodek", "wiotkosc"]],
+    ["cala", "Cała twarz", ["jedrnosc", "blask", "suchosc", "blizny", "owlosienie"]]
+  ];
+
+  const build = (src, sex) =>
+    Object.keys(src).map((id) => ({
+      id, name: Z[id][0], view: Z[id][1], still: Z[id][sex === "k" ? 2 : 3],
+      problems: src[id].map(([key, list, label]) => ({ key, name: label || P[key], t: list }))
+    }));
+
+  window.PRIVE_BODY = {
+    T, GROUPS, P, FACE,
+    k: build(zonesK, "k"),
+    m: build(zonesM, "m"),
+    cat: (zoneId) => (zoneId === "wlosy" ? "wlosy" : zoneId === "twarz" || zoneId === "szyja" ? "twarz" : "cialo")
+  };
+})();

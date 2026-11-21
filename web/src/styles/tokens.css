@@ -1,0 +1,231 @@
+/* Privé Club — design tokens (źródło prawdy dla lookdevu i aplikacji Next.js).
+   Jeden zestaw nazw, dwa tony:
+   :root          = JASNY (biel + śliwkowy fiolet) — domyślny dla całej strony
+   .tone-dark     = CIEMNA „sala kinowa” — tylko sekcje wideo (rolki, realizacje, hero filmowe)
+   Zmieniasz tutaj, potem w kodzie. Komponent nigdy nie pyta o ton — bierze tokeny. */
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url(/fonts/archivo-latin-standard-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url(/fonts/archivo-latin-ext-standard-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/instrument-serif-latin-400-italic.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+FEFF;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/instrument-serif-latin-ext-400-italic.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/instrument-serif-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+FEFF;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/instrument-serif-latin-ext-400-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+A720-A7FF;
+}
+
+/* ───────── JASNY (domyślny) ───────── */
+:root {
+  /* Płótno */
+  --bg: #ffffff;
+  --bg-2: #f6f2f4;          /* v0.2: pudrowe płótno strony — karty i panele leżą na nim jak w ploy.ai */
+  --bg-inverse: #150e13;
+
+  /* Powierzchnie */
+  --surface: #ffffff;
+  --surface-2: #f6f1f4;
+  --surface-3: #ede4ea;
+
+  /* Linie */
+  --line: rgba(40, 14, 32, 0.1);
+  --line-strong: rgba(40, 14, 32, 0.22);
+
+  /* Tekst — śliwkowa czerń, nigdy czysta #000 */
+  --ink: #1b1219;
+  --ink-2: #5f5059;
+  --ink-3: #8e7f88;
+  --ink-inverse: #fbf7fa;
+
+  /* Akcent — fiolet marki (śliwka). Jedyny mocny kolor: akcja, aktywny stan, jedno słowo w nagłówku. */
+  --accent: #751f5e;
+  --accent-hi: #8f2c74;
+  --accent-deep: #561444;
+  --accent-text: #751f5e;
+  /* Fade „Sunset” (wybrany z trzech wariantów): od brzoskwini przez neonowy róż do śliwki.
+     --fade-sunset — na ciemnym tle / wideo; --fade-sunset-ink — ten sam zachód, ale z ciemniejszym startem, czytelny na jasnym tle */
+  --fade-sunset: linear-gradient(180deg, #FFD3B8 0%, #FF8FB8 26%, #E5007E 52%, #A3176F 74%, #751F5E 100%);
+  --fade-sunset-ink: linear-gradient(180deg, #FF9A6B 0%, #FF5FA8 28%, #E5007E 54%, #A3176F 78%, #751F5E 100%);
+  --fade-btn: linear-gradient(100deg, #751F5E 0%, #A3176F 34%, #E5007E 70%, #FF5FA8 100%);
+  --fade-text: var(--fade-sunset-ink);
+  /* „beauty & hair” pod PRIVÉ: jasna brzoskwinia jak na okładce; na jasnym tle ciemniejszy morelowy, żeby był czytelny */
+  --pv-sub: #EC7C52;
+  --accent-soft: rgba(117, 31, 94, 0.08);
+  --accent-tint: #f3e8f0;   /* tło chipów aktywnych, zaznaczeń */
+  --on-accent: #ffffff;
+
+  /* Iskra — róż marki. TYLKO punktowo: kropka „na żywo”, kursor, licznik. Nigdy tło ani przycisk. */
+  --spark: #e5007e;
+
+  /* v0.2 — Pastele paneli (z rodziny śliwki, jak kolorowe sceny w ploy.ai).
+     Tylko jako tło całego panelu sekcji / aktywnej karty. Tekst na nich = --ink. */
+  --tint-nude: #f1e6dc;    /* szampan — włosy */
+  --tint-rose: #f5dbe9;    /* pudrowy róż — kosmetologia */
+  --tint-lilac: #e6dcf1;   /* lila — trychologia / akademia */
+  --tint-ink: #1b1219;     /* ciemna karta na pastelu */
+
+  /* Feedback */
+  --ok: #2f8a5a;
+  --error: #c8323f;
+
+  /* Cienie */
+  --shadow-card: 0 1px 2px rgba(40, 14, 32, 0.05), 0 24px 60px -34px rgba(40, 14, 32, 0.32);
+  --shadow-float: 0 30px 80px -24px rgba(60, 14, 46, 0.38);
+  --shadow-accent: 0 14px 34px -14px rgba(117, 31, 94, 0.55);
+
+  color-scheme: light;
+}
+
+/* ───────── CIEMNY TON „SALA KINOWA” ───────── */
+.tone-dark {
+  --bg: #120c10;
+  --bg-2: #1a1218;
+  --bg-inverse: #ffffff;
+
+  --surface: #1d141b;
+  --surface-2: #261b23;
+  --surface-3: #31232d;
+
+  --line: rgba(255, 236, 248, 0.1);
+  --line-strong: rgba(255, 236, 248, 0.22);
+
+  --ink: #fbf5f9;
+  --ink-2: #c3b3be;
+  --ink-3: #8a7a85;
+  --ink-inverse: #1b1219;
+
+  /* Na ciemnym fiolet jaśnieje — inaczej ginie */
+  --accent: #b9579f;
+  --accent-hi: #d074b8;
+  --accent-deep: #751f5e;
+  --accent-text: #e2a5d1;
+  --fade-text: var(--fade-sunset);
+  --pv-sub: #FFD3B8;
+  --accent-soft: rgba(185, 87, 159, 0.16);
+  --accent-tint: rgba(185, 87, 159, 0.2);
+  --on-accent: #ffffff;
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 60px -30px rgba(0, 0, 0, 0.8);
+  --shadow-float: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* ───────── Niezależne od tonu ───────── */
+:root {
+  /* Na zdjęciu / wideo — te same w obu tonach */
+  --on-image: #ffffff;
+  --on-image-2: rgba(255, 255, 255, 0.78);
+  --on-image-accent: #e7b6d8;   /* słowo kursywą na zdjęciu/wideo */
+  --glass: rgba(255, 255, 255, 0.12);
+  --glass-strong: rgba(255, 255, 255, 0.2);
+  --glass-line: rgba(255, 255, 255, 0.28);
+  --glass-blur: 16px;
+  --scrim-bottom: linear-gradient(to top, rgba(14, 6, 12, 0.86) 0%, rgba(14, 6, 12, 0.4) 40%, rgba(14, 6, 12, 0) 72%);
+  --scrim-top: linear-gradient(to bottom, rgba(14, 6, 12, 0.5), rgba(14, 6, 12, 0));
+  --photo-ground: #24171f;   /* tło pod wideo zanim się wczyta */
+
+  /* Rodziny: jedna rodzina sans (Archivo, oś szerokości) + jeden szeryf do jednego słowa */
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  /* Skala — clamp(min @390, max @1440) */
+  /* v0.2: Display i H1–H2 = Archivo 900, ZWĘŻONY (stretch 66%), WERSALIKI, ciasna interlinia (jak ploy.ai).
+     Mega = pojedyncze słowa przez cały ekran (sekcja „trzy światy”, stopka). */
+  --t-mega: 900 clamp(76px, 15vw, 250px) / 0.82 var(--font-sans);
+  --t-display: 900 clamp(60px, 9.4vw, 158px) / 0.86 var(--font-sans);
+  --t-h1: 900 clamp(48px, 6.6vw, 112px) / 0.88 var(--font-sans);
+  --t-h2: 900 clamp(40px, 4.8vw, 80px) / 0.9 var(--font-sans);
+  --t-h3: 800 clamp(26px, 2.4vw, 36px) / 0.95 var(--font-sans);
+  --t-h4: 600 clamp(17px, 1.3vw, 19px) / 1.3 var(--font-sans);
+  --t-num: 300 clamp(54px, 5vw, 78px) / 0.95 var(--font-sans);
+  --t-lead: 400 clamp(17px, 1.35vw, 20px) / 1.55 var(--font-sans);
+  --t-body: 400 16px / 1.62 var(--font-sans);
+  --t-small: 400 14px / 1.5 var(--font-sans);
+  /* Etykiety (kicker, caption, tagi): Archivo zwężone (stretch 82%), wersaliki, rozstrzelone.
+     v0.2: przyciski i nawigacja = zwykłe zdania (Archivo 600, 100%), jak w ploy.ai — kontrast do mega-nagłówków. */
+  --t-ui: 600 15px / 1 var(--font-sans);
+  --t-label: 600 14px / 1.1 var(--font-sans);
+  --t-caption: 500 12px / 1.2 var(--font-sans);
+  --stretch-display: 66%;
+  --stretch-h3: 74%;
+  --stretch-label: 82%;
+  --track-display: -0.004em;
+  --track-label: 0.08em;
+  --track-caption: 0.16em;
+
+  /* Promienie — miękko, ale nie „bąbelkowo” */
+  --r-xs: 6px;
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --r-xl: 34px;      /* v0.2: panele sekcji i hero „w ramce” */
+  --r-pill: 999px;
+
+  /* Odstępy (siatka 4 pt) */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 20px;
+  --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px; --s-20: 80px;
+
+  /* Layout */
+  --container: 1360px;
+  --gutter: clamp(16px, 2.8vw, 40px);
+  --section-y: clamp(88px, 10vw, 152px);
+  --header-h: clamp(68px, 6vw, 88px);
+  --frame: clamp(8px, 1.3vw, 18px);   /* v0.2: odstęp panelu/hero od krawędzi ekranu */
+
+  /* Formaty wideo */
+  --ar-reel: 9 / 16;
+  --ar-film: 16 / 9;
+  --ar-scope: 2.39 / 1;  /* kinowy „scope” — tylko hero/zwiastun */
+  --ar-card: 4 / 5;
+
+  /* Ruch */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-ui: 320ms;
+  --dur-swap: 600ms;
+  --marquee-speed: 60s;   /* pełny obieg paska rolek */
+}

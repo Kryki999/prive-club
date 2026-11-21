@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privé — Mapa problemów v2</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="body-map.css">
+<link rel="stylesheet" href="mapa.css">
+</head>
+<body>
+<main class="bm-page">
+  <div class="bm-wrap">
+    <header class="bm-intro">
+      <div>
+        <span class="kicker">Komponent · Mapa problemów v2</span>
+        <h1 class="h1">Strefa, problem, <em>zabieg</em></h1>
+        <p class="lead" style="margin-top:18px">Zatwierdzona mapa z zoomem, uproszczona. Trzy kroki w jednym panelu: strefa → problem → karta zabiegu. Na telefonie wszystko dzieje się w arkuszu od dołu.</p>
+      </div>
+      <ul class="bm-fix" aria-label="Zmiany względem wersji A">
+        <li data-n="1"><b>Wszystkie zabiegi od razu</b>Otwierasz problem — widzisz pełną listę. Bez „pokaż więcej”. Kliknięcie w nagłówek ją zwija.</li>
+        <li data-n="2"><b>Karta zabiegu w tym samym miejscu</b>Klik w zabieg: zdjęcie, krótki opis, przy czym pomaga, przejście na podstronę. Strzałki ‹ › przeglądają kolejne.</li>
+        <li data-n="3"><b>Prostszy komputer</b>Bez bocznej listy stref i etykiet metod. Strefy są w panelu tylko na starcie.</li>
+        <li data-n="4"><b>Test na prawdziwych modelach</b>Przełącz „Zdjęcie” i wgraj modelkę / modela — punkty da się przeciągnąć.</li>
+      </ul>
+    </header>
+
+    <div class="bm-bar">
+      <div class="bm-dev" aria-label="Sylwetka" style="display:flex">
+        <button aria-pressed="true" data-model="photo">Modele (zdjęcia)</button>
+        <button aria-pressed="false" data-model="line">Sylwetka: linia</button>
+      </div>
+      <div class="bm-dev" aria-label="Podgląd">
+        <button aria-pressed="true" data-dev="desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Komputer</button>
+        <button aria-pressed="false" data-dev="phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Telefon</button>
+      </div>
+    </div>
+
+    <div class="bm-stage" id="stage">
+      <div class="bm-screen">
+        <div class="bm-phonebar"><span>9:41</span><i></i><span>●●●</span></div>
+        <section id="mp"></section>
+      </div>
+    </div>
+
+    <section class="lab" aria-label="Test sylwetek">
+      <div>
+        <span class="caption">Test sylwetek</span>
+        <h3>Linia czy prawdziwy model?</h3>
+        <p>Wygeneruj modelkę i modela (prompty obok) albo użyj zdjęć z sesji. Wgraj 4 ujęcia — komponent od razu ich użyje, a zdjęcia zostaną w tej przeglądarce po odświeżeniu.</p>
+        <div class="lab__slots">
+          <label class="slot" data-k="kf"></label><label class="slot" data-k="kb"></label>
+          <label class="slot" data-k="mf"></label><label class="slot" data-k="mb"></label>
+        </div>
+        <div class="lab__row"><label class="chk"><input type="checkbox" id="cal"> Tryb kalibracji — przeciągnij punkty na zdjęciu</label><button class="copy" id="calReset" type="button">Wyzeruj punkty tego ujęcia</button></div>
+        <p style="margin-bottom:6px">Pozycje punktów (wyślij mi je razem ze zdjęciami — wepnę na stałe): <button class="copy" type="button" data-copy="#calJson">Kopiuj</button></p>
+        <textarea id="calJson" readonly></textarea>
+      </div>
+      <div>
+        <span class="caption">Prompty do generatora obrazów</span>
+        <h3>Modelka i model</h3>
+        <ul>
+          <li>Format pionowy 2:3, cała postać od czubka głowy do stóp, wysoka rozdzielczość (min. 2000 px wysokości — twarz jest przybliżana ok. 6×).</li>
+          <li>Tło czysto białe, jednolite — na stronie białe tło „znika” w różowej scenie (krawędzie dodatkowo wygaszamy).</li>
+          <li>Ręce lekko odsunięte od ciała, włosy spięte — widać pachy, dłonie, szyję i owal.</li>
+          <li>Tył: ta sama osoba i światło (w generatorze: edycja zdjęcia przodu „pokaż od tyłu”).</li>
+        </ul>
+        <details open>
+          <summary>Kobieta · przód <button class="copy" type="button" data-copy="#pk1">Kopiuj</button></summary>
+          <pre id="pk1">Full-body studio photograph of a natural-looking woman in her early 30s, slim healthy build, standing straight facing the camera, arms relaxed and held slightly away from the body, palms facing the thighs, feet hip-width apart. She wears a simple seamless nude-beige bodysuit. Dark hair pulled back into a neat low bun, face and neck fully visible, calm neutral expression, eyes open. Soft, even beauty lighting, no harsh shadows. Plain seamless pure white background. Centered, whole body visible from top of the head to the feet with a small margin. Vertical 2:3, photorealistic, high resolution, no props, no text, no logo.</pre>
+        </details>
+        <details>
+          <summary>Kobieta · tył <button class="copy" type="button" data-copy="#pk2">Kopiuj</button></summary>
+          <pre id="pk2">The same woman, same nude-beige bodysuit, same low bun, same lighting and background, photographed from directly behind. Standing straight, arms relaxed and slightly away from the body, feet hip-width apart. Whole body visible from head to feet, centered. Vertical 2:3, photorealistic, high resolution, no text.</pre>
+        </details>
+        <details>
+          <summary>Mężczyzna · przód <button class="copy" type="button" data-copy="#pm1">Kopiuj</button></summary>
+          <pre id="pm1">Full-body studio photograph of a natural-looking man in his mid 30s, fit but not bodybuilder build, standing straight facing the camera, arms relaxed and held slightly away from the body, palms facing the thighs, feet hip-width apart. He wears plain fitted beige boxer briefs. Short dark hair, short neatly trimmed beard, calm neutral expression, eyes open. Soft, even studio lighting. Plain seamless pure white background. Centered, whole body visible from top of the head to the feet with a small margin. Vertical 2:3, photorealistic, high resolution, no props, no text, no logo.</pre>
+        </details>
+        <details>
+          <summary>Mężczyzna · tył <button class="copy" type="button" data-copy="#pm2">Kopiuj</button></summary>
+          <pre id="pm2">The same man, same beige boxer briefs, same lighting and background, photographed from directly behind. Standing straight, arms relaxed and slightly away from the body, feet hip-width apart. Whole body visible from head to feet, centered. Vertical 2:3, photorealistic, high resolution, no text.</pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="bm-rec" style="margin-top:14px">
+      <div>
+        <span class="caption" style="color:rgba(255,255,255,.55)">Propozycja miejsca na stronie głównej</span>
+        <h3>Po ofercie, przed opiniami</h3>
+        <p>Klientka przechodzi przez trzy filary i panel dla panów. Kto nadal nie wie, czego szuka, dostaje „Pokaż, co chcesz poprawić”. Zaraz potem opinie i efekty przed/po domykają decyzję.</p>
+        <ul>
+          <li>Kolejność: … 05 Oferta (panele) → <b style="color:#fff">06 Mapa problemów</b> → 07 Opinie → 08 Przed / po …</li>
+          <li>Jako osobny panel w ramce, jak sekcje oferty. Bez scroll-jackingu.</li>
+        </ul>
+      </div>
+      <div>
+        <span class="caption">Do zatwierdzenia</span>
+        <h3>Treści kart</h3>
+        <ul>
+          <li>Opisy zabiegów to szkic (ogólny opis metody) — do sprawdzenia i podmiany przez salon.</li>
+          <li>Zdjęcia w kartach to kadry z materiałów, przypisane po metodzie — docelowo jedno zdjęcie na zabieg.</li>
+          <li>„Poznaj zabieg” prowadzi na podstronę zabiegu (do zbudowania).</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="bodymap-data.js"></script>
+<script src="bodymap-figure.js"></script>
+<script src="bodymap-info.js"></script>
+<script src="mapa.js"></script>
+</body>
+</html>

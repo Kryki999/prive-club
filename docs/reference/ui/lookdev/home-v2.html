@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privé — strona główna v2 (koncepcja, flow jak ploy.ai)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="mapa-comp.css">
+</head>
+<body class="page-v2">
+<!--ICONS:START-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.4-7.2c.6-.4.6-1.4 0-1.8L8.6 3.9C7.9 3.5 7 4 7 4.8Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><path d="M16 5.2a3.4 3.4 0 0 1 0 6.6M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 20.5h7M12 17v3.5"/><path d="m10.5 8.5 4 2.3-4 2.3z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-cert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.5" r="5.5"/><path d="m8.8 14 -1.8 7 5-2.5 5 2.5-1.8-7"/><path d="m10 9.5 1.5 1.5 2.8-3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 4h3.5l1.8 4.5-2.3 1.5a11 11 0 0 0 6 6l1.5-2.3L20 15.5V19a2 2 0 0 1-2 2C10.3 21 3 13.7 3 6a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.5 4.8 2.7 7 7.5 7.5v.1c-4.8.5-7 2.7-7.5 7.5h-.1c-.5-4.8-2.7-7-7.5-7.5V10c4.8-.5 7-2.7 7.5-7.5Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.5L17 11h-3V9a.5.5 0 0 1 .5-.5Z"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 3.4 6.5L4 19.5l1-3.3A7.9 7.9 0 0 1 4 12Z"/></symbol>
+  </defs>
+</svg>
+<!--ICONS:END-->
+
+<!-- ═══ NAWIGACJA — logo · pigułka z linkami · akcje ═══ -->
+<header class="nv" data-nv>
+  <div class="nv__pill">
+    <a class="logo" href="#"><span class="logo__word">Privé</span><span class="logo__club">Beauty &amp; Hair</span></a>
+    <nav class="nv__links" aria-label="Główna"><a href="#oferta">Oferta</a><a href="#efekty">Efekty</a><a href="#opinie">Opinie</a><a href="#ekspertka">Ekspertka</a><a href="#akademia">Akademia</a><a href="#kontakt">Kontakt</a></nav>
+  </div>
+  <div class="nv__actions">
+    <a class="nv__btn" href="tel:+48506815708">Zadzwoń</a>
+    <a class="btn btn-primary btn-sm" href="#kontakt">Umów wizytę <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a>
+    <button class="nv__burger" aria-label="Menu" data-burger><svg><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<div class="nv-sheet" data-sheet hidden>
+  <a href="#oferta">Oferta</a><a href="#efekty">Efekty</a><a href="#opinie">Opinie</a><a href="#ekspertka">Ekspertka</a><a href="#akademia">Akademia</a><a href="#kontakt">Kontakt</a>
+</div>
+
+<main>
+<!-- ═══ 01 · HERO „w ramce” — wideo w zaokrąglonym panelu, wielki zwężony nagłówek ═══ -->
+<section class="hx" data-hero>
+  <div class="hx__frame">
+    <div class="hx__media" data-hero-media data-media="hero">
+      <div class="ph ph--salon"></div>
+      <!-- Docelowo: <video class="media" data-autoplay src="media/hero.mp4" poster="media/hero.jpg"></video> (albo PRIVE_MEDIA.scenes.hero w kit.js) -->
+    </div>
+    <div class="hx__in" data-hero-in>
+      <h1 class="display hx__title">
+        <span class="ln"><span>Twoje piękno</span></span>
+        <span class="ln"><span>w&nbsp;rękach</span></span>
+        <span class="ln"><span><em>ekspertki</em>.</span></span>
+      </h1>
+      <p class="hx__lead">Fryzjerstwo, kosmetologia i modelowanie sylwetki w kameralnym salonie w Gdańsku. Każdą wizytę prowadzi doświadczona specjalistka.</p>
+      <div class="hx__ctas">
+        <a class="btn btn-primary" href="#kontakt">Umów wizytę <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="btn btn-glass" href="#rolki">Zobacz efekty <span class="btn__ic"><svg><use href="#i-play"/></svg></span></a>
+      </div>
+    </div>
+    <a class="note" href="#opinie" data-note>
+      <span class="note__thumb"><span class="ph ph--salon"></span></span>
+      <span class="note__txt"><span class="kicker">Booksy · ★ 4,9</span><b>Średnia z 2 170 opinii klientek salonu.</b></span>
+      <span class="note__ic"><svg><use href="#i-arrow-ur"/></svg></span>
+      <button class="note__x" aria-label="Zamknij" data-note-x><svg><use href="#i-close"/></svg></button>
+    </a>
+    <button class="hx__pause" aria-label="Zatrzymaj wideo" data-hero-pause><svg><use href="#i-pause"/></svg></button>
+  </div>
+</section>
+
+<!-- ═══ 02 · ROLKI 9:16 — prosty pasek-karuzela pod hero (jak MOTH): równy ruch, pauza na hover, przeciąganie, klik = odtwarzacz ═══ -->
+<section class="rail" id="rolki" aria-label="Rolki z salonu">
+  <div class="container rail__head">
+    <div class="section-head__main"><span class="kicker">Rolki z salonu</span><h2 class="h2">Prosto z <em>salonu</em></h2></div>
+    <a class="pill" href="https://www.instagram.com/prive_beauty_hair_official/"><svg><use href="#i-ig"/></svg>@prive_beauty_hair_official</a>
+  </div>
+  <div class="rail__view" data-fly>
+    <div class="rail__track" data-fly-track>
+      <div class="rail__item"><a class="reel reel--clean" href="#" data-reel="0" data-title="Koloryzacja" data-cat="Włosy" data-ph="hair"><div class="ph ph--hair"></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Koloryzacja</p><span class="reel__meta">0:12 · Włosy</span></div></div></a></div>
+      <div class="rail__item"><a class="reel reel--clean" href="#" data-reel="1" data-title="Blizny" data-cat="Twarz" data-ph="skin"><div class="ph ph--skin"></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Blizny</p><span class="reel__meta">0:46 · Twarz</span></div></div></a></div>
+      <div class="rail__item"><a class="reel reel--clean" href="#" data-reel="2" data-title="Rekonstrukcja włosów" data-cat="Włosy" data-ph="salon"><div class="ph ph--salon"></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Rekonstrukcja włosów</p><span class="reel__meta">0:21 · Włosy</span></div></div></a></div>
+      <div class="rail__item"><a class="reel reel--clean" href="#" data-reel="3" data-title="Laser na przebarwienia" data-cat="Twarz" data-ph="neon"><div class="ph ph--neon"></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Laser na przebarwienia</p><span class="reel__meta">0:32 · Twarz</span></div></div></a></div>
+      <div class="rail__item"><a class="reel reel--clean" href="#" data-reel="4" data-title="True Keratin" data-cat="Włosy" data-ph="studio"><div class="ph ph--studio"></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">True Keratin</p><span class="reel__meta">0:12 · Włosy</span></div></div></a></div>
+      <div class="rail__item"><a class="reel reel--clean" href="#" data-reel="5" data-title="Fala uderzeniowa" data-cat="Ciało" data-ph="plum"><div class="ph ph--plum"></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Fala uderzeniowa</p><span class="reel__meta">0:48 · Ciało</span></div></div></a></div>
+      <div class="rail__item"><a class="reel reel--clean" href="#" data-reel="6" data-title="Strzyżenie i modelowanie" data-cat="Włosy" data-ph="hair"><div class="ph ph--hair"></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Strzyżenie i modelowanie</p><span class="reel__meta">0:12 · Włosy</span></div></div></a></div>
+      <div class="rail__item"><a class="reel reel--clean" href="#" data-reel="7" data-title="Konsultacja i analiza skóry" data-cat="Salon" data-ph="skin"><div class="ph ph--skin"></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Konsultacja i analiza skóry</p><span class="reel__meta">0:42 · Salon</span></div></div></a></div>
+      <div class="rail__item"><a class="reel reel--clean" href="#" data-reel="8" data-title="Trwała ondulacja" data-cat="Włosy" data-ph="salon"><div class="ph ph--salon"></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Trwała ondulacja</p><span class="reel__meta">0:12 · Włosy</span></div></div></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 03 · ZDANIE NA KINOWYM WIDEO — kadr rozszerza się do pełnego ekranu, słowa zapalają się scrollem ═══ -->
+<section class="say">
+  <div class="say__track" data-say><div class="say__sticky">
+    <div class="say__film" data-say-film data-media="say">
+      <div class="ph ph--salon"></div>
+      <!-- Docelowo: kinowe ujęcie z salonu (pętla 10–20 s, bez dźwięku) — PRIVE_MEDIA.scenes.say -->
+    </div>
+    <div class="say__copy">
+      <h2 class="display say__text" data-say-text>Każda wizyta zaczyna się od <em>rozmowy</em>.</h2>
+      <p class="say__sub" data-say-sub>Najpierw diagnoza i konsultacja. Potem zabieg dobrany do Twoich włosów, skóry i rytmu dnia.</p>
+    </div>
+    <span class="say__tc timecode">Privé · Gdańsk</span>
+  </div></div>
+</section>
+
+<!-- ═══ 04 · TRZY FILARY — wejście do oferty: słowa wjeżdżają z boków, trzy karty wlatują pod kątem ═══ -->
+<section class="worlds" id="oferta">
+  <div class="worlds__track" data-worlds><div class="worlds__sticky">
+    <div class="worlds__head">
+      <span class="kicker">Oferta salonu</span>
+      <h2 class="display worlds__t"><span class="w w--1">Włosy, twarz</span> <span class="w w--2">i&nbsp;<em>ciało</em></span></h2>
+      <p class="lead worlds__lead">Trzy specjalizacje pod jednym dachem. Wybierz, od czego zaczynamy.</p>
+    </div>
+    <div class="wcards" data-wcards>
+      <a class="wcard" href="#wlosy" data-title="Filar: Włosy" data-cursor><span class="ph ph--hair"></span><span class="wcard__name">Włosy</span><span class="wcard__body"><span class="wcard__d">Fryzjerstwo, rekonstrukcja i przedłużanie.</span><span class="wcard__chips"><span class="tag tag--glass">Fryzjer</span><span class="tag tag--glass">Rekonstrukcja i keratyna</span><span class="tag tag--glass">Przedłużanie</span></span><span class="wcard__go">Zobacz zabiegi <svg><use href="#i-arrow"/></svg></span></span></a>
+      <a class="wcard" href="#twarz" data-title="Filar: Twarz" data-cursor><span class="ph ph--skin"></span><span class="wcard__name">Twarz</span><span class="wcard__body"><span class="wcard__d">Kosmetologia, peelingi, laser i PMU.</span><span class="wcard__chips"><span class="tag tag--glass">Kosmetologia</span><span class="tag tag--glass">Peelingi i laser</span><span class="tag tag--glass">Makijaż permanentny</span></span><span class="wcard__go">Zobacz zabiegi <svg><use href="#i-arrow"/></svg></span></span></a>
+      <a class="wcard" href="#cialo" data-title="Filar: Ciało" data-cursor><span class="ph ph--plum"></span><span class="wcard__name">Ciało</span><span class="wcard__body"><span class="wcard__d">Modelowanie sylwetki i depilacja.</span><span class="wcard__chips"><span class="tag tag--glass">Modelowanie sylwetki</span><span class="tag tag--glass">Karboksyterapia i lipoliza</span><span class="tag tag--glass">Depilacja</span></span><span class="wcard__go">Zobacz zabiegi <svg><use href="#i-arrow"/></svg></span></span></a>
+    </div>
+  </div></div>
+</section>
+
+<!-- ═══ 05 · OFERTA — trzy panele filarów + dodatek „dla panów”; w każdym 3 karty + rolka, panele najeżdżają na siebie ═══ -->
+<div class="stack" data-stack>
+  <section class="panel panel--nude" id="wlosy" data-panel>
+    <div class="panel__in">
+      <div class="panel__head">
+        <div class="panel__title"><span class="kicker">01 / Włosy</span><h2 class="h2 panel__h">Fryzjerstwo i pielęgnacja <em>włosów</em></h2></div>
+        <div class="panel__aside"><p class="lead">Strzyżenie i koloryzacja w rękach doświadczonych stylistek oraz zabiegi, które odbudowują włosy od środka.</p><a class="btn btn-dark btn-sm" href="#">Cennik: włosy <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a></div>
+      </div>
+      <div class="panel__grid">
+          <a class="vcard" href="#" data-title="Fryzjer" data-cursor><span class="ph ph--hair"></span><span class="tag tag--glass vcard__tag">Włosy</span><span class="vcard__body"><span class="vcard__t">Fryzjer</span><span class="vcard__d">Strzyżenie i modelowanie, koloryzacja, polerowanie końcówek, trwała ondulacja.</span><span class="vcard__go">Zarezerwuj w Booksy <svg><use href="#i-arrow-ur"/></svg></span></span></a>
+          <a class="vcard" href="#" data-title="Rekonstrukcja i keratyna" data-cursor><span class="ph ph--skin"></span><span class="tag tag--glass vcard__tag">Włosy</span><span class="vcard__body"><span class="vcard__t">Rekonstrukcja i keratyna</span><span class="vcard__d">Odbudowa włosa, rytuał SPA dla włosów i wygładzanie True Keratin.</span><span class="vcard__go">Zarezerwuj w Booksy <svg><use href="#i-arrow-ur"/></svg></span></span></a>
+          <a class="vcard" href="#" data-title="Przedłużanie włosów" data-cursor><span class="ph ph--salon"></span><span class="tag tag--glass vcard__tag">Włosy</span><span class="vcard__body"><span class="vcard__t">Przedłużanie włosów</span><span class="vcard__d">Długość i objętość dobrane kolorem i strukturą do Twoich włosów.</span><span class="vcard__go">Zarezerwuj w Booksy <svg><use href="#i-arrow-ur"/></svg></span></span></a>
+          <a class="reel panel__reel" href="#" data-reel="100" data-title="Koloryzacja" data-cat="Włosy" data-ph="hair"><div class="ph ph--hair"></div><div class="reel__top"><span class="reel__handle">@prive_beauty_hair</span><span class="reel__mute"><svg><use href="#i-mute"/></svg></span></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Koloryzacja</p><span class="reel__meta">0:30 · Włosy</span></div></div><div class="reel__progress"><span></span></div></a>
+      </div>
+    </div>
+  </section>
+  <section class="panel panel--rose" id="twarz" data-panel>
+    <div class="panel__in">
+      <div class="panel__head">
+        <div class="panel__title"><span class="kicker">02 / Twarz</span><h2 class="h2 panel__h">Zabiegi dobrane do <em>skóry</em></h2></div>
+        <div class="panel__aside"><p class="lead">Kosmetologia pielęgnacyjna i estetyczna, peelingi, laser i makijaż permanentny. Plan zabiegów powstaje po diagnozie skóry.</p><a class="btn btn-dark btn-sm" href="#">Cennik: twarz <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a></div>
+      </div>
+      <div class="panel__grid">
+          <a class="vcard" href="#" data-title="Kosmetologia" data-cursor><span class="ph ph--plum"></span><span class="tag tag--glass vcard__tag">Twarz</span><span class="vcard__body"><span class="vcard__t">Kosmetologia</span><span class="vcard__d">Oczyszczanie, Geneo, masaż Kobido; mezoterapia, stymulatory tkankowe, osocze, RF mikroigłowa.</span><span class="vcard__go">Zarezerwuj w Booksy <svg><use href="#i-arrow-ur"/></svg></span></span></a>
+          <a class="vcard" href="#" data-title="Peelingi i laser" data-cursor><span class="ph ph--studio"></span><span class="tag tag--glass vcard__tag">Twarz</span><span class="vcard__body"><span class="vcard__t">Peelingi i laser</span><span class="vcard__d">PCA Skin, DermaQuest, PRX-T33; laser na przebarwienia, naczynka, trądzik, fotoodmładzanie.</span><span class="vcard__go">Zarezerwuj w Booksy <svg><use href="#i-arrow-ur"/></svg></span></span></a>
+          <a class="vcard" href="#" data-title="Makijaż permanentny" data-cursor><span class="ph ph--neon"></span><span class="tag tag--glass vcard__tag">Twarz</span><span class="vcard__body"><span class="vcard__t">Makijaż permanentny</span><span class="vcard__d">Brwi i usta wykonywane przez Anastasia PMU, z wizytą korygującą.</span><span class="vcard__go">Zarezerwuj w Booksy <svg><use href="#i-arrow-ur"/></svg></span></span></a>
+          <a class="reel panel__reel" href="#" data-reel="101" data-title="Diagnoza skóry" data-cat="Twarz" data-ph="skin"><div class="ph ph--skin"></div><div class="reel__top"><span class="reel__handle">@prive_beauty_hair</span><span class="reel__mute"><svg><use href="#i-mute"/></svg></span></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Diagnoza skóry</p><span class="reel__meta">0:30 · Twarz</span></div></div><div class="reel__progress"><span></span></div></a>
+      </div>
+    </div>
+  </section>
+  <section class="panel panel--lilac" id="cialo" data-panel>
+    <div class="panel__in">
+      <div class="panel__head">
+        <div class="panel__title"><span class="kicker">03 / Ciało</span><h2 class="h2 panel__h">Modelowanie i pielęgnacja <em>ciała</em></h2></div>
+        <div class="panel__aside"><p class="lead">Technologie na cellulit, ujędrnienie i sylwetkę oraz depilacja. Serię zabiegów układamy pod Twój cel.</p><a class="btn btn-dark btn-sm" href="#">Cennik: ciało <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a></div>
+      </div>
+      <div class="panel__grid">
+          <a class="vcard" href="#" data-title="Modelowanie sylwetki" data-cursor><span class="ph ph--nails"></span><span class="tag tag--glass vcard__tag">Ciało</span><span class="vcard__body"><span class="vcard__t">Modelowanie sylwetki</span><span class="vcard__d">Endermologia LPG Alliance, Cavi Lipo DEX, fala uderzeniowa BTL X-Wave i Storz Medical.</span><span class="vcard__go">Zarezerwuj w Booksy <svg><use href="#i-arrow-ur"/></svg></span></span></a>
+          <a class="vcard" href="#" data-title="Karboksyterapia i lipoliza" data-cursor><span class="ph ph--hair"></span><span class="tag tag--glass vcard__tag">Ciało</span><span class="vcard__body"><span class="vcard__t">Karboksyterapia i lipoliza</span><span class="vcard__d">Na cellulit i miejscową tkankę tłuszczową, w serii dobranej do celu.</span><span class="vcard__go">Zarezerwuj w Booksy <svg><use href="#i-arrow-ur"/></svg></span></span></a>
+          <a class="vcard" href="#" data-title="Depilacja" data-cursor><span class="ph ph--skin"></span><span class="tag tag--glass vcard__tag">Ciało</span><span class="vcard__body"><span class="vcard__t">Depilacja</span><span class="vcard__d">Depilacja laserowa i woskiem, dla niej i dla niego.</span><span class="vcard__go">Zarezerwuj w Booksy <svg><use href="#i-arrow-ur"/></svg></span></span></a>
+          <a class="reel panel__reel" href="#" data-reel="102" data-title="Fala uderzeniowa" data-cat="Ciało" data-ph="plum"><div class="ph ph--plum"></div><div class="reel__top"><span class="reel__handle">@prive_beauty_hair</span><span class="reel__mute"><svg><use href="#i-mute"/></svg></span></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Fala uderzeniowa</p><span class="reel__meta">0:30 · Ciało</span></div></div><div class="reel__progress"><span></span></div></a>
+      </div>
+    </div>
+  </section>
+  <section class="panel panel--dark tone-dark" id="panowie" data-panel>
+    <div class="panel__in">
+      <div class="panel__head">
+        <div class="panel__title"><span class="kicker">Dla panów</span><h2 class="h2 panel__h">Zabiegi dla <em>panów</em></h2></div>
+        <div class="panel__aside"><p class="lead">Twarz, ciało i włosy w wersji dla mężczyzn. Krótkie wizyty, konkretne efekty, ten sam standard co dla naszych klientek.</p><a class="btn btn-light btn-sm" href="https://prive-club.pl/zabiegi-dla-panow/">Oferta dla panów <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a></div>
+      </div>
+      <div class="panel__grid">
+          <a class="vcard" href="#" data-title="Panowie: Twarz" data-cursor><span class="ph ph--salon"></span><span class="tag tag--glass vcard__tag">Dla panów</span><span class="vcard__body"><span class="vcard__t">Twarz</span><span class="vcard__d">Peelingi chemiczne, stymulatory tkankowe i osocze bogatopłytkowe.</span><span class="vcard__go">Zarezerwuj w Booksy <svg><use href="#i-arrow-ur"/></svg></span></span></a>
+          <a class="vcard" href="#" data-title="Panowie: Ciało" data-cursor><span class="ph ph--plum"></span><span class="tag tag--glass vcard__tag">Dla panów</span><span class="vcard__body"><span class="vcard__t">Ciało</span><span class="vcard__d">Lipoliza, endermologia i karboksyterapia na brzuch i sylwetkę.</span><span class="vcard__go">Zarezerwuj w Booksy <svg><use href="#i-arrow-ur"/></svg></span></span></a>
+          <a class="vcard" href="#" data-title="Panowie: Włosy" data-cursor><span class="ph ph--studio"></span><span class="tag tag--glass vcard__tag">Dla panów</span><span class="vcard__body"><span class="vcard__t">Włosy</span><span class="vcard__d">Strefa dla mężczyzn: strzyżenie i stylizacja oraz kuracja wzmacniająca Dr Cyj.</span><span class="vcard__go">Zarezerwuj w Booksy <svg><use href="#i-arrow-ur"/></svg></span></span></a>
+          <a class="reel panel__reel" href="#" data-reel="103" data-title="Strefa dla mężczyzn" data-cat="Dla panów" data-ph="studio"><div class="ph ph--studio"></div><div class="reel__top"><span class="reel__handle">@prive_beauty_hair</span><span class="reel__mute"><svg><use href="#i-mute"/></svg></span></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">Strefa dla mężczyzn</p><span class="reel__meta">0:30 · Dla panów</span></div></div><div class="reel__progress"><span></span></div></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══ 05b · MAPA PROBLEMÓW — sylwetka z zoomem: strefa → problem → karta zabiegu (na telefonie arkusz od dołu). Kod: mapa.js + mapa-comp.css ═══ -->
+<section class="section mpw" id="mapa" aria-label="Mapa problemów">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head__main"><span class="kicker">Problemy i wskazania</span><h2 class="h2">Nie wiesz, czego <em>szukasz</em>?</h2></div>
+      <div class="section-head__aside"><p class="body">Wskaż miejsce na sylwetce. Pokażemy, z czym pracujemy w tej strefie i które zabiegi pomagają — a resztę dobierzemy razem na konsultacji.</p></div>
+    </div>
+    <div class="bm-stage"><section id="mp"></section></div>
+  </div>
+</section>
+
+
+<!-- ═══ 06 · OPINIE — jak „An employee that never sleeps”: karty same przewijają się w oknie ═══ -->
+<section class="panel panel--rose ops" id="opinie">
+  <div class="ops__track" data-ops><div class="ops__sticky">
+    <h2 class="h1 ops__title"><span class="ops__a">Co mówią o nas</span> <span class="ops__b" data-ops-b>nasze <em>klientki</em></span></h2>
+    <div class="ops__win" data-ops-win>
+      <div class="ops__feed" data-ops-feed>
+        <article class="op"><div class="op__top"><span class="op__meta">Booksy · <span class="todo">data</span></span><span class="tag op__tag op__tag--nude">Włosy</span></div><p class="op__who">Emilia<small>Koloryzacja 1 kolor · stylistka Agata</small></p><p class="op__txt">„Bardzo miła wizyta, wszystko przebiegło sprawnie w przyjemnej atmosferze. Kolor wyszedł dokładnie tak, jak oczekiwałam.”</p></article>
+        <article class="op"><div class="op__top"><span class="op__meta">Booksy · <span class="todo">data</span></span><span class="tag op__tag op__tag--rose">Twarz</span></div><p class="op__who">Weronika<small>Stylizacja rzęs i brwi · stylistka Monika</small></p><p class="op__txt">„Bardzo polecam!”</p></article>
+        <article class="op op--sum"><div class="op__top"><span class="op__meta">Booksy · cały profil salonu</span><span class="op__stars" aria-label="Średnia 4,9 na 5">★★★★★</span></div><p class="op__big">4,9<small> / 5</small></p><p class="op__txt">Średnia z 2 170 opinii klientek salonu w Booksy.</p></article>
+        <article class="op"><div class="op__top"><span class="op__meta">Booksy · <span class="todo">data</span></span><span class="tag op__tag op__tag--rose">Twarz</span></div><p class="op__who"><span class="todo">Klientka Booksy</span><small>Stylizacja rzęs i brwi · o stylistce Agacie</small></p><p class="op__txt">„Z całego serca polecam Panią Agatę! Pełen profesjonalizm, ogromny talent i cudowne podejście do klienta.”</p></article>
+        <article class="op op--todo"><div class="op__top"><span class="op__meta">Booksy · <span class="todo">data</span></span><span class="tag op__tag op__tag--lilac">Opinia</span></div><p class="op__who"><span class="todo">Imię</span><small>Usługa · do uzupełnienia</small></p><p class="op__txt">„Miejsce na kolejną prawdziwą opinię z Booksy: pełna treść, imię, usługa i data.”</p></article>
+        <article class="op op--todo"><div class="op__top"><span class="op__meta">Booksy · <span class="todo">data</span></span><span class="tag op__tag op__tag--lilac">Opinia</span></div><p class="op__who"><span class="todo">Imię</span><small>Usługa · do uzupełnienia</small></p><p class="op__txt">„Miejsce na kolejną prawdziwą opinię z Booksy: pełna treść, imię, usługa i data.”</p></article>
+      </div>
+    </div>
+    <a class="ops__src" href="https://booksy.com/pl-pl/98864_prive-beauty-hair_salon-kosmetyczny_20383_gdansk">Wszystkie opinie w Booksy <svg><use href="#i-arrow-ur"/></svg></a>
+  </div></div>
+</section>
+
+<!-- ═══ 07 · PRZED / PO — jeden rząd suwaków ═══ -->
+<section class="section bas-sec" id="efekty">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head__main"><span class="kicker">Efekty</span><h2 class="h2">Przed i <em>po</em></h2></div>
+      <div class="section-head__aside"><p class="body">Przesuń suwak, żeby zobaczyć różnicę. Prawdziwe efekty zabiegów wykonanych w naszym salonie.</p></div>
+    </div>
+    <div class="bas reveal">
+      <figure class="bai"><div class="ba"><img class="media" src="media/ba/naczynka-przed.jpg" alt="Laserowe zamykanie naczynek — przed" loading="lazy"><div class="ba__after"><img class="media" src="media/ba/naczynka-po.jpg" alt="Laserowe zamykanie naczynek — po" loading="lazy"></div><span class="tag tag--glass ba__lbl ba__lbl--l">Przed</span><span class="tag tag--solid ba__lbl ba__lbl--r">Po</span><span class="ba__line"></span><span class="ba__knob"><svg><use href="#i-split"/></svg></span><input type="range" min="0" max="100" value="50" aria-label="Porównaj przed i po: Laserowe zamykanie naczynek"></div><figcaption><b>Laserowe zamykanie naczynek</b><span>Twarz</span></figcaption></figure>
+      <figure class="bai"><div class="ba"><img class="media" src="media/ba/dermapen-przed.jpg" alt="Dermapen 4.0 — przed" loading="lazy"><div class="ba__after"><img class="media" src="media/ba/dermapen-po.jpg" alt="Dermapen 4.0 — po" loading="lazy"></div><span class="tag tag--glass ba__lbl ba__lbl--l">Przed</span><span class="tag tag--solid ba__lbl ba__lbl--r">Po</span><span class="ba__line"></span><span class="ba__knob"><svg><use href="#i-split"/></svg></span><input type="range" min="0" max="100" value="50" aria-label="Porównaj przed i po: Dermapen 4.0"></div><figcaption><b>Dermapen 4.0</b><span>Twarz</span></figcaption></figure>
+      <figure class="bai"><div class="ba"><img class="media" src="media/ba/cialo-przed.jpg" alt="Modelowanie sylwetki — przed" loading="lazy"><div class="ba__after"><img class="media" src="media/ba/cialo-po.jpg" alt="Modelowanie sylwetki — po" loading="lazy"></div><span class="tag tag--glass ba__lbl ba__lbl--l">Przed</span><span class="tag tag--solid ba__lbl ba__lbl--r">Po</span><span class="ba__line"></span><span class="ba__knob"><svg><use href="#i-split"/></svg></span><input type="range" min="0" max="100" value="50" aria-label="Porównaj przed i po: Modelowanie sylwetki"></div><figcaption><b>Modelowanie sylwetki</b><span>Ciało</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 08 · REALIZACJE WIDEO — duże karty z play, otwierają odtwarzacz (jak MOTH) ═══ -->
+<section class="section vids-sec" id="realizacje">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head__main"><span class="kicker">Realizacje wideo</span><h2 class="h2">Zabiegi w <em>kadrze</em></h2></div>
+      <div class="section-head__aside"><a class="btn btn-ghost btn-sm" href="#">Wszystkie realizacje <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a></div>
+    </div>
+    <div class="vids reveal">
+      <a class="vid" href="#" data-vid data-title="Blizny i rozstępy" data-cat="Twarz i ciało" data-ph="skin"><div class="ph ph--skin"></div><span class="tag tag--glass vid__tag">Twarz i ciało</span><div class="vid__body"><div><p class="vid__t">Blizny i rozstępy</p><p class="vid__m">Film z zabiegu · 0:42</p></div><span class="play play--solid"><svg><use href="#i-play"/></svg></span></div><span class="vid__hover" aria-hidden="true">Odtwórz</span></a>
+      <a class="vid" href="#" data-vid data-title="Trądzik i stany zapalne" data-cat="Twarz" data-ph="neon"><div class="ph ph--neon"></div><span class="tag tag--glass vid__tag">Twarz</span><div class="vid__body"><div><p class="vid__t">Trądzik i stany zapalne</p><p class="vid__m">Film z zabiegu · 0:44</p></div><span class="play play--solid"><svg><use href="#i-play"/></svg></span></div><span class="vid__hover" aria-hidden="true">Odtwórz</span></a>
+      <a class="vid" href="#" data-vid data-title="Endermologia LPG" data-cat="Ciało" data-ph="plum"><div class="ph ph--plum"></div><span class="tag tag--glass vid__tag">Ciało</span><div class="vid__body"><div><p class="vid__t">Endermologia LPG</p><p class="vid__m">Specjalistka opowiada · 0:46</p></div><span class="play play--solid"><svg><use href="#i-play"/></svg></span></div><span class="vid__hover" aria-hidden="true">Odtwórz</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 09 · EKSPERTKA — ciemna scena w panelu (tone-dark) ═══ -->
+<section class="panel panel--dark tone-dark eks" id="ekspertka">
+  <div class="panel__in eks__in">
+    <div class="eks__copy reveal">
+      <span class="kicker">Właścicielka · trenerka</span>
+      <h2 class="h1"><span class="todo">Imię</span> <em>Nazwisko</em></h2>
+      <p class="lead">Założycielka Privé i trenerka Akademii. Prowadzi klientki salonu i szkoli kolejne specjalistki.</p>
+      <div class="eks__stats">
+        <div><b class="todo">12</b><span>lat w zawodzie</span></div>
+        <div><b>4,9</b><span>średnia ocena w Booksy</span></div>
+        <div><b>2 170</b><span>opinii w Booksy</span></div>
+      </div>
+    </div>
+    <div class="eks__media reveal">
+      <div class="person"><div class="person__media"><div class="ph ph--studio"></div></div></div>
+      <a class="reel" href="#" data-reel="200" data-title="O mnie" data-cat="Ekspertka" data-ph="salon"><div class="ph ph--salon"></div><div class="reel__top"><span class="reel__handle">@prive_beauty_hair</span></div><span class="play"><svg><use href="#i-play"/></svg></span><div class="reel__bottom"><div><p class="reel__title">O mnie</p><span class="reel__meta">1:10 · Ekspertka</span></div></div></a>
+    </div>
+    <div class="eks__cards">
+      <div class="ecard reveal"><p class="ecard__t">Konsultacja z ekspertką</p><p class="ecard__d">Spotkanie, na którym układamy plan zabiegów i pielęgnacji.</p></div>
+      <div class="ecard reveal"><p class="ecard__t">Metamorfozy</p><p class="ecard__d">Pełne przemiany prowadzone od diagnozy do efektu końcowego.</p></div>
+      <div class="ecard reveal"><p class="ecard__t">Kulisy pracy</p><p class="ecard__d">Rolki z salonu i szkoleń, nagrywane na co dzień.</p></div>
+      <a class="ecard ecard--accent reveal" href="#"><p class="ecard__t">Poznaj historię Privé</p><span class="ecard__go"><svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 10 · AKADEMIA — tylko zajawka (autorytet salonu); pełna oferta na osobnej stronie ═══ -->
+<section class="section acad" id="akademia">
+  <div class="container acad__in">
+    <div class="acad__side">
+      <span class="tag">Akademia Privé</span>
+      <h2 class="h2">Uczymy też <em>innych</em></h2>
+      <p class="lead">Nasza ekspertka nie tylko pracuje z klientkami salonu. Szkoli też kolejne specjalistki, online i na sali szkoleniowej.</p>
+      <p class="small">Program, terminy i zapisy znajdziesz na osobnej stronie Akademii.</p>
+      <a class="btn btn-ghost" href="#">Strona Akademii <span class="btn__ic"><svg><use href="#i-arrow-ur"/></svg></span></a>
+    </div>
+    <div class="acc" data-acc>
+      <article class="acc__i acc__i--rose is-open" data-acc-i>
+        <header class="acc__h"><h3 class="acc__t">Online</h3><p class="acc__s">Ucz się we własnym tempie.</p></header>
+        <div class="acc__b"><div class="acc__bi">
+          <ul class="acc__list"><li>Lekcje wideo w Full HD z kilku kamer</li><li>Dostęp z telefonu i komputera</li><li>Materiały PDF i zadania praktyczne</li><li>Certyfikat po zaliczeniu testu</li></ul>
+          <div class="acc__row"><a class="btn btn-dark btn-sm" href="#">Kursy online <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a><span class="acc__price">od <b class="todo">690 zł</b></span></div>
+        </div></div>
+      </article>
+      <article class="acc__i acc__i--nude" data-acc-i>
+        <header class="acc__h"><h3 class="acc__t">Stacjonarnie</h3><p class="acc__s">Praca na modelkach w salonie.</p></header>
+        <div class="acc__b"><div class="acc__bi">
+          <ul class="acc__list"><li>Małe grupy, <span class="todo">do 8 osób</span></li><li>Praca na modelkach pod okiem trenerki</li><li>Preparaty i narzędzia w cenie</li><li>Certyfikat ukończenia</li></ul>
+          <div class="acc__row"><a class="btn btn-dark btn-sm" href="#">Terminy szkoleń <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a><span class="acc__price">od <b class="todo">1 900 zł</b></span></div>
+        </div></div>
+      </article>
+      <article class="acc__i acc__i--lilac" data-acc-i>
+        <header class="acc__h"><h3 class="acc__t">Masterclass 1:1</h3><p class="acc__s">Program szyty pod Ciebie.</p></header>
+        <div class="acc__b"><div class="acc__bi">
+          <ul class="acc__list"><li>Indywidualny program i termin</li><li>Analiza Twoich prac przed szkoleniem</li><li>Konsultacje po szkoleniu</li><li>Certyfikat Akademii Privé</li></ul>
+          <div class="acc__row"><a class="btn btn-dark btn-sm" href="#">Zapytaj o termin <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a><span class="acc__price">wycena indywidualna</span></div>
+        </div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 12 · FINAŁ — wielki nagłówek + pigułka rezerwacji ═══ -->
+<section class="final" id="kontakt">
+  <div class="container final__in">
+    <h2 class="display final__t reveal">Umów swoją <em>wizytę</em>.</h2>
+    <p class="lead reveal">Wybierz usługę i zostaw numer. Oddzwonimy i dobierzemy termin, albo zarezerwuj od razu w Booksy.</p>
+    <form class="book reveal" onsubmit="event.preventDefault()">
+      <label class="book__f"><span class="sr">Usługa</span><select><option>Fryzjerstwo</option><option>Kosmetologia</option><option>Trychologia</option><option>Konsultacja</option><option>Akademia</option></select></label>
+      <label class="book__f book__f--grow"><span class="sr">Telefon</span><input type="tel" placeholder="Twój numer telefonu" autocomplete="tel"></label>
+      <button class="btn btn-primary btn-sm" type="submit">Umów wizytę <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></button>
+    </form>
+    <p class="final__small reveal">Oddzwaniamy w godzinach pracy salonu · pon.–pt. 8–20, sob. 8–16</p>
+    <div class="final__alt reveal">
+      <a class="pill" href="https://booksy.com/pl-pl/98864_prive-beauty-hair_salon-kosmetyczny_20383_gdansk"><svg><use href="#i-cal"/></svg>Rezerwacja w Booksy</a>
+      <a class="pill" href="tel:+48506815708"><svg><use href="#i-phone"/></svg>+48 506 815 708</a>
+      <a class="pill" href="https://www.instagram.com/prive_beauty_hair_official/"><svg><use href="#i-ig"/></svg>Napisz na Instagramie</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═══ STOPKA — ciemna, litery „wskakują” sprężyście ═══ -->
+<footer class="ft tone-dark" data-ft>
+  <div class="container">
+    <p class="ft__big" data-ft-big aria-label="Privé club">Privé <em>club</em></p>
+    <div class="ft__top">
+      <div><p class="ft__claim">Salon beauty premium w sercu Gdańska.</p></div>
+      <a class="ft__contact" href="#kontakt">Kontakt</a>
+    </div>
+    <div class="ft__grid">
+      <div><h4>Salon</h4><p>ul. Rajska 1/5F.G<br>80-850 Gdańsk</p><p>pon.–pt. 8:00–20:00<br>sob. 8:00–16:00</p><a href="mailto:book@prive-club.pl">book@prive-club.pl</a></div>
+      <div><h4>Oferta</h4><a href="#wlosy">Włosy</a><a href="#twarz">Twarz</a><a href="#cialo">Ciało</a><a href="#panowie">Dla panów</a><a href="#">Cennik</a></div>
+      <div><h4>Privé</h4><a href="#ekspertka">Ekspertka</a><a href="#akademia">Akademia Privé</a><a href="https://hairclinicprive.pl/">Hair Clinic Privé</a><a href="https://permanentny-anastazja.pl/">Anastasia PMU</a></div>
+      <div><h4>Social</h4><a href="https://www.instagram.com/prive_beauty_hair_official/">Instagram</a><a href="https://www.facebook.com/profile.php?id=61572550635968">Facebook</a><a href="https://www.youtube.com/@PrivebeautyhairGda%C5%84sk/featured">YouTube</a><a href="https://booksy.com/pl-pl/98864_prive-beauty-hair_salon-kosmetyczny_20383_gdansk">Booksy</a></div>
+    </div>
+    <div class="ft__base"><span>© 2026 Privé Beauty &amp; Hair</span><span>Polityka prywatności · Regulamin</span></div>
+  </div>
+</footer>
+
+<!-- Lightbox rolek (wypełnia kit.js) -->
+<div class="lb tone-dark" data-lb hidden>
+  <div class="lightbox lb__box" role="dialog" aria-modal="true" aria-label="Rolka">
+    <div class="lightbox__player" data-lb-player></div>
+    <div class="lightbox__info">
+      <span class="kicker" data-lb-cat></span>
+      <p class="h2" data-lb-title></p>
+      <p class="body">Zobacz, jak wygląda ten zabieg w naszym salonie. W docelowej wersji rolka odtwarza się tu z dźwiękiem.</p>
+      <div class="lightbox__nav">
+        <button class="icon-btn icon-btn--glass" aria-label="Poprzednia" data-lb-prev><svg><use href="#i-arrow-l"/></svg></button>
+        <button class="icon-btn icon-btn--glass" aria-label="Następna" data-lb-next><svg><use href="#i-arrow"/></svg></button>
+        <a class="btn btn-light btn-sm" href="#kontakt" data-lb-cta>Umów wizytę <span class="btn__ic"><svg><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+    <button class="icon-btn icon-btn--glass lightbox__close" aria-label="Zamknij" data-lb-close><svg><use href="#i-close"/></svg></button>
+  </div>
+</div>
+
+<!-- Odtwarzacz realizacji (jak w MOTH: pionowy film z kontrolkami, podpis pod spodem) -->
+<div class="vm" data-vm hidden>
+  <div class="vm__box" role="dialog" aria-modal="true" aria-label="Realizacja wideo">
+    <div class="vm__player" data-vm-player></div>
+    <p class="vm__cap" data-vm-cap></p>
+    <button class="icon-btn icon-btn--glass vm__x" aria-label="Zamknij" data-vm-close><svg><use href="#i-close"/></svg></button>
+  </div>
+</div>
+
+<a class="btn btn-primary fab" href="#kontakt">Umów wizytę <span class="btn__ic"><svg><use href="#i-cal"/></svg></span></a>
+<div class="mobile-cta mobile-cta--fixed"><a class="mobile-cta__tel" href="tel:+48506815708" aria-label="Zadzwoń: +48 506 815 708"><svg><use href="#i-phone"/></svg></a><button class="btn btn-primary btn-sm mobile-cta__cfg" type="button" data-mpm-open aria-haspopup="dialog">Konfigurator zabiegów <span class="btn__ic"><svg><use href="#i-plus"/></svg></span></button></div>
+
+<!-- Modal „Konfigurator zabiegów” — ta sama mapa problemów co w sekcji #mapa, wysuwana od dołu (mapa.js montuje ją przy pierwszym otwarciu) -->
+<div class="mpm" data-mpm hidden>
+  <div class="mpm__scrim" data-mpm-close></div>
+  <div class="mpm__sheet" role="dialog" aria-modal="true" aria-labelledby="mpm-t">
+    <div class="mpm__bar"><span class="mpm__grab" aria-hidden="true"></span><b id="mpm-t">Konfigurator zabiegów</b><button class="mpm__x" type="button" data-mpm-close aria-label="Zamknij konfigurator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="mpw mpm__body"><div class="bm-stage"><section id="mp-modal"></section></div></div>
+  </div>
+</div>
+
+<script src="media.js"></script>
+<script src="kit.js"></script>
+<script src="bodymap-data.js"></script>
+<script src="bodymap-figure.js"></script>
+<script src="bodymap-info.js"></script>
+<script src="mapa.js"></script>
+</body>
+</html>
