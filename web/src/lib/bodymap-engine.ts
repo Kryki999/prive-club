@@ -134,14 +134,18 @@ function layout() {
   const mobile = r.clientWidth <= 760;
   // telefon: sylwetka między paskiem Kobieta/Mężczyzna (z odstępem nad czubkiem głowy) a przełącznikiem Przód/Tył pod stopami,
   // poziomo jak najbliżej środka ekranu — ale tak, żeby nie wchodziła na kolumnę chipów po lewej
-  const sr = st.getBoundingClientRect();
+  // pozycje liczymy z offsetów (układ bez transformacji): przełączniki i chipy mają animację chowania/pokazywania,
+  // a pomiar w trakcie animacji przesuwał sylwetkę, która potem „przeskakiwała” przy następnym przeliczeniu
+  const offDoc = (el) => { let x = 0, y = 0; for (let e = el; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x, y }; };
+  const so = offDoc(st);
+  const rel = (el) => { const o = offDoc(el); return { x: o.x - so.x, y: o.y - so.y }; };
   const segEl = $(".mp__top .seg", r), flipEl = $(".mp__bottom .seg", r), chipsEl = $(".mp__chips", r);
-  const segB = mobile && segEl ? segEl.getBoundingClientRect().bottom - sr.top : 56;
-  const flipT = mobile && flipEl ? (flipEl.getBoundingClientRect().top - sr.top) : H - 62;
+  const segB = mobile && segEl && segEl.offsetParent ? rel(segEl).y + segEl.offsetHeight : 56;
+  const flipT = mobile && flipEl && flipEl.offsetParent ? rel(flipEl).y : H - 62;
   const fTop = segB + 22, fBot = flipT - 12;
   const figH = mobile ? Math.max(300, fBot - fTop) : Math.min(H * 0.94, 980), figW = figH * AR();
   cam.style.width = figW + "px"; cam.style.height = figH + "px";
-  const chipsR = mobile && chipsEl ? Math.max(0, ...Array.from(chipsEl.children).map((c) => c.getBoundingClientRect().right - sr.left)) : 0;
+  const chipsR = mobile && chipsEl && chipsEl.offsetParent ? Math.max(0, ...Array.from(chipsEl.children).map((c) => rel(c).x + c.offsetWidth)) : 0;
   const FIG_L = 0.22; // lewa krawędź widocznej postaci (dłoń) jako ułamek szerokości zdjęcia
   let s = 1, tx = mobile ? Math.max((W - figW) / 2, chipsR + 8 - FIG_L * figW) : (W - figW) / 2, ty = mobile ? fTop : (H - figH) / 2;
   const bottom = $(".mp__bottom", r);
@@ -328,7 +332,7 @@ function frame(focus = !!S.zone) { // telefon: po wyborze strefy dosuń mapę ta
   const top = insets(focus) || 0, r = root.getBoundingClientRect();
   if (Math.abs(r.top - top) > 4) window.scrollTo({ top: scrollY + r.top - top, behavior: "smooth" });
 }
-addEventListener("resize", insets); insets();
+addEventListener("resize", () => insets()); insets(); // bez argumentu: zdarzenie resize nie może trafić do parametru „focus”
 new ResizeObserver(() => layout()).observe(root);
 
 render();
