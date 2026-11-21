@@ -319,7 +319,7 @@ function insets(focus = !!S.zone) {
   const hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 72;
   const top = focus ? 8 : (nv ? hh + 8 : 0);
   const cr = !focus && cta && getComputedStyle(cta).display !== "none" ? cta.getBoundingClientRect() : null;
-  const bot = cr && cr.height ? cr.height + 12 + 8 : (focus ? 8 : 0);
+  const bot = cr && cr.height ? cr.height + 12 + 8 : 0;
   host.style.setProperty("--mp-top", top + "px"); host.style.setProperty("--mp-bot", bot + "px");
   return top;
 }

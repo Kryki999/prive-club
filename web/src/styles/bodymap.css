@@ -254,6 +254,9 @@
 @media (max-width: 760px) { .mpw > .container { padding: 0; } .mpw .section-head { padding: 0 var(--gutter); } }
 /* telefon: komponent mieści się między pływającym menu a dolnym paskiem „Umów wizytę” */
 @container bm (max-width: 760px) { .mpw .mp { height: calc(100svh - var(--mp-top, 0px) - var(--mp-bot, 0px)); min-height: 560px; } }
+/* wybrana strefa na telefonie: nagłówek i dolny pasek są schowane — mapa sięga do samego dołu ekranu.
+   dvh = aktualna wysokość okna (po schowaniu paska adresu przeglądarki ekran jest wyższy niż 100svh) */
+@container bm (max-width: 760px) { .mpw .mp.is-zoom { height: calc(100dvh - var(--mp-top, 0px) - var(--mp-bot, 0px)); } }
 
 /* ───────── Modal „Konfigurator zabiegów” — ta sama mapa, wysuwana od dołu ───────── */
 html.mpm-open, html.mpm-open body { overflow: hidden; }
