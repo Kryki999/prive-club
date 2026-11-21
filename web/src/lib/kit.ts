@@ -607,8 +607,7 @@ export function initKit(): void {
       const q = nx ? clamp(1 - (panelTops[j + 1] - st) / (vh - st)) : 0;
       const qs = q.toFixed(3);
       if (pn._q === qs) return; pn._q = qs;
-      pn.style.transform = q > 0 ? `scale(${(1 - q * 0.06).toFixed(4)})` : "";
-      if (pn._dim) pn._dim.style.opacity = (q * 0.08).toFixed(3);
+      if (pn._dim) pn._dim.style.opacity = (q * 0.1).toFixed(3); // bez skalowania panelu — patrz komentarz w CSS
     });
 
     // Akordeon: aktywna karta wg pozycji (chyba że ktoś niedawno kliknął)

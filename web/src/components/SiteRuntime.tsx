@@ -10,6 +10,8 @@ export function SiteRuntime() {
       if (cancelled) return;
       kit.initKit();
       map.initBodyMaps();
+      // panel diagnostyczny wydajności — tylko z ?perf w adresie (nic nie kosztuje na zwykłej stronie)
+      if (new URLSearchParams(location.search).has("perf")) import("@/lib/perf-debug").then((m) => !cancelled && m.initPerfDebug());
     });
     return () => {
       cancelled = true;

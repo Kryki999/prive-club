@@ -7,7 +7,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Silniki przeniesione 1:1 z lookdevu (vanilla DOM) — bez typów do czasu rozbicia na komponenty React.
   {
-    files: ["src/lib/kit.ts", "src/lib/bodymap-engine.ts"],
+    files: ["src/lib/kit.ts", "src/lib/bodymap-engine.ts", "src/lib/perf-debug.ts"],
     rules: {
       "@typescript-eslint/ban-ts-comment": "off",
       "@typescript-eslint/no-unused-vars": "off",
