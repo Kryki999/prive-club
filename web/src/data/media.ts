@@ -5,15 +5,16 @@
             (zasada: jeden ruchomy element na ekran — autoplay mają tylko hero, scena, pasek rolek i rolka w panelu).
    full   = pełna wersja z dźwiękiem (lightbox rolek i odtwarzacz realizacji).
    Źródła oryginałów są w komentarzach — docelowo pliki idą na Mux / Cloudflare Stream. */
-export type MediaEntry = string | { loop?: string; full?: string; poster?: string; still?: string };
+export type MediaEntry = string | { loop?: string; full?: string; poster?: string; still?: string; loopM?: string; posterM?: string };
 export type MediaMap = { scenes: Record<string, MediaEntry>; reels: Record<string, MediaEntry> };
 
 export const MEDIA: MediaMap = {
   scenes: {
     // montaż 4 ujęć 16:9: strefa męska (fryzjer) → klientka w szlafroku (laser) → fala uderzeniowa → peeling BioRePeel
-    hero: { loop: "/media/scenes/hero.mp4", poster: "/media/scenes/hero.jpg" },
+    // loopM/posterM = lekka pionowa wersja na telefon (540×960, wycięty środek kadru) — telefon nie dekoduje 1600×900, z którego i tak widać pasek
+    hero: { loop: "/media/scenes/hero.mp4", poster: "/media/scenes/hero.jpg", loopM: "/media/scenes/hero-m.mp4", posterM: "/media/scenes/hero-m.jpg" },
     // leczenie wypadających włosów / Dr Cyj — 9.mp4 (16:9), spokojne ujęcie gabinetu
-    say: { loop: "/media/scenes/say.mp4", poster: "/media/scenes/say.jpg" },
+    say: { loop: "/media/scenes/say.mp4", poster: "/media/scenes/say.jpg", loopM: "/media/scenes/say-m.mp4", posterM: "/media/scenes/say-m.jpg" },
     // film o salonie z lektorem (przycisk ▶ w hero) — gotowe video/Ogolna.mp4, 42 s, pionowy
     film: { full: "/media/reels/konsultacja.mp4", poster: "/media/reels/konsultacja-loop.jpg" },
   },

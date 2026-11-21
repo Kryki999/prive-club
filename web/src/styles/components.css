@@ -658,20 +658,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   border-radius: var(--r-xl); background: var(--photo-ground); color: var(--on-image);
   display: grid; place-items: center; text-align: center;
 }
-.hx__media { position: absolute; inset: 0; z-index: -1; transform: scale(var(--hs, 1)); transform-origin: 50% 30%; }
+.hx__media { position: absolute; inset: 0; z-index: -1; transform-origin: 50% 30%; will-change: transform; }  /* skalę ustawia JS (scroll) */
 .hx__media::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 48%, rgba(14,6,12,.5), rgba(14,6,12,.18) 70%), var(--scrim-bottom); }
 .hx.is-paused .ph::before { animation-play-state: paused; }
 .hx__in { align-self: end; display: grid; justify-items: center; gap: var(--s-6); padding: 0 var(--gutter) clamp(40px, 7vh, 88px); }
 .hx__title { color: var(--on-image); }
 .hx__title em { color: var(--on-image-accent); }
 .ln { display: block; overflow: hidden; padding: 0.02em 0.06em 0.14em; margin-bottom: -0.14em; }
-.ln > span { display: inline-block; transform: translateY(108%); transition: transform 1.15s var(--ease-out); }
+.ln > span { display: inline-block; transform: translateY(108%); transition: transform .85s var(--ease-out); }
 .ln:nth-child(2) > span { transition-delay: .09s; }
 .ln:nth-child(3) > span { transition-delay: .18s; }
 .is-loaded .ln > span { transform: none; }
-.hx__lead { margin: 0; max-width: 46ch; font: var(--t-lead); color: var(--on-image-2); opacity: 0; transform: translateY(14px); transition: opacity .9s .45s var(--ease-out), transform .9s .45s var(--ease-out); }
-.hx__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); opacity: 0; transform: translateY(14px); transition: opacity .9s .6s var(--ease-out), transform .9s .6s var(--ease-out); }
-.is-loaded .hx__lead, .is-loaded .hx__ctas { opacity: 1; transform: none; }
+.hx__lead { margin: 0; max-width: 46ch; font: var(--t-lead); color: var(--on-image-2); }  /* bez animacji wejścia: tekst widoczny od razu (szybszy LCP) */
+.hx__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); }
 .hx__film { position: absolute; z-index: 2; right: clamp(18px, 2vw, 32px); bottom: clamp(18px, 2vw, 32px); width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff; transition: transform var(--dur-ui) var(--ease-out), background var(--dur-ui); }
 .hx__film:hover { transform: scale(1.08); background: rgba(255,255,255,.22); }
 .hx__film svg { width: 18px; height: 18px; translate: 1px 0; }
@@ -747,9 +746,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .say__track { position: relative; }
 .say__sticky { position: relative; height: max(640px, 100svh); display: grid; place-items: center; overflow: hidden; color: var(--on-image); }
 .say__film {
-  --k: 1;
   position: absolute; inset: 0; background: var(--photo-ground);
-  clip-path: inset(calc(var(--k) * (var(--header-h) + 8px)) calc(var(--k) * 9vw) calc(var(--k) * 6vh) round calc(var(--k) * var(--r-xl)));
+  /* kadr rośnie do pełnego ekranu: transform ustawia JS (składa to karta graficzna — bez przemalowywania klatek jak przy clip-path) */
+  overflow: hidden; border-radius: var(--r-xl); transform-origin: 50% 50%; will-change: transform;
 }
 .say__film::after { content: ""; position: absolute; inset: 0; background: radial-gradient(80% 70% at 50% 50%, rgba(14,6,12,.55), rgba(14,6,12,.3) 80%); }
 .say__film .ph::before { animation-duration: 30s; }
@@ -760,7 +759,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--e, -9999px) - var(--soft, .45em)), rgba(0,0,0,.17) calc(var(--e, -9999px) + var(--soft, .45em)));
   mask-image: linear-gradient(90deg, #000 calc(var(--e, -9999px) - var(--soft, .45em)), rgba(0,0,0,.17) calc(var(--e, -9999px) + var(--soft, .45em)));
 }
-.say__tc { position: absolute; z-index: 1; left: 50%; bottom: 7vh; translate: -50% 0; opacity: calc(1 - var(--k, 1)); }
 .say__after { max-width: var(--container); margin: 0 auto; padding: clamp(56px, 7vw, 112px) var(--gutter) var(--section-y); display: grid; justify-items: center; gap: clamp(32px, 4vw, 56px); }
 .say__lead { text-align: center; }
 .steps { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border-radius: var(--r-lg); padding: var(--s-8) 0; box-shadow: var(--shadow-card); }
@@ -771,7 +769,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .step__t { margin: 0; font: 700 18px/1.2 var(--font-sans); }
 .step__d { margin: 0; font: var(--t-small); font-size: 15px; color: var(--ink-2); }
 @media (max-width: 900px) {
-  .say__film { clip-path: inset(calc(var(--k) * (var(--header-h) + 8px)) calc(var(--k) * var(--frame)) calc(var(--k) * 4vh) round calc(var(--k) * var(--r-xl))); }
   .steps { grid-template-columns: 1fr; padding: 0 var(--s-6); }
   .step { padding: var(--s-6) 0; }
   .step + .step { border-left: 0; border-top: 1px solid var(--line); }
@@ -859,8 +856,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     position: sticky; top: var(--st, var(--header-h));  /* --st z JS: panel przykleja się dopiero, gdy cały jest na ekranie */
     min-height: calc(100svh - var(--header-h) - var(--frame));
     display: grid; align-items: center;
-    transform: scale(calc(1 - var(--q, 0) * 0.06)); transform-origin: 50% 0;
-    filter: brightness(calc(1 - var(--q, 0) * 0.08));
+    transform-origin: 50% 0;  /* skalę ustawia JS; przyciemnienie = nakładka .panel__dim (opacity), nie filter */
     will-change: transform;
   }
 }
@@ -1160,12 +1156,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ───────── Ruch ograniczony / tryb zrzutów: stan końcowy bez animacji ───────── */
 @media (prefers-reduced-motion: reduce) {
   .ln > span, .hx__lead, .hx__ctas, .note { transform: none !important; opacity: 1 !important; }
-  .say__film { --k: 0; }
+  .say__film { transform: none !important; border-radius: 0 !important; }
   .wd { --e: 99999px; }
   .w, .wcard, .ops__b { opacity: 1 !important; transform: none !important; }
   .ch { transform: none; opacity: 1; }
 }
-.is-render .say__film { --k: 0; }
+.is-render .say__film { transform: none !important; border-radius: 0 !important; } .is-render .say__brand { opacity: 1 !important; }
 .is-render .w, .is-render .wcard, .is-render .ops__b { opacity: 1; transform: none; transition: none; }
 .is-render .acad__side { position: static; }
 .is-render .stack > .panel { position: relative; top: 0; }
@@ -1174,9 +1170,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ───────── v0.2.8 ───────── */
 /* Zdanie na filmie: nagłówek + zdanie pomocnicze (zamiast bloku „Konsultacja · Zabieg · Pielęgnacja”) */
 .say__copy { position: relative; z-index: 1; display: grid; justify-items: center; gap: clamp(18px, 2.4vw, 30px); }
-.say__sub { max-width: 44ch; margin: 0; padding: 0 var(--gutter); text-align: center; font: var(--t-lead); color: var(--on-image); opacity: calc(0.12 + 0.88 * var(--lit, 0)); transform: translateY(calc((1 - var(--lit, 0)) * 10px)); }
-.is-render .say__sub, .is-reduced .say__sub { --lit: 1; }
-@media (prefers-reduced-motion: reduce) { .say__sub { --lit: 1; } }
+.say__sub { max-width: 44ch; margin: 0; padding: 0 var(--gutter); text-align: center; font: var(--t-lead); color: var(--on-image); opacity: .12; }  /* opacity/transform ustawia JS */
+.is-render .say__sub, .is-reduced .say__sub { opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) { .say__sub { opacity: 1 !important; transform: none !important; } .say__brand { opacity: 1 !important; } }
 
 /* Kropki pod karuzelami kart (pojawiają się tylko, gdy rząd się przewija) */
 .cdots { display: flex; justify-content: center; align-items: center; gap: 12px; width: max-content; margin: 16px auto 0; padding: 10px 14px; border-radius: var(--r-pill); background: rgba(27, 18, 25, .07); color: var(--ink); }
@@ -1285,7 +1281,7 @@ html.mp-focus .mobile-cta--fixed { transform: translateY(calc(100% + 24px)); opa
   .ops__sticky { min-height: 0; }
 }
 /* „Każda wizyta zaczyna się od rozmowy”: logo w lewym dolnym rogu kadru */
-.say__brand { position: absolute; z-index: 1; left: clamp(20px, 3vw, 48px); bottom: clamp(24px, 5vh, 56px); opacity: calc(1 - var(--k, 1)); }
+.say__brand { position: absolute; z-index: 1; left: clamp(20px, 3vw, 48px); bottom: clamp(24px, 5vh, 56px); opacity: 0; will-change: opacity; }
 .pv--say { font-size: clamp(52px, 6.5vw, 104px); }
 
 /* Hero (desktop): tytuł dopasowany też do wysokości ekranu, żeby wideo nie było „przygniecione” tekstem */
@@ -1297,3 +1293,18 @@ html.mp-focus .mobile-cta--fixed { transform: translateY(calc(100% + 24px)); opa
   .is-loaded .note.is-away { opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity .35s, transform .45s var(--ease-out); }
   .is-loaded .note:not(.is-away) { transition: opacity .45s var(--ease-out), transform .55s var(--ease-out), box-shadow var(--dur-ui); }
 }
+
+/* ═════ Wydajność ═════ */
+/* przyciemnienie cofającego się panelu: zwykła nakładka z opacity (składana przez GPU) zamiast filter: brightness na całym panelu */
+.panel__dim { position: absolute; inset: 0; z-index: 20; background: #000; opacity: 0; pointer-events: none; border-radius: inherit; will-change: opacity; }
+/* backdrop-filter (rozmycie tła) przelicza się przy każdej klatce wideo i każdym ruchu strony pod spodem — na elementach
+   nad wideo i na przewijanych kartach zastępujemy go półprzezroczystym tłem. Rozmycie zostaje tylko w oknach modalnych. */
+.btn-glass, .icon-btn--glass, .tag--glass, .reel__mute, .play, .vid__hover, .hx__play, .hx__film, .mobile-cta, .nv.is-scrolled .nv__pill {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+.btn-glass, .hx__play, .hx__film { background: rgba(20, 8, 16, .3); }
+.btn-glass:hover, .hx__film:hover { background: rgba(20, 8, 16, .45); }
+.tag--glass, .reel__mute, .play, .vid__hover { background: rgba(20, 8, 16, .38); }
+.mobile-cta { background: color-mix(in srgb, var(--surface) 97%, transparent); }
+.nv.is-scrolled .nv__pill { background: color-mix(in srgb, var(--surface) 96%, transparent); }
+.lightbox .icon-btn--glass { -webkit-backdrop-filter: blur(var(--glass-blur)) !important; backdrop-filter: blur(var(--glass-blur)) !important; }

@@ -24,18 +24,31 @@ export function initKit(): void {
   const still = reduce || render;
 
   /* 0. Podmiana placeholderów na prawdziwe wideo (przed autoplayem z bloku 4) */
+  const lazyIO = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const v = e.target; lazyIO.unobserve(v);
+    if (v.dataset.poster) v.poster = v.dataset.poster;
+    if (v.dataset.src) { v.preload = "metadata"; v.src = v.dataset.src; }
+  }), { rootMargin: "150% 0px 150% 0px" }) : null;
   const mountVideo = (host, entry, opts = {}) => {
     if (!host || !entry) return null;
     const e = typeof entry === "string" ? { loop: entry } : entry;
-    const src = opts.sound ? (e.full || e.loop) : e.loop;
+    const small = matchMedia("(max-width: 900px)").matches;
+    const src = opts.sound ? (e.full || e.loop) : (small && e.loopM) || e.loop;
     if (!src) return null;
     const v = document.createElement("video");
-    v.className = "media"; v.src = src; v.muted = !opts.sound; v.loop = !opts.sound; v.playsInline = true; v.preload = opts.sound ? "auto" : "metadata";
-    if (e.poster) v.poster = e.poster;
+    v.className = "media"; v.muted = !opts.sound; v.loop = !opts.sound; v.playsInline = true; v.preload = opts.sound ? "auto" : "metadata";
+    const poster = (small && !opts.sound && e.posterM) || e.poster;
     if (!opts.sound) v.setAttribute("data-autoplay", ""); else v.autoplay = true;
     v.addEventListener("error", () => v.remove());
     const ph = host.querySelector(".ph");
     ph ? ph.after(v) : host.prepend(v);
+    // Wydajność ładowania: filmy daleko od ekranu nie pobierają nic (ani pliku, ani plakatu), dopóki nie podjedziemy
+    // na ok. półtora ekranu — strona startuje kilkoma żądaniami zamiast kilkudziesięciu
+    if (!opts.sound && lazyIO && host.getBoundingClientRect().top > innerHeight * 1.2) {
+      v.dataset.src = src; if (poster) v.dataset.poster = poster;
+      v.preload = "none"; lazyIO.observe(v);
+    } else { if (poster) v.poster = poster; v.src = src; }
     return v;
   };
   const SC = MEDIA.scenes || {}, RL = MEDIA.reels || {};
@@ -94,8 +107,13 @@ export function initKit(): void {
     let x = 0, y = 0, cx = 0, cy = 0;
     addEventListener("mousemove", (e) => { x = e.clientX; y = e.clientY; dot.classList.add("is-on"); });
     document.addEventListener("mouseleave", () => dot.classList.remove("is-on"));
-    const loop = () => { cx += (x - cx) * 0.22; cy += (y - cy) * 0.22; dot.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); };
-    loop();
+    // pętla działa tylko, gdy kropka goni kursor — w spoczynku nie zajmuje klatek
+    let run = false;
+    const loop = () => {
+      cx += (x - cx) * 0.22; cy += (y - cy) * 0.22; dot.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+      if (Math.abs(x - cx) + Math.abs(y - cy) > 0.3) requestAnimationFrame(loop); else run = false;
+    };
+    addEventListener("mousemove", () => { if (!run) { run = true; requestAnimationFrame(loop); } }, { passive: true });
     const big = "a, button, .reel, .film, .work, .vid, .tcard, .acc__i, [data-cursor]";
     document.addEventListener("mouseover", (e) => dot.classList.toggle("is-big", !!e.target.closest(big)));
   }
@@ -120,8 +138,19 @@ export function initKit(): void {
 
   /* 4. Prawdziwe wideo: autoplay bez dźwięku tylko gdy widoczne; przy reduced-motion sam poster */
   const vids = $$("video[data-autoplay]");
+  // klony rolek w pasku (pkt 0b) skopiowały odroczone filmy — też muszą trafić pod obserwację
+  if (lazyIO) vids.forEach((v) => { if (v.dataset.src && !v.getAttribute("src")) lazyIO.observe(v); });
+  // Wydajność: naraz gra tylko kilka najlepiej widocznych filmów (telefon: 1, desktop: 2) — sceny (hero, „rozmowa”) mają
+  // pierwszeństwo przed rolkami. Każdy dekodowany film kosztuje procesor/kartę graficzną, a poza ekranem i tak go nie widać.
   if (!reduce && vids.length) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.35 });
+    const ratios = new Map();
+    const scene = (v) => !!v.closest("[data-media]");
+    const pick = () => {
+      const max = matchMedia("(max-width: 900px)").matches ? 1 : 2;
+      const keep = new Set([...ratios].filter(([, r]) => r >= 0.35).sort((a, b) => (scene(b[0]) - scene(a[0])) || b[1] - a[1]).slice(0, max).map(([v]) => v));
+      vids.forEach((v) => { if (keep.has(v)) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); });
+    };
+    const io = new IntersectionObserver((es) => { es.forEach((e) => ratios.set(e.target, e.isIntersecting ? e.intersectionRatio : 0)); pick(); }, { threshold: [0, 0.35, 0.6, 0.85, 1] });
     vids.forEach((v) => { v.muted = true; v.playsInline = true; v.loop = true; io.observe(v); });
   }
 
@@ -304,7 +333,7 @@ export function initKit(): void {
   }
   // Płynne „zapalanie” jak w ploy.ai: miękka krawędź przesuwa się po tekście linia po linii, przez środek liter (nie słowo po słowie).
   // Każde słowo ma maskę z gradientem; --e = pozycja krawędzi w pikselach względem lewego brzegu słowa.
-  let sayPath = [], sayLen = 1, sayLast = -1;
+  let sayPath = [], sayLen = 1, sayLast = -1, saySoft = 60;
   const sayMeasure = () => {
     if (!sayWords.length) return;
     const lines = [];
@@ -316,15 +345,19 @@ export function initKit(): void {
     });
     lines.sort((a, b) => a.top - b.top);
     let acc = 0; sayPath = [];
-    lines.forEach((ln) => { ln.words.forEach(({ w, left }) => sayPath.push({ w, at: acc + (left - ln.left) })); acc += ln.right - ln.left; });
-    sayLen = Math.max(1, acc); sayLast = -1;
+    lines.forEach((ln) => { ln.words.forEach(({ w, left }) => sayPath.push({ w, at: acc + (left - ln.left), width: w.offsetWidth, e: null })); acc += ln.right - ln.left; });
+    sayLen = Math.max(1, acc); sayLast = -1; saySoft = parseFloat(getComputedStyle(sayText).fontSize) * 0.9 || 60;
   };
   const sweep = (p) => {
     if (!sayPath.length) return;
-    const soft = parseFloat(getComputedStyle(sayText).fontSize) * 0.9 || 60; // szerokość miękkiej krawędzi
+    const soft = saySoft; // szerokość miękkiej krawędzi (liczona przy pomiarze)
     const x = -soft + p * (sayLen + 2 * soft);
     if (Math.abs(x - sayLast) < 0.5) return; sayLast = x;
-    sayPath.forEach(({ w, at }) => w.style.setProperty("--e", (x - at).toFixed(1) + "px"));
+    // słowa w pełni zapalone / w pełni ciemne nie zmieniają się — aktualizujemy tylko te pod krawędzią
+    sayPath.forEach((it) => {
+      const e = Math.max(-soft - 1, Math.min(it.width + soft + 1, x - it.at)).toFixed(0);
+      if (it.e !== e) { it.e = e; it.w.style.setProperty("--e", e + "px"); }
+    });
   };
   if (sayText) {
     sayText.style.setProperty("--soft", "0.45em");
@@ -452,16 +485,42 @@ export function initKit(): void {
   /* 17. Efekty zależne od scrolla — bez przypinania strony; jedna pętla rAF */
   const say = $("[data-say]"), sayFilm = $("[data-say-film]"), saySub = $("[data-say-sub]");
   const panels = $$("[data-panel]");
+  panels.forEach((pn) => { if (!pn.querySelector(":scope > .panel__dim")) { const d = document.createElement("span"); d.className = "panel__dim"; d.setAttribute("aria-hidden", "true"); pn.append(d); pn._dim = d; } });
   const desk = matchMedia("(min-width: 901px)");
   const prog = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
   const headerH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 80;
 
   const mapSec = $("#mapa");
+  const heroMedia = $("[data-hero-media]");
+  const sayBrand = $(".say__brand");
+  // Wydajność: wartości z CSS czytamy raz (i przy zmianie rozmiaru), a w pętli scrolla najpierw WSZYSTKIE odczyty
+  // położenia, potem zapisy — i tylko tych wartości, które się zmieniły. Zapisujemy transform/opacity bezpośrednio
+  // na małych elementach (nie zmienne CSS na dużych sekcjach, które przeliczałyby style całego poddrzewa).
+  let HH = headerH();
+  addEventListener("resize", () => { HH = headerH(); });
+  const memo = new WeakMap();
+  const put = (el, prop, val) => { if (!el) return; let m = memo.get(el); if (!m) memo.set(el, (m = {})); if (m[prop] !== val) { m[prop] = val; el.style[prop] = val; } };
+  const sayInset = () => (desk.matches ? { side: innerWidth * 0.09, top: HH + 8, bot: innerHeight * 0.06 } : { side: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--frame")) || 8, top: HH + 8, bot: innerHeight * 0.04 });
+  let SI = sayInset();
+  addEventListener("resize", () => { SI = sayInset(); });
   let lastY = scrollY;
   let ticking = false;
   const update = () => {
     ticking = false;
-    const vh = innerHeight, y = scrollY;
+    const vh = innerHeight, vw = innerWidth, y = scrollY;
+
+    // ── 1. odczyty ──
+    const mapR = mapSec && !desk.matches ? mapSec.getBoundingClientRect() : null;
+    const mapZoom = mapR ? !!mapSec.querySelector(".mp.is-zoom") : false;
+    const railBottom = note && railSec && desk.matches ? railSec.getBoundingClientRect().bottom : Infinity;
+    const heroH = hero ? hero.offsetHeight || vh : vh;
+    const sayR = say && !still ? say.getBoundingClientRect() : null;
+    const sayOn = sayR && sayR.top < vh && sayR.bottom > 0;
+    const textR = sayOn ? sayText.getBoundingClientRect() : null;
+    const panelTops = !still ? panels.map((pn) => { const r = pn.getBoundingClientRect(); return r.top; }) : [];
+    const accTops = accItems.length && desk.matches && performance.now() - accManual > 1500 ? accItems.map((it) => it.getBoundingClientRect().top) : null;
+
+    // ── 2. zapisy ──
     nv?.classList.toggle("is-scrolled", y > 12);
     // Nagłówek: chowa się przy przewijaniu w dół, wraca przy lekkim ruchu w górę
     const dy = y - lastY;
@@ -470,50 +529,47 @@ export function initKit(): void {
     else if (dy < -6) nv?.classList.remove("is-hidden");
     if (Math.abs(dy) > 6 || y < 80) lastY = y;
     // Mapa na stronie (telefon): po wybraniu strefy chowamy nagłówek i dolny pasek, żeby nie zasłaniały karty
-    if (mapSec) {
-      const r = mapSec.getBoundingClientRect();
-      const on = !desk.matches && !!mapSec.querySelector(".mp.is-zoom") && r.top < vh * 0.5 && r.bottom > vh * 0.5;
-      document.documentElement.classList.toggle("mp-focus", on);
-    }
-    if (note && railSec) note.classList.toggle("is-away", desk.matches && railSec.getBoundingClientRect().bottom < vh * 0.55);
+    if (mapSec) document.documentElement.classList.toggle("mp-focus", !!mapR && mapZoom && mapR.top < vh * 0.5 && mapR.bottom > vh * 0.5);
+    if (note) note.classList.toggle("is-away", railBottom < vh * 0.55);
     if (still) return;
 
-    // Hero: lekki zoom tła i odjazd treści
-    if (hero) {
-      const p = clamp(y / (hero.offsetHeight || vh));
-      hero.style.setProperty("--hs", (1 + p * 0.12).toFixed(4));
-    }
+    // Hero: lekki zoom tła (tylko gdy hero jest na ekranie)
+    if (heroMedia && y < heroH + 40) put(heroMedia, "transform", `scale(${(1 + clamp(y / heroH) * 0.12).toFixed(4)})`);
 
-    // Zdanie: bez przypinania. Gdy sekcja wjeżdża, kadr rozszerza się do pełnego ekranu, a słowa zapalają się po kolei
-    if (say) {
-      const r = say.getBoundingClientRect();
-      const k = 1 - ease(clamp((vh - r.top) / (vh * 0.95)));
-      if (sayFilm) sayFilm.style.setProperty("--k", k.toFixed(4));
-      say.style.setProperty("--k", k.toFixed(4));
-      // słowa zapalają się względem samego napisu (nie sekcji): start, gdy środek napisu wchodzi na ~88% wysokości ekranu,
-      // komplet, gdy dochodzi do ~52% — tak samo na każdej rozdzielczości i proporcji ekranu
-      // start dopiero, gdy cały napis jest na ekranie; koniec, gdy jego górna krawędź dojedzie pod nagłówek —
-      // dzięki temu zapalanie rozkłada się na możliwie długi odcinek przewijania
-      const tr = sayText.getBoundingClientRect(), y0 = vh * 0.97, y1 = headerH() + 12;
-      const p = clamp((y0 - tr.bottom) / Math.max(vh * 0.25, y0 - tr.height - y1));
+    // Zdanie: kadr wideo rośnie do pełnego ekranu (transform zamiast clip-path — liczy to karta graficzna),
+    // a napis zapala się miękką krawędzią
+    if (sayOn) {
+      const k = 1 - ease(clamp((vh - sayR.top) / (vh * 0.95)));
+      if (sayFilm) {
+        const sx = 1 - (2 * SI.side * k) / vw, sy = 1 - ((SI.top + SI.bot) * k) / vh;
+        const s = Math.min(sx, sy), ty = ((SI.top - SI.bot) * k) / 2;
+        put(sayFilm, "transform", `translate3d(0,${ty.toFixed(1)}px,0) scale(${s.toFixed(4)})`);
+        put(sayFilm, "borderRadius", k > 0.02 ? "" : "0px");
+      }
+      put(sayBrand, "opacity", (1 - k).toFixed(3));
+      // start dopiero, gdy cały napis jest na ekranie; koniec, gdy jego górna krawędź dojedzie pod nagłówek
+      const y0 = vh * 0.97, y1 = HH + 12;
+      const p = clamp((y0 - textR.bottom) / Math.max(vh * 0.25, y0 - textR.height - y1));
       sweep(p);
-      if (saySub) saySub.style.setProperty("--lit", clamp(p * 1.8 - 0.8).toFixed(3));
+      put(saySub, "opacity", (0.12 + 0.88 * clamp(p * 1.8 - 0.8)).toFixed(3));
+      put(saySub, "transform", `translateY(${((1 - clamp(p * 1.8 - 0.8)) * 10).toFixed(1)}px)`);
     }
 
-    // Panele: następny najeżdża na poprzedni, a poprzedni lekko się cofa (skala i jasność)
-    {
-      panels.forEach((pn, j) => {
-        const nx = panels[j + 1];
-        const st = nx ? (nx._st ?? headerH()) : 0;
-        const q = nx ? clamp(1 - (nx.getBoundingClientRect().top - st) / (vh - st)) : 0;
-        pn.style.setProperty("--q", q.toFixed(3));
-      });
-    }
+    // Panele: następny najeżdża na poprzedni, a poprzedni lekko się cofa (skala + przyciemnienie nakładką)
+    panels.forEach((pn, j) => {
+      const nx = panels[j + 1];
+      const st = nx ? (nx._st ?? HH) : 0;
+      const q = nx ? clamp(1 - (panelTops[j + 1] - st) / (vh - st)) : 0;
+      const qs = q.toFixed(3);
+      if (pn._q === qs) return; pn._q = qs;
+      pn.style.transform = q > 0 ? `scale(${(1 - q * 0.06).toFixed(4)})` : "";
+      if (pn._dim) pn._dim.style.opacity = (q * 0.08).toFixed(3);
+    });
 
     // Akordeon: aktywna karta wg pozycji (chyba że ktoś niedawno kliknął)
-    if (accItems.length && desk.matches && performance.now() - accManual > 1500) {
+    if (accTops) {
       let k = 0;
-      accItems.forEach((it, j) => { if (it.getBoundingClientRect().top < vh * 0.55) k = j; });
+      accTops.forEach((t, j) => { if (t < vh * 0.55) k = j; });
       setAcc(k);
     }
   };
@@ -526,7 +582,7 @@ export function initKit(): void {
     const ctaOn = cta && getComputedStyle(cta).display !== "none" && cta.offsetHeight;
     const bot = ctaOn ? cta.offsetHeight + (parseFloat(getComputedStyle(cta).bottom) || 12) + 8 : fr;
     panels.forEach((pn) => {
-      pn.style.setProperty("--q", 0);
+      pn._q = null;
       const st = Math.min(hh, innerHeight - pn.offsetHeight - bot);
       pn._st = st; pn.style.setProperty("--st", st + "px");
     });

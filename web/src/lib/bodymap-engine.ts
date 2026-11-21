@@ -356,14 +356,20 @@ export function initBodyMaps(): void {
 if (window.__priveMap) return;
 window.__priveMap = true;
 if (!document.getElementById("fg-fill")) document.body.insertAdjacentHTML("afterbegin", F.defs);
-loadPhotos();
+// zdjęcia sylwetek (~300 KB) pobieramy dopiero, gdy mapa jest ok. dwa ekrany od widoku albo przy otwarciu konfiguratora
 const first = $("#mp"); if (first) mount(first);
+const near = first || $("#mapa");
+if (near && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); loadPhotos(); } }, { rootMargin: "200% 0px 200% 0px" });
+  io.observe(near);
+} else loadPhotos();
 const modal = $("[data-mpm]");
 if (modal) {
   let mi = null, lastFocus = null;
   const open = () => {
     lastFocus = document.activeElement;
     modal.hidden = false; document.documentElement.classList.add("mpm-open");
+    loadPhotos();
     if (!mi) mi = mount($("#mp-modal"));
     requestAnimationFrame(() => { modal.classList.add("is-open"); mi.layout(); });
     setTimeout(() => $(".mpm__x", modal).focus(), 300);
