@@ -1331,3 +1331,14 @@ html.sda .stack > .panel:not([data-recede]) { will-change: auto; }
    przy każdej klatce przycinać zawartości (wideo, przewijanych kart) do zaokrąglonych rogów przyklejonego panelu.
    Pomiar na telefonie: z przycinaniem 3–5% klatek wypadało przy „Dla panów”, bez — 0%. Treść paneli i tak mieści się w paddingu. */
 .stack > .panel { overflow: visible; }
+
+/* Wideo w tle: plakat (obrazek) zawsze pod spodem, film pojawia się dopiero, gdy naprawdę gra */
+.media--vid { opacity: 0; transition: opacity .35s var(--ease-out); }
+.media--vid.is-on { opacity: 1; }
+.media--vid:not([src]) { display: none; }
+
+/* Wydajność: tła-zaślepki .ph leżą pod KAŻDYM zdjęciem i filmem (z klonami paska ~40 sztuk). Każda miała
+   nieskończoną animację „Ken Burns” i warstwę ziarna z mix-blend-mode: overlay — przeglądarka mieszała je przy
+   każdej klatce, choć i tak przykrywały je zdjęcia. Zostaje statyczny gradient (widoczny tylko, zanim wczyta się obraz). */
+.ph::before { animation: none !important; inset: 0; }
+.ph::after { background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(10,4,8,.45) 100%); mix-blend-mode: normal; }

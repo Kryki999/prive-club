@@ -77,11 +77,14 @@ export function initPerfDebug() {
   const reset = () => { frames = 0; drops = 0; per = {}; };
   addEventListener("scroll", () => (scrollT = performance.now()), { passive: true });
   addEventListener("touchmove", () => (scrollT = performance.now()), { passive: true });
+  // sekcja na środku ekranu — po położeniu (nie po elemencie pod palcem: rozwinięty panel zasłaniałby środek)
+  const cands = [...document.querySelectorAll("main > section, main > div > section, [data-panel], footer")];
   const secName = () => {
-    const el = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
-    const s = el && el.closest("[data-panel], section, footer, .stack");
-    if (!s) return "?";
-    return s.id || (s.className && String(s.className).split(" ")[0]) || s.tagName.toLowerCase();
+    const y = innerHeight / 2;
+    let best = null, bh = Infinity;
+    for (const s of cands) { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom >= y && r.height < bh) { best = s; bh = r.height; } }
+    if (!best) return "?";
+    return best.id || (best.className && String(best.className).split(" ")[0]) || best.tagName.toLowerCase();
   };
   let sec = "?", secT = 0;
   const loop = (t) => {

@@ -35,13 +35,11 @@ export function initKit(): void {
   });
   const onLayoutResize = (f) => rzFns.push(f);
 
-  /* 0. Podmiana placeholderów na prawdziwe wideo (przed autoplayem z bloku 4) */
-  const lazyIO = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return;
-    const v = e.target; lazyIO.unobserve(v);
-    if (v.dataset.poster) v.poster = v.dataset.poster;
-    if (v.dataset.src) { v.preload = "metadata"; v.src = v.dataset.src; }
-  }), { rootMargin: "150% 0px 150% 0px" }) : null;
+  /* 0. Podmiana placeholderów na prawdziwe wideo (przed autoplayem z bloku 4)
+     Wydajność (pomiar na telefonie: wyłączenie wideo zmniejszało gubione klatki o połowę): film w tle to zwykle
+     sam PLAKAT (zwykły obrazek). Element <video> dostaje plik i dekoder tylko wtedy, gdy ma akurat grać (blok 4),
+     a po zatrzymaniu oddaje plik z powrotem — dekoder i pamięć karty graficznej są wolne, a obok nie stoi kilkanaście
+     „uśpionych” warstw wideo przesuwanych przy każdym ruchu strony. */
   const mountVideo = (host, entry, opts = {}) => {
     if (!host || !entry) return null;
     const e = typeof entry === "string" ? { loop: entry } : entry;
@@ -49,18 +47,26 @@ export function initKit(): void {
     const src = opts.sound ? (e.full || e.loop) : (small && e.loopM) || e.loop;
     if (!src) return null;
     const v = document.createElement("video");
-    v.className = "media"; v.muted = !opts.sound; v.loop = !opts.sound; v.playsInline = true; v.preload = opts.sound ? "auto" : "metadata";
-    const poster = (small && !opts.sound && e.posterM) || e.poster;
-    if (!opts.sound) v.setAttribute("data-autoplay", ""); else v.autoplay = true;
+    v.muted = !opts.sound; v.loop = !opts.sound; v.playsInline = true;
     v.addEventListener("error", () => v.remove());
     const ph = host.querySelector(".ph");
-    ph ? ph.after(v) : host.prepend(v);
-    // Wydajność ładowania: filmy daleko od ekranu nie pobierają nic (ani pliku, ani plakatu), dopóki nie podjedziemy
-    // na ok. półtora ekranu — strona startuje kilkoma żądaniami zamiast kilkudziesięciu
-    if (!opts.sound && lazyIO && host.getBoundingClientRect().top > innerHeight * 1.2) {
-      v.dataset.src = src; if (poster) v.dataset.poster = poster;
-      v.preload = "none"; lazyIO.observe(v);
-    } else { if (poster) v.poster = poster; v.src = src; }
+    if (opts.sound) {
+      v.className = "media"; v.preload = "auto"; v.autoplay = true; if (e.poster) v.poster = e.poster;
+      ph ? ph.after(v) : host.prepend(v);
+      v.src = src;
+      return v;
+    }
+    const poster = (small && e.posterM) || e.poster;
+    v.className = "media media--vid"; v.preload = "none"; v.setAttribute("data-autoplay", ""); v.dataset.src = src;
+    let at = ph;
+    if (poster) {
+      const img = document.createElement("img");
+      img.className = "media media--poster"; img.alt = ""; img.decoding = "async";
+      img.loading = host.getBoundingClientRect().top < innerHeight * 1.2 ? "eager" : "lazy";
+      img.src = poster;
+      ph ? ph.after(img) : host.prepend(img); at = img;
+    }
+    at ? at.after(v) : host.prepend(v);
     return v;
   };
   const SC = MEDIA.scenes || {}, RL = MEDIA.reels || {};
@@ -148,22 +154,34 @@ export function initKit(): void {
     t.dataset.cloned = "1";
   });
 
-  /* 4. Prawdziwe wideo: autoplay bez dźwięku tylko gdy widoczne; przy reduced-motion sam poster */
+  /* 4. Prawdziwe wideo: gra tylko kilka najlepiej widocznych (telefon: 1, desktop: 2), sceny (hero, „rozmowa”) mają
+        pierwszeństwo przed rolkami; przy reduced-motion same plakaty. Grający film dostaje plik, zatrzymany go oddaje. */
   const vids = $$("video[data-autoplay]");
-  // klony rolek w pasku (pkt 0b) skopiowały odroczone filmy — też muszą trafić pod obserwację
-  if (lazyIO) vids.forEach((v) => { if (v.dataset.src && !v.getAttribute("src")) lazyIO.observe(v); });
-  // Wydajność: naraz gra tylko kilka najlepiej widocznych filmów (telefon: 1, desktop: 2) — sceny (hero, „rozmowa”) mają
-  // pierwszeństwo przed rolkami. Każdy dekodowany film kosztuje procesor/kartę graficzną, a poza ekranem i tak go nie widać.
   if (!reduce && vids.length) {
-    const ratios = new Map();
+    const ratios = new Map(), hostOf = new Map();
+    let keep = new Set();
     const scene = (v) => !!v.closest("[data-media]");
+    const on = (v) => {
+      clearTimeout(v._off);
+      if (!v.getAttribute("src")) { v.preload = "auto"; v.src = v.dataset.src; }
+      if (!v._onPlaying) { v._onPlaying = () => v.classList.add("is-on"); v.addEventListener("playing", v._onPlaying); }
+      if (v.paused) v.play().catch(() => {});
+    };
+    const off = (v) => {
+      if (!v.getAttribute("src")) return;
+      if (!v.paused) v.pause();
+      v.classList.remove("is-on");
+      clearTimeout(v._off);
+      v._off = setTimeout(() => { if (!keep.has(v)) { v.removeAttribute("src"); v.load(); } }, 600); // po wygaszeniu
+    };
     const pick = () => {
       const max = matchMedia("(max-width: 900px)").matches ? 1 : 2;
-      const keep = new Set([...ratios].filter(([, r]) => r >= 0.35).sort((a, b) => (scene(b[0]) - scene(a[0])) || b[1] - a[1]).slice(0, max).map(([v]) => v));
-      vids.forEach((v) => { if (keep.has(v)) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); });
+      keep = new Set([...ratios].filter(([, r]) => r >= 0.35).sort((a, b) => (scene(b[0]) - scene(a[0])) || b[1] - a[1]).slice(0, max).map(([v]) => v));
+      vids.forEach((v) => (keep.has(v) ? on(v) : off(v)));
     };
-    const io = new IntersectionObserver((es) => { es.forEach((e) => ratios.set(e.target, e.isIntersecting ? e.intersectionRatio : 0)); pick(); }, { threshold: [0, 0.35, 0.6, 0.85, 1] });
-    vids.forEach((v) => { v.muted = true; v.playsInline = true; v.loop = true; io.observe(v); });
+    // obserwujemy kartę/kadr (rodzica), bo samo <video> bez pliku jest ukryte
+    const io = new IntersectionObserver((es) => { es.forEach((e) => ratios.set(hostOf.get(e.target), e.isIntersecting ? e.intersectionRatio : 0)); pick(); }, { threshold: [0, 0.35, 0.6, 0.85, 1] });
+    vids.forEach((v) => { v.muted = true; v.playsInline = true; v.loop = true; const h = v.parentElement; hostOf.set(h, v); io.observe(h); });
   }
 
   /* 5. Przed / po */
