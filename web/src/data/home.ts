@@ -139,3 +139,20 @@ export const FAQ: FaqItem[] = [
   { q: "Czy macie vouchery podarunkowe?", a: "Tak, voucher możesz kupić w salonie na konkretny zabieg albo na dowolną kwotę.", todo: true },
   { q: "Czy prowadzicie szkolenia?", a: "Tak. Anastazja Brusnitsena, certyfikowana trenerka makijażu permanentnego, prowadzi szkolenia stacjonarne i kursy online z makijażu permanentnego brwi i ust.", link: ["Zobacz szkolenia", "https://permanentny-anastazja.pl/szkolenia-stacjonarne/"] },
 ];
+
+/** Odtwarzacz rolek (wspólny modal): opis pod tytułem w panelu na komputerze. Klucz = tytuł rolki.
+    Brak wpisu = REEL_DESC. Do uzupełnienia przez salon — po jednym zdaniu na rolkę. */
+export const REEL_DESC = "Zobacz, jak wygląda ten zabieg w naszym salonie.";
+export const REEL_INFO: Record<string, { desc?: string; poster?: string }> = {
+  "Poznaj nasz salon": { desc: "Krótki film o salonie Privé Beauty & Hair przy ul. Rajskiej w Gdańsku." },
+  "O mnie": { desc: "Anastazja Brusnitsena opowiada o salonie i swojej pracy.", poster: "/media/stills/anastazja.jpg" },
+};
+/** Drugi przycisk w odtwarzaczu: kategoria rolki → panel oferty na stronie */
+export const REEL_OFFER: Record<string, { label: string; href: string }> = {
+  "Włosy": { label: "Oferta: włosy", href: "#wlosy" },
+  "Twarz": { label: "Oferta: twarz", href: "#twarz" },
+  "Twarz i ciało": { label: "Oferta: twarz", href: "#twarz" },
+  "Ciało": { label: "Oferta: ciało", href: "#cialo" },
+  "Dla panów": { label: "Oferta dla panów", href: "#panowie" },
+  "Salon": { label: "Zobacz ofertę", href: "#oferta" },
+};

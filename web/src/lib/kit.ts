@@ -1,5 +1,6 @@
 // @ts-nocheck — zachowania strony przeniesione 1:1 z lookdevu (vanilla DOM). Do stopniowego rozbicia na hooki/komponenty.
 import { MEDIA } from "@/data/media";
+import { REEL_DESC, REEL_INFO, REEL_OFFER } from "@/data/home";
 declare global { interface Window { __priveKit?: boolean } }
 
 /* Privé — zachowania lookdevu. Bez bibliotek, działa z file://.
@@ -156,6 +157,7 @@ export function initKit(): void {
 
   /* 4. Prawdziwe wideo: gra tylko kilka najlepiej widocznych (telefon: 1, desktop: 2), sceny (hero, „rozmowa”) mają
         pierwszeństwo przed rolkami; przy reduced-motion same plakaty. Grający film dostaje plik, zatrzymany go oddaje. */
+  let repickAuto = () => {}; // odtwarzacz rolek (blok 12) zatrzymuje pętle pod spodem i wznawia je po zamknięciu
   const vids = $$("video[data-autoplay]");
   if (!reduce && vids.length) {
     const ratios = new Map(), hostOf = new Map();
@@ -176,12 +178,14 @@ export function initKit(): void {
     };
     const pick = () => {
       const max = matchMedia("(max-width: 900px)").matches ? 1 : 2;
+      if (document.documentElement.classList.contains("rp-open")) { keep = new Set(); vids.forEach(off); return; }
       keep = new Set([...ratios].filter(([, r]) => r >= 0.35).sort((a, b) => (scene(b[0]) - scene(a[0])) || b[1] - a[1]).slice(0, max).map(([v]) => v));
       vids.forEach((v) => (keep.has(v) ? on(v) : off(v)));
     };
     // obserwujemy kartę/kadr (rodzica), bo samo <video> bez pliku jest ukryte
     const io = new IntersectionObserver((es) => { es.forEach((e) => ratios.set(hostOf.get(e.target), e.isIntersecting ? e.intersectionRatio : 0)); pick(); }, { threshold: [0, 0.35, 0.6, 0.85, 1] });
     vids.forEach((v) => { v.muted = true; v.playsInline = true; v.loop = true; const h = v.parentElement; hostOf.set(h, v); io.observe(h); });
+    repickAuto = pick;
   }
 
   /* 4b. Spis działów oferty (01 Włosy · 02 Twarz · 03 Ciało · 04 Dla panów): podświetla panel, w którym jesteś.
@@ -334,74 +338,194 @@ export function initKit(): void {
     build();
   }
 
-  /* 12. Lightbox rolek: klik w dowolną .reel[data-reel]; strzałki, Esc, klik w tło */
-  const lb = $("[data-lb]");
-  if (lb) {
-    let list = [], i = 0, lastFocus = null;
-    const show = () => {
-      const r = list[i], player = $("[data-lb-player]", lb);
-      player.innerHTML = `<div class="ph ph--${r.dataset.ph || "plum"}"></div>`;
-      mountVideo(player, MEDIA.reels[r.dataset.title], { sound: true });
-      $("[data-lb-title]", lb).textContent = r.dataset.title;
-      $("[data-lb-cat]", lb).textContent = r.dataset.cat || "";
-      $("[data-lb-prev]", lb).disabled = $("[data-lb-next]", lb).disabled = list.length < 2;
+  /* 12. Odtwarzacz rolek — jeden modal dla całej strony.
+     Lista = rolki z sekcji, w którą kliknięto: pasek pod hero (start od klikniętej, strzałki zapętlone), „Zabiegi w kadrze”.
+     Rolka z panelu, „O mnie” i film o salonie (▶ w hero) = pojedyncze: bez list, strzałek i odcinków.
+     Po końcu rolki rusza następna; po ostatniej odtwarzacz staje z przyciskiem „Obejrzyj od początku”
+     (strzałką „dalej” z ostatniej można przejść do pierwszej). Komputer: Esc, ← →, spacja, M. Telefon: Wstecz zamyka. */
+  const rp = $("[data-rp]");
+  if (rp) {
+    const v = $("[data-rp-video]", rp), box = $("[data-rp-box]", rp), player = $("[data-rp-player]", rp);
+    const segs = $("[data-rp-segs]", rp), bar = $("[data-rp-bar]", rp), endEl = $("[data-rp-end]", rp), listEl = $("[data-rp-list]", rp);
+    const mobile = () => matchMedia("(max-width: 900px)").matches;
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const each = (sel, fn) => $$(sel, rp).forEach(fn);
+    let list = [], i = 0, lastFocus = null, pushed = false, raf = 0, muted = false, pending = null;
+
+    const item = (el) => {
+      const film = el.matches("[data-film-open]");
+      const title = film ? "Poznaj nasz salon" : el.dataset.title;
+      const cat = film ? "Salon" : el.dataset.cat || "";
+      const m = film ? SC.film : RL[title];
+      const e = typeof m === "string" ? { loop: m } : m || {};
+      const info = REEL_INFO[title] || {};
+      return { title, cat, src: e.full || e.loop || "", poster: e.poster || e.still || info.poster || "", desc: info.desc || REEL_DESC, offer: REEL_OFFER[cat] || null };
     };
-    const open = (r) => {
-      const base = flySet.map((el) => el.querySelector(".reel"));
-      const inFly = r.closest("[data-fly]");
-      list = inFly ? base : [r];
-      i = Math.max(0, list.findIndex((b) => b.dataset.title === r.dataset.title));
-      lastFocus = document.activeElement; lb.hidden = false; document.body.style.overflow = "hidden";
-      show(); $("[data-lb-close]", lb).focus();
-    };
-    const close = () => { lb.hidden = true; document.body.style.overflow = ""; $("[data-lb-player]", lb).innerHTML = ""; lastFocus?.focus?.(); };
-    const step = (d) => { if (list.length < 2) return; i = (i + d + list.length) % list.length; show(); };
-    document.addEventListener("click", (e) => {
-      const r = e.target.closest("a.reel[data-reel]");
-      if (!r) return;
-      e.preventDefault();
-      if (r.closest("[data-fly]") && flyDragged) return;
-      open(r);
+    const syncMute = () => each("[data-rp-mute]", (b) => {
+      b.setAttribute("aria-label", muted ? "Włącz dźwięk" : "Wycisz");
+      $("use", b).setAttribute("href", muted ? "#i-mute" : "#i-vol");
     });
-    $("[data-lb-close]", lb).addEventListener("click", close);
-    $("[data-lb-cta]", lb).addEventListener("click", close);
-    $("[data-lb-prev]", lb).addEventListener("click", () => step(-1));
-    $("[data-lb-next]", lb).addEventListener("click", () => step(1));
-    lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
-    addEventListener("keydown", (e) => { if (lb.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+    const syncPause = () => {
+      rp.classList.toggle("is-paused", v.paused && !v.ended);
+      each("[data-rp-pause]", (b) => { b.setAttribute("aria-label", v.paused ? "Odtwórz" : "Pauza"); $("use", b).setAttribute("href", v.paused ? "#i-play" : "#i-pause"); });
+    };
+    // przeglądarka może nie pozwolić na dźwięk bez gestu (np. automatyczne przejście na iPhonie) — wtedy gramy wyciszone
+    const play = () => v.play().catch(() => { if (!v.muted) { muted = v.muted = true; syncMute(); v.play().catch(() => {}); } });
+    const paint = () => {
+      const p = v.duration ? Math.min(1, v.currentTime / v.duration) : 0;
+      const seg = segs.children[i];
+      if (seg) seg.firstChild.style.width = p * 100 + "%";
+      bar.style.width = p * 100 + "%";
+      raf = requestAnimationFrame(paint);
+    };
+    const peek = (k) => each(`[data-rp-peek="${k}"]`, (b) => {
+      if (list.length < 2) return;
+      const it = list[(i + k + list.length) % list.length];
+      const img = $("img", b);
+      it.poster ? (img.src = it.poster) : img.removeAttribute("src");
+      $("span", b).textContent = it.title;
+      b.setAttribute("aria-label", `${k < 0 ? "Poprzednia" : "Następna"}: ${it.title}`);
+    });
+    const show = () => {
+      const it = list[i], n = list.length;
+      const pos = n > 1 ? `${it.cat} · ${i + 1} z ${n}` : it.cat;
+      each("[data-rp-title]", (el) => (el.textContent = it.title));
+      each("[data-rp-pos]", (el) => (el.textContent = pos));
+      $("[data-rp-desc]", rp).textContent = it.desc;
+      each("[data-rp-offer]", (a) => { a.hidden = !it.offer; if (it.offer) a.setAttribute("href", it.offer.href); });
+      each("[data-rp-offer-l]", (el) => (el.textContent = it.offer ? it.offer.label : ""));
+      const bg = $("[data-rp-bg]", rp);
+      it.poster ? (bg.src = it.poster) : bg.removeAttribute("src");
+      segs.innerHTML = list.map((_, k) => `<i><b style="width:${k < i ? 100 : 0}%"></b></i>`).join("");
+      bar.style.width = "0%";
+      [...listEl.children].forEach((li, k) => li.classList.toggle("is-on", k === i));
+      const li = listEl.children[i]; // przewijamy tylko listę, nie stronę pod spodem
+      if (li && (li.offsetTop < listEl.scrollTop || li.offsetTop + li.offsetHeight > listEl.scrollTop + listEl.clientHeight)) listEl.scrollTop = li.offsetTop - 8;
+      peek(-1); peek(1);
+      endEl.hidden = true;
+      rp.classList.toggle("is-empty", !it.src);
+      if (it.poster) v.poster = it.poster; else v.removeAttribute("poster");
+      if (it.src) { v.src = it.src; v.muted = muted; play(); }
+      else { v.removeAttribute("src"); v.load(); endEl.hidden = false; }
+    };
+    const go = (d) => { if (list.length < 2) return; i = (i + d + list.length) % list.length; show(); };
+    const goTo = (k) => { i = k; show(); };
+    v.addEventListener("play", syncPause);
+    v.addEventListener("pause", syncPause);
+    v.addEventListener("ended", () => {
+      if (list.length > 1 && i < list.length - 1) return go(1);
+      $("[data-rp-replay-l]", rp).textContent = list.length > 1 ? "Obejrzyj od początku" : "Obejrzyj ponownie";
+      endEl.hidden = false;
+    });
+
+    const open = (el, set) => {
+      list = set.map(item);
+      i = Math.max(0, set.indexOf(el));
+      rp.classList.toggle("is-single", list.length < 2);
+      listEl.innerHTML = list.length > 1 ? list.map((it, k) => `<li><button type="button" data-rp-go="${k}">${it.poster ? `<img src="${esc(it.poster)}" alt="" loading="lazy">` : "<img alt=\"\">"}<span><b>${esc(it.title)}</b><small>${esc(it.cat)}</small></span><em>Teraz</em></button></li>`).join("") : "";
+      lastFocus = document.activeElement;
+      rp.hidden = false;
+      document.documentElement.classList.add("rp-open");
+      document.body.style.overflow = "hidden";
+      history.pushState({ rp: 1 }, ""); pushed = true;
+      repickAuto();
+      show(); syncMute();
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(paint);
+      $$("[data-rp-close]", rp).find((b) => b.offsetParent)?.focus({ preventScroll: true });
+    };
+    const teardown = () => {
+      rp.hidden = true;
+      cancelAnimationFrame(raf);
+      v.pause(); v.removeAttribute("src"); v.load();
+      box.style.transform = box.style.opacity = "";
+      document.documentElement.classList.remove("rp-open");
+      document.body.style.overflow = "";
+      repickAuto();
+      lastFocus?.focus?.({ preventScroll: true });
+      // po „Wstecz” przeglądarka przywraca pozycję strony — przewijamy do celu chwilę później, żeby jej nie nadpisała
+      if (pending) { const to = pending; pending = null; setTimeout(() => $(to)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), 80); }
+    };
+    // zamknięcie cofa wpis historii dodany przy otwarciu — dzięki temu „Wstecz” na telefonie zamyka odtwarzacz, a nie stronę
+    const close = () => { if (rp.hidden) return; if (pushed) { pushed = false; history.back(); setTimeout(() => { if (!rp.hidden) teardown(); }, 400); } else teardown(); };
+    addEventListener("popstate", () => { if (!rp.hidden) { pushed = false; teardown(); } });
+
+    document.addEventListener("click", (e) => {
+      const f = e.target.closest("[data-film-open]");
+      if (f) { e.preventDefault(); open(f, [f]); return; }
+      const r = e.target.closest("a.reel[data-reel]");
+      if (r) {
+        e.preventDefault();
+        if (r.closest("[data-fly]")) {
+          if (flyDragged) return;
+          const base = flySet.map((el) => el.querySelector(".reel")).filter(Boolean);
+          open(base.find((b) => b.dataset.title === r.dataset.title) || base[0], base);
+        } else open(r, [r]);
+        return;
+      }
+      const c = e.target.closest("a.vid[data-vid]");
+      if (c) { e.preventDefault(); open(c, $$("a.vid[data-vid]")); }
+    });
+
+    let suppress = false;
+    rp.addEventListener("click", (e) => {
+      const t = e.target;
+      if (t.closest("[data-rp-close]")) return close();
+      if (t.closest("[data-rp-mute]")) { muted = !muted; v.muted = muted; syncMute(); return; }
+      if (t.closest("[data-rp-pause]")) { v.paused ? play() : v.pause(); return; }
+      if (t.closest("[data-rp-replay]")) { if (list.length > 1) goTo(0); else { endEl.hidden = true; v.currentTime = 0; play(); } return; }
+      const g = t.closest("[data-rp-go]");
+      if (g) return goTo(+g.dataset.rpGo);
+      const s = t.closest("[data-rp-peek], [data-rp-step]");
+      if (s) return go(+(s.dataset.rpPeek || s.dataset.rpStep));
+      const tap = t.closest("[data-rp-tap]");
+      if (tap) {
+        if (suppress) { suppress = false; return; }
+        if (list.length < 2) { v.paused ? play() : v.pause(); } else go(+tap.dataset.rpTap);
+        return;
+      }
+      const a = t.closest("a[data-rp-link]");
+      if (a) { e.preventDefault(); pending = a.getAttribute("href"); close(); return; }
+      if (t === v && !rp.classList.contains("is-empty")) { v.paused ? play() : v.pause(); return; }
+      if (t.closest("[data-rp-stage]") === t) close(); // klik w ciemne tło obok wideo
+    });
+
+    // telefon: przytrzymanie = pauza, przeciągnięcie w dół = zamknięcie
+    let sy = 0, dy = 0, drag = false, held = false, holdT = 0;
+    player.addEventListener("pointerdown", (e) => {
+      if (!mobile() || e.target.closest("a, button:not([data-rp-tap])")) return;
+      sy = e.clientY; dy = 0; drag = false; held = false;
+      clearTimeout(holdT); holdT = setTimeout(() => { held = true; v.pause(); }, 260);
+    });
+    player.addEventListener("pointermove", (e) => {
+      if (!sy) return;
+      dy = e.clientY - sy;
+      if (Math.abs(dy) > 10) { clearTimeout(holdT); drag = true; }
+      if (drag && dy > 0) { box.style.transform = `translateY(${dy}px)`; box.style.opacity = String(1 - Math.min(0.5, dy / 700)); }
+    });
+    const up = () => {
+      if (!sy) return;
+      clearTimeout(holdT); sy = 0;
+      if (drag) { suppress = true; setTimeout(() => (suppress = false), 350); if (dy > 110) return close(); box.style.transform = box.style.opacity = ""; }
+      if (held) { held = false; suppress = true; setTimeout(() => (suppress = false), 350); play(); }
+    };
+    player.addEventListener("pointerup", up);
+    player.addEventListener("pointercancel", up);
+
+    addEventListener("keydown", (e) => {
+      if (rp.hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowRight") go(1);
+      else if (e.key === "ArrowLeft") go(-1);
+      else if (e.key === "m" || e.key === "M") { muted = !muted; v.muted = muted; syncMute(); }
+      else if (e.key === " " && !e.target.closest?.("button, a")) { e.preventDefault(); v.paused ? play() : v.pause(); }
+    });
   }
 
-  /* 12b. Odtwarzacz realizacji (jak MOTH): klik w .vid otwiera pionowy film z kontrolkami i dźwiękiem; „Odtwórz” podąża za kursorem */
-  const vm = $("[data-vm]");
-  if (vm) {
-    let lastF = null;
-    const player = $("[data-vm-player]", vm);
-    const close = () => { vm.hidden = true; document.body.style.overflow = ""; player.innerHTML = ""; lastF?.focus?.(); };
-    const open = (from, entry, cap, ph = "plum") => {
-      lastF = from; vm.hidden = false; document.body.style.overflow = "hidden";
-      player.innerHTML = `<div class="ph ph--${ph}"></div>`;
-      const v = mountVideo(player, entry, { sound: true });
-      if (v) v.controls = true;
-      $("[data-vm-cap]", vm).textContent = cap;
-      $("[data-vm-close]", vm).focus();
-    };
-    document.addEventListener("click", (e) => {
-      // ▶ w hero: film o salonie z lektorem
-      const f = e.target.closest("[data-film-open]");
-      if (f) { e.preventDefault(); open(f, SC.film, "Poznaj salon · Privé Beauty & Hair"); return; }
-      const c = e.target.closest("a.vid[data-vid]");
-      if (!c) return;
-      e.preventDefault();
-      open(c, RL[c.dataset.title], `${c.dataset.title} · ${c.dataset.cat} · Privé Beauty & Hair`, c.dataset.ph);
-    });
-    $("[data-vm-close]", vm).addEventListener("click", close);
-    vm.addEventListener("click", (e) => { if (e.target === vm) close(); });
-    addEventListener("keydown", (e) => { if (!vm.hidden && e.key === "Escape") close(); });
-    $$(".vid").forEach((c) => c.addEventListener("mousemove", (e) => {
-      const r = c.getBoundingClientRect();
-      c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px");
-    }));
-  }
+  // karty „Zabiegi w kadrze”: napis „Odtwórz” podąża za kursorem
+  $$(".vid").forEach((c) => c.addEventListener("mousemove", (e) => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px");
+  }));
 
   /* 13. Zdanie odsłaniane scrollem: dzielimy na słowa (<em> zostaje jednym słowem) */
   const sayText = $("[data-say-text]");
