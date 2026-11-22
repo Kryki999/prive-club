@@ -859,6 +859,22 @@ export function initKit(): void {
     const cta = document.querySelector(".mobile-cta--fixed");
     const ctaOn = cta && getComputedStyle(cta).display !== "none" && cta.offsetHeight;
     const bot = ctaOn ? cta.offsetHeight + (parseFloat(getComputedStyle(cta).bottom) || 12) + 8 : fr;
+    // Panel ma się zatrzymać CAŁY (z tytułem). Jeśli jest wyższy niż ekran: ciaśniejsze odstępy (data-fit),
+    // a jeśli to nie wystarczy — niższe karty (--card-h; na telefonie też węższe, żeby zostały pionowe).
+    // Gdy karty wyszłyby za małe (bardzo niskie ekrany), zostaje stare zachowanie: panel staje, gdy jego dół dojedzie do dołu ekranu.
+    const avail = innerHeight - hh - bot;
+    const minCard = innerWidth <= 900 ? 300 : 340;
+    panels.forEach((pn) => {
+      const inner = pn.querySelector(".panel__in"), card = pn.querySelector(".panel__grid > *");
+      pn.removeAttribute("data-fit"); pn.style.removeProperty("--card-h");
+      if (!inner || !card || inner.offsetHeight <= avail) return;
+      pn.setAttribute("data-fit", "");
+      const over = inner.offsetHeight - avail;
+      if (over <= 0) return;
+      const ch = Math.floor(card.offsetHeight - over);
+      if (ch >= minCard) { pn.style.setProperty("--card-h", ch + "px"); pn.setAttribute("data-fit", "h"); }
+      else pn.removeAttribute("data-fit");
+    });
     panels.forEach((pn) => {
       pn._q = null;
       const st = Math.min(hh, innerHeight - pn.offsetHeight - bot);

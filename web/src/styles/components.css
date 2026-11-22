@@ -1750,3 +1750,11 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
   .rp__more svg { width: 14px; height: 14px; }
 }
 .rp.is-empty [data-rp-pause], .rp.is-empty [data-rp-mute] { visibility: hidden; }
+
+/* Panele oferty dopasowane do wysokości ekranu (kit.ts → placePanels): panel zatrzymuje się w całości, z tytułem.
+   data-fit = ciaśniejsze odstępy; data-fit="h" = dodatkowo niższe karty (--card-h). Na telefonie karty też węższe (≈3:4). */
+.stack > .panel[data-fit] .panel__in { padding-top: clamp(20px, 3.4vh, 44px); padding-bottom: clamp(20px, 3.4vh, 44px); gap: clamp(16px, 2.6vh, 32px); }
+.stack > .panel[data-fit="h"] .panel__grid > * { aspect-ratio: auto; height: var(--card-h); }
+@media (max-width: 900px) {
+  .stack > .panel[data-fit="h"] .panel__grid { grid-auto-columns: min(84%, calc(var(--card-h) * .78)); }
+}
