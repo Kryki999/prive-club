@@ -872,7 +872,8 @@ export function initKit(): void {
     const top = fr;
     const desk = innerWidth > 900;
     const avail = innerHeight - (desk ? hh : top) - bot;
-    const minCard = innerWidth <= 900 ? 250 : 340;
+    // karty mają już tylko tytuł i strzałkę, więc mogą być niższe; telefon: pasek adresu i systemowy zabierają ~130px
+    const minCard = innerWidth <= 900 ? 180 : 300;
     panels.forEach((pn) => {
       const inner = pn.querySelector(".panel__in"), card = pn.querySelector(".panel__grid > *");
       pn.removeAttribute("data-fit"); pn.style.removeProperty("--card-h");

@@ -1756,7 +1756,7 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 .stack > .panel[data-fit] .panel__in { padding-top: clamp(20px, 3.4vh, 44px); padding-bottom: clamp(20px, 3.4vh, 44px); gap: clamp(16px, 2.6vh, 32px); }
 .stack > .panel[data-fit="h"] .panel__grid > * { aspect-ratio: auto; height: var(--card-h); }
 @media (max-width: 900px) {
-  .stack > .panel[data-fit="h"] .panel__grid { grid-auto-columns: min(84%, calc(var(--card-h) * .78)); }
+  .stack > .panel[data-fit="h"] .panel__grid { grid-auto-columns: min(84%, max(210px, calc(var(--card-h) * .78))); }
 }
 
 /* telefon: tytuł panelu skaluje się z szerokością ekranu — na wąskich (360px) „ZABIEGI DLA panów” nie dotyka krawędzi
@@ -1769,3 +1769,11 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
    o jej wysokość, w tym samym tempie. Przy przewijaniu w dół nawigacja się chowa i panel wraca pod górną krawędź. */
 .stack > .panel { transition: top .45s var(--ease-out); }
 html:not(:has(.nv.is-hidden)):not(.mp-focus):not(.is-render) .stack > .panel { top: calc(var(--st, var(--frame)) + var(--header-h) - var(--frame)); }
+
+/* Karty zabiegów w panelach: bez etykiety kategorii i bez opisu na karcie — tytuł + okrągła strzałka (jak w przyciskach strony).
+   Opis zostaje w kodzie dla czytników ekranu. */
+.vcard__t { min-height: 0; overflow-wrap: normal; }
+.vcard__d { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; min-height: 0; }
+.vcard__go { font: inherit; letter-spacing: 0; display: inline-grid; place-items: center; width: .92em; height: .92em; margin-left: .28em; padding: 0; border: 0; border-top: 0; border-radius: 50%; background: #fff; color: var(--tint-ink); vertical-align: -.06em; }
+.vcard__go svg { width: .46em; height: .46em; }
+.vcard:hover .vcard__go svg { transform: translateX(2px); }

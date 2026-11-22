@@ -90,11 +90,11 @@ export function OfferPanelSection({ p, idx }: { p: OfferPanel; idx: number }) {
           {p.cards.map(([t, d], k) => (
             <a className="vcard" href="#" data-title={`${pre}${t}`} data-cursor="" key={t}>
               <span className={`ph ph--${rot[k % rot.length]}`}></span>
-              <span className="tag tag--glass vcard__tag">{p.cat}</span>
               <span className="vcard__body">
-                <span className="vcard__t">{t}</span>
+                {/* strzałka stoi za ostatnim słowem tytułu — tytuł ma całą szerokość karty, długie słowa się nie łamią */}
+                <span className="vcard__t">{t}<span className="vcard__go" aria-hidden="true"><Icon id="arrow" /></span></span>
+                {/* opis zostaje dla czytników ekranu (i treści strony), na karcie widać sam tytuł */}
                 <span className="vcard__d">{d}</span>
-                <span className="vcard__go">Zarezerwuj w Booksy <Icon id="arrow-ur" /></span>
               </span>
             </a>
           ))}
@@ -175,7 +175,6 @@ export function VideoCard({ ph, title, meta, cat }: VideoItem) {
   return (
     <a className="vid" href="#" data-vid="" data-title={title} data-cat={cat} data-ph={ph}>
       <div className={`ph ph--${ph}`}></div>
-      <span className="tag tag--glass vid__tag">{cat}</span>
       <div className="vid__body">
         <div>
           <p className="vid__t">{title}</p>

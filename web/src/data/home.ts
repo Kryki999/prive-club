@@ -106,9 +106,9 @@ export const BEFORE_AFTER: BeforeAfter[] = [
 /** Realizacje wideo — tytuł = klucz w MEDIA.reels */
 export type VideoItem = { ph: Ph; title: string; meta: string; cat: string };
 export const VIDEOS: VideoItem[] = [
-  { ph: "skin", title: "Blizny i rozstępy", meta: "Film z zabiegu · 0:42", cat: "Twarz i ciało" },
-  { ph: "neon", title: "Trądzik i stany zapalne", meta: "Film z zabiegu · 0:44", cat: "Twarz" },
-  { ph: "plum", title: "Endermologia LPG", meta: "Specjalistka opowiada · 0:46", cat: "Ciało" },
+  { ph: "skin", title: "Blizny i rozstępy", meta: "Film z zabiegu", cat: "Twarz i ciało" },
+  { ph: "neon", title: "Trądzik i stany zapalne", meta: "Film z zabiegu", cat: "Twarz" },
+  { ph: "plum", title: "Endermologia LPG", meta: "Specjalistka opowiada", cat: "Ciało" },
 ];
 
 /** Pasek zaufania pod rolkami. Same potwierdzone fakty (Booksy, oferta, godziny ze stopki) — kolejne liczby
