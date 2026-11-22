@@ -800,7 +800,12 @@ export function initKit(): void {
     nv?.classList.toggle("is-scrolled", y > 12);
     // Nagłówek: chowa się przy przewijaniu w dół, wraca przy lekkim ruchu w górę
     const dy = y - lastY;
+    // W stosie paneli oferty (html.in-offer) nagłówek zostaje schowany w obie strony: pokazywanie go przy każdym drgnięciu
+    // palca w górę przesuwało przyklejony panel i dolny pasek — to dawało szarpanie. Na telefonie zostaje dolny pasek,
+    // na komputerze boczna szyna 01–04. Po wyjściu z paneli nagłówek wraca jak wszędzie.
+    const inOffer = document.documentElement.classList.contains("in-offer");
     if (y < 80 || sheet?.classList.contains("is-open")) nv?.classList.remove("is-hidden");
+    else if (inOffer) nv?.classList.add("is-hidden");
     else if (dy > 6) nv?.classList.add("is-hidden");
     else if (dy < -6) nv?.classList.remove("is-hidden");
     if (Math.abs(dy) > 6 || y < 80) lastY = y;
@@ -866,12 +871,9 @@ export function initKit(): void {
     // Gdy karty wyszłyby za małe (bardzo niskie ekrany), zostaje stare zachowanie: panel staje, gdy jego dół dojedzie do dołu ekranu.
     // Góra: panel staje tuż pod krawędzią ekranu (--frame), a nie pod nawigacją — przy przewijaniu w dół nawigacja
     // i tak się chowa, więc zostawiony na nią pas był pustą przestrzenią. Przy przewijaniu w górę nawigacja nachodzi na panel.
-    // Wysokość liczymy na stan Z nawigacją (wtedy panel zjeżdża pod nią o jej wysokość) — dzięki temu dół kart
-    // nigdy nie wychodzi za ekran. Telefon: razem z nawigacją znika dolny pasek, więc ich wysokości się znoszą.
-    // Komputer: dolnego paska nie ma, więc panel jest niższy o wysokość nawigacji (gdy jej nie ma, pod panelem widać nadjeżdżający następny).
+    // W panelach nagłówek jest zawsze schowany (patrz update), więc panel może zająć cały ekran między górną krawędzią a dolnym paskiem.
     const top = fr;
-    const desk = innerWidth > 900;
-    const avail = innerHeight - (desk ? hh : top) - bot;
+    const avail = innerHeight - top - bot;
     // karty mają już tylko tytuł i strzałkę, więc mogą być niższe; telefon: pasek adresu i systemowy zabierają ~130px
     const minCard = innerWidth <= 900 ? 180 : 300;
     panels.forEach((pn) => {

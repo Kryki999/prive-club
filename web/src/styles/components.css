@@ -860,7 +860,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media all {
   .stack > .panel {
     position: sticky; top: var(--st, var(--frame));  /* --st z JS: panel przykleja się dopiero, gdy cały jest na ekranie */
-    min-height: calc(100svh - var(--header-h) - var(--frame));  /* miejsce na wracającą nawigację — patrz placePanels */
+    min-height: calc(100svh - var(--frame) * 2);
     display: grid; align-items: center;
     /* przyciemnienie = nakładka .panel__dim (opacity); panel się nie skaluje */
   }
@@ -1765,10 +1765,6 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
   .panel__h { font-size: clamp(32px, 10.2vw, 44px); text-wrap: balance; }
 }
 
-/* Wracająca nawigacja (przewijanie w górę) nie zasłania tytułu panelu: przyklejone panele zjeżdżają razem z nią
-   o jej wysokość, w tym samym tempie. Przy przewijaniu w dół nawigacja się chowa i panel wraca pod górną krawędź. */
-.stack > .panel { transition: top .45s var(--ease-out); }
-html:not(:has(.nv.is-hidden)):not(.mp-focus):not(.is-render) .stack > .panel { top: calc(var(--st, var(--frame)) + var(--header-h) - var(--frame)); }
 
 /* Karty zabiegów w panelach: bez etykiety kategorii i bez opisu na karcie — tytuł + okrągła strzałka (jak w przyciskach strony).
    Opis zostaje w kodzie dla czytników ekranu. */
