@@ -607,6 +607,7 @@ export function initKit(): void {
   document.documentElement.classList.toggle("sda", sda);
   const mapSec = $("#mapa");
   const heroMedia = $("[data-hero-media]");
+  const finSec = $("#kontakt");
   const sayBrand = $(".say__brand");
   // Wydajność: wartości z CSS czytamy raz (i przy zmianie rozmiaru), a w pętli scrolla najpierw WSZYSTKIE odczyty
   // położenia, potem zapisy — i tylko tych wartości, które się zmieniły. Zapisujemy transform/opacity bezpośrednio
@@ -636,6 +637,7 @@ export function initKit(): void {
     const mapR = mapSec && !desk.matches ? mapSec.getBoundingClientRect() : null;
     const mapZoom = mapR ? !!mapSec.querySelector(".mp.is-zoom") : false;
     const railBottom = note && railSec && desk.matches ? railSec.getBoundingClientRect().bottom : Infinity;
+    const finTop = !desk.matches && finSec ? finSec.getBoundingClientRect().top : Infinity;
     const heroH = hero ? hero.offsetHeight || vh : vh;
     const sayR = say && !still ? say.getBoundingClientRect() : null;
     const sayOn = sayR && sayR.top < vh && sayR.bottom > 0;
@@ -651,6 +653,10 @@ export function initKit(): void {
     else if (dy > 6) nv?.classList.add("is-hidden");
     else if (dy < -6) nv?.classList.remove("is-hidden");
     if (Math.abs(dy) > 6 || y < 80) lastY = y;
+    // Telefon — tylko jeden pasek naraz: przy przewijaniu w dół widać dolny pasek (telefon + konfigurator),
+    // przy ruchu w górę wraca nagłówek, a dolny pasek się chowa. Na starcie (hero ma własne przyciski) i przy
+    // sekcji kontaktu ze stopką (formularz i telefon są na ekranie) dolnego paska nie ma wcale.
+    if (!desk.matches) document.documentElement.classList.toggle("cta-on", y > heroH * 0.75 && !!nv?.classList.contains("is-hidden") && finTop > vh * 0.9);
     // Mapa na stronie (telefon): po wybraniu strefy chowamy nagłówek i dolny pasek, żeby nie zasłaniały karty
     if (mapSec) document.documentElement.classList.toggle("mp-focus", !!mapR && mapZoom && mapR.top < vh * 0.5 && mapR.bottom > vh * 0.5);
     if (note) note.classList.toggle("is-away", railBottom < vh * 0.55);

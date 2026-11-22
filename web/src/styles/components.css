@@ -961,8 +961,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .vid:hover .vid__hover { opacity: 1; transform: none; }
 @media (max-width: 900px) {
-  .bas, .vids { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 6px; scrollbar-width: none; }
-  .bas > *, .vids > * { scroll-snap-align: start; }
+  .bas, .vids { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 6px; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .bas > *, .vids > * { scroll-snap-align: start; }  /* scroll-padding: karta zatrzymuje się z marginesem od krawędzi, nie przy samej krawędzi */
   .vid__hover { display: none; }
 }
 
@@ -1555,3 +1555,9 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 .panel--dark .tcard .tag { background: rgba(255, 255, 255, .12); color: #fff; }
 .play--solid, .film:hover .play { color: var(--tint-ink); }
 .pr__list svg { background: var(--tint-ink); }
+
+/* Telefon: dolny pasek (telefon + konfigurator) pokazuje się dopiero po zjechaniu z hero i tylko wtedy, gdy nagłówek
+   jest schowany (przewijanie w dół) — nigdy dwa paski naraz. Klasę html.cta-on ustawia kit.ts. */
+@media (max-width: 900px) {
+  html:not(.cta-on) .mobile-cta--fixed { transform: translateY(calc(100% + 24px)); opacity: 0; pointer-events: none; }
+}
