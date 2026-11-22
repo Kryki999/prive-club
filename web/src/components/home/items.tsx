@@ -71,14 +71,12 @@ export function OfferPanelSection({ p, idx }: { p: OfferPanel; idx: number }) {
   const off = (idx * 3) % PH_ROT.length;
   const rot = [...PH_ROT.slice(off), ...PH_ROT.slice(0, off)];
   const dark = p.tone === "dark";
-  const kick = p.n ? `${p.n} / ${p.cat}` : p.cat;
   const btn = p.btn ?? `Cennik: ${p.cat.toLowerCase()}`;
   return (
     <section className={`panel panel--${p.tone}${dark ? " tone-dark" : ""}`} id={p.id} data-panel="">
       <div className="panel__in">
         <div className="panel__head">
           <div className="panel__title">
-            <span className="kicker">{kick}</span>
             <h2 className="h2 panel__h"><Rich text={p.h} /></h2>
           </div>
           <div className="panel__aside">

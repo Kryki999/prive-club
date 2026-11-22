@@ -220,7 +220,9 @@ export function initKit(): void {
       const gap = parseFloat(getComputedStyle(stack).rowGap) || 0;
       let top = stack.getBoundingClientRect().top + scrollY;
       for (let k = 0; k < j; k++) top += secs[k].offsetHeight + gap;
-      const off = headerH() + 12;
+      const fr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--frame")) || 12;
+      // w dół nawigacja się chowa → panel ląduje dokładnie tam, gdzie się przykleja; w górę nawigacja wraca → zostawiamy jej miejsce
+      const off = top - scrollY > 0 ? fr : headerH() + 12;
       scrollTo({ top: Math.max(0, top - off), behavior: still ? "auto" : "smooth" });
       history.replaceState(null, "", "#" + secs[j].id);
     }));
@@ -862,8 +864,15 @@ export function initKit(): void {
     // Panel ma się zatrzymać CAŁY (z tytułem). Jeśli jest wyższy niż ekran: ciaśniejsze odstępy (data-fit),
     // a jeśli to nie wystarczy — niższe karty (--card-h; na telefonie też węższe, żeby zostały pionowe).
     // Gdy karty wyszłyby za małe (bardzo niskie ekrany), zostaje stare zachowanie: panel staje, gdy jego dół dojedzie do dołu ekranu.
-    const avail = innerHeight - hh - bot;
-    const minCard = innerWidth <= 900 ? 300 : 340;
+    // Góra: panel staje tuż pod krawędzią ekranu (--frame), a nie pod nawigacją — przy przewijaniu w dół nawigacja
+    // i tak się chowa, więc zostawiony na nią pas był pustą przestrzenią. Przy przewijaniu w górę nawigacja nachodzi na panel.
+    // Wysokość liczymy na stan Z nawigacją (wtedy panel zjeżdża pod nią o jej wysokość) — dzięki temu dół kart
+    // nigdy nie wychodzi za ekran. Telefon: razem z nawigacją znika dolny pasek, więc ich wysokości się znoszą.
+    // Komputer: dolnego paska nie ma, więc panel jest niższy o wysokość nawigacji (gdy jej nie ma, pod panelem widać nadjeżdżający następny).
+    const top = fr;
+    const desk = innerWidth > 900;
+    const avail = innerHeight - (desk ? hh : top) - bot;
+    const minCard = innerWidth <= 900 ? 250 : 340;
     panels.forEach((pn) => {
       const inner = pn.querySelector(".panel__in"), card = pn.querySelector(".panel__grid > *");
       pn.removeAttribute("data-fit"); pn.style.removeProperty("--card-h");
@@ -877,7 +886,7 @@ export function initKit(): void {
     });
     panels.forEach((pn) => {
       pn._q = null;
-      const st = Math.min(hh, innerHeight - pn.offsetHeight - bot);
+      const st = Math.min(top, innerHeight - pn.offsetHeight - bot);
       if (pn._st !== st) { pn._st = st; pn.style.setProperty("--st", st + "px"); }
     });
     // animacje sterowane scrollem: panel j cofa się na osi czasu panelu j+1 (od wjazdu do momentu przyklejenia)
