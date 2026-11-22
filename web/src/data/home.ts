@@ -149,10 +149,10 @@ export const REEL_INFO: Record<string, { desc?: string; poster?: string }> = {
 };
 /** Drugi przycisk w odtwarzaczu: kategoria rolki → panel oferty na stronie */
 export const REEL_OFFER: Record<string, { label: string; href: string }> = {
-  "Włosy": { label: "Oferta: włosy", href: "#wlosy" },
-  "Twarz": { label: "Oferta: twarz", href: "#twarz" },
-  "Twarz i ciało": { label: "Oferta: twarz", href: "#twarz" },
-  "Ciało": { label: "Oferta: ciało", href: "#cialo" },
+  "Włosy": { label: "Oferta włosy", href: "#wlosy" },
+  "Twarz": { label: "Oferta twarz", href: "#twarz" },
+  "Twarz i ciało": { label: "Oferta twarz", href: "#twarz" },
+  "Ciało": { label: "Oferta ciało", href: "#cialo" },
   "Dla panów": { label: "Oferta dla panów", href: "#panowie" },
   "Salon": { label: "Zobacz ofertę", href: "#oferta" },
 };

@@ -1,13 +1,27 @@
 export function BodyMapSection() {
   return (
     <>
-      {/* ═══ 05b · MAPA PROBLEMÓW — sylwetka z zoomem: strefa → problem → karta zabiegu (na telefonie arkusz od dołu). Kod: mapa.js + mapa-comp.css ═══ */}
-      <section className="section mpw" id="mapa" aria-label="Mapa problemów">
+      {/* ═══ 05b · MAPA PROBLEMÓW — sylwetka z zoomem: strefa → problem → karta zabiegu (na telefonie arkusz od dołu). Kod: mapa.js + mapa-comp.css ═══
+          Nagłówek mówi o atutach salonu (sprzęt, wiedza, dobór zabiegów), a instrukcja mapy stoi tuż nad nią. */}
+      <section className="section mpw" id="mapa" aria-label="Dobór zabiegów">
         <div className="container">
           <div className="section-head reveal">
-            <div className="section-head__main"><span className="kicker">Problemy i wskazania</span><h2 className="h2">Nie wiesz, czego <em>szukasz</em>?</h2></div>
-            <div className="section-head__aside"><p className="body">Wskaż miejsce na sylwetce. Pokażemy, z czym pracujemy w tej strefie i które zabiegi pomagają — a resztę dobierzemy razem na konsultacji.</p></div>
+            <div className="section-head__main">
+              <h2 className="h2">Nowoczesne zabiegi, <em>dobrane do Ciebie</em></h2>
+            </div>
+            <div className="section-head__aside mpw__aside">
+              <p className="body">Pracujemy na nowoczesnym sprzęcie i sprawdzonych metodach, a każdą decyzję opieramy na aktualnej wiedzy z kosmetologii i dermatologii.</p>
+              <div className="mpw__mission">
+                <p className="mpw__mk">Co to dla Ciebie znaczy:</p>
+                <ul className="mpw__list">
+                  <li><span className="mpw__ic"><svg><use href="#i-check" /></svg></span>Plan zabiegów ułożony pod Twoją skórę i cel</li>
+                  <li><span className="mpw__ic"><svg><use href="#i-check" /></svg></span>Skupienie na efekcie, który naprawdę widać</li>
+                  <li><span className="mpw__ic"><svg><use href="#i-check" /></svg></span>Porady, jak dbać o siebie także między wizytami</li>
+                </ul>
+              </div>
+            </div>
           </div>
+          <p className="mpw__hint">Wskaż miejsce na sylwetce — pokażemy, z czym pracujemy w tej strefie i które zabiegi pomagają.</p>
           <div className="bm-stage"><section id="mp"></section></div>
         </div>
       </section>

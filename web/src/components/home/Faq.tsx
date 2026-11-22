@@ -15,7 +15,6 @@ export function Faq() {
     <section className="section acad faqs" id="faq">
       <div className="container acad__in">
         <div className="acad__side">
-          <span className="tag">Pytania i odpowiedzi</span>
           <h2 className="h2">Zanim <em>przyjdziesz</em></h2>
           <p className="lead">Najczęstsze pytania klientek o konsultacje, zabiegi i dojazd do salonu.</p>
           <p className="small">Nie ma tu Twojego pytania? Zadzwoń, chętnie odpowiemy.</p>
