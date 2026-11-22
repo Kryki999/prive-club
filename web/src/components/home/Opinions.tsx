@@ -1,4 +1,4 @@
-import { BrandMark } from "@/components/BrandMark";
+
 import { OPINIONS } from "@/data/home";
 import { OpinionCard } from "./items";
 
@@ -14,9 +14,7 @@ export function Opinions() {
       {OPINIONS.map((o, i) => <OpinionCard key={i} o={o} />)}
             </div>
           </div>
-          <div className="ops__foot">
-            <BrandMark className="pv--ops" enter />
-          </div>
+          
         </div></div>
       </section>
     </>

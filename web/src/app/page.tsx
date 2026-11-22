@@ -3,9 +3,8 @@ import { SiteRuntime } from "@/components/SiteRuntime";
 import { Nav } from "@/components/home/Nav";
 import { Hero } from "@/components/home/Hero";
 import { ReelRail } from "@/components/home/ReelRail";
-import { SayScene } from "@/components/home/SayScene";
-import { Worlds } from "@/components/home/Worlds";
 import { OfferStack } from "@/components/home/OfferStack";
+import { VisitSteps } from "@/components/home/VisitSteps";
 import { BodyMapSection } from "@/components/home/BodyMapSection";
 import { Opinions } from "@/components/home/Opinions";
 import { BeforeAfter } from "@/components/home/BeforeAfter";
@@ -25,8 +24,6 @@ export default function Home() {
       <main>
         <Hero />
         <ReelRail />
-        <SayScene />
-        <Worlds />
         <OfferStack />
         <BodyMapSection />
         <Opinions />
@@ -34,6 +31,7 @@ export default function Home() {
         <Videos />
         <Expert />
         <Academy />
+        <VisitSteps />
         <Final />
       </main>
       <Footer />

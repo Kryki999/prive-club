@@ -92,11 +92,14 @@ export const OPINIONS: Opinion[] = [
   { who: "Imię", svc: "Usługa", tag: "Opinia", tone: "lilac", by: "do uzupełnienia", whoTodo: true, todo: true, txt: "Miejsce na kolejną prawdziwą opinię z Booksy: pełna treść, imię, usługa i data." },
 ];
 
-/** Przed / po — pliki w /media/ba/{slug}-przed.jpg i -po.jpg */
-export type BeforeAfter = { slug: string; title: string; cat: string; start: number };
+/** Przed / po — pliki w /media/ba/{slug}-przed.jpg i -po.jpg (suwak).
+    split = jedno zdjęcie, na którym przed i po są już obok siebie (np. pół głowy po keratynie) — bez suwaka,
+    tylko linia w miejscu podziału (wartość w % szerokości). Na stronie głównej tylko estetyczne przykłady —
+    mocniejsze „przed” (np. naczynka) zostają na podstronach zabiegów. */
+export type BeforeAfter = { slug: string; title: string; cat: string; start: number; split?: number };
 export const BEFORE_AFTER: BeforeAfter[] = [
-  { slug: "naczynka", title: "Laserowe zamykanie naczynek", cat: "Twarz", start: 50 },
-  { slug: "dermapen", title: "Dermapen 4.0", cat: "Twarz", start: 50 },
+  { slug: "keratyna", title: "Prostowanie keratynowe", cat: "Włosy", start: 50, split: 53 },
+  { slug: "oczy", title: "Fibryna pod oczy", cat: "Twarz", start: 60 },
   { slug: "cialo", title: "Modelowanie sylwetki", cat: "Ciało", start: 50 },
 ];
 
@@ -106,4 +109,20 @@ export const VIDEOS: VideoItem[] = [
   { ph: "skin", title: "Blizny i rozstępy", meta: "Film z zabiegu · 0:42", cat: "Twarz i ciało" },
   { ph: "neon", title: "Trądzik i stany zapalne", meta: "Film z zabiegu · 0:44", cat: "Twarz" },
   { ph: "plum", title: "Endermologia LPG", meta: "Specjalistka opowiada · 0:46", cat: "Ciało" },
+];
+
+/** Pasek zaufania pod rolkami. Same potwierdzone fakty (Booksy, oferta, godziny ze stopki) — kolejne liczby
+    (np. obserwujący na Instagramie, lata działalności) dopisz tutaj, gdy salon je poda. */
+export const TRUST: { value: string; label: string }[] = [
+  { value: "4,9", label: "średnia ocen w Booksy" },
+  { value: "2 170", label: "opinii klientek" },
+  { value: "3", label: "specjalizacje: włosy, twarz i ciało" },
+  { value: "6 dni", label: "w tygodniu, w centrum Gdańska" },
+];
+
+/** „Jak wygląda wizyta” — sekcja między rolkami a sceną oferty (zamiast paska liczb TRUST, który można przywrócić). */
+export const VISIT_STEPS: { title: string; text: string }[] = [
+  { title: "Konsultacja i diagnoza", text: "Rozmawiamy o tym, czego potrzebujesz, i sprawdzamy stan skóry lub włosów." },
+  { title: "Plan dobrany do Ciebie", text: "Proponujemy zabieg albo serię zabiegów i mówimy, czego się spodziewać." },
+  { title: "Zabieg i opieka po", text: "Wykonujemy zabieg i podpowiadamy, jak dbać o efekt w domu." },
 ];

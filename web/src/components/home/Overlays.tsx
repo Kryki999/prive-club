@@ -28,7 +28,6 @@ export function Overlays() {
         </div>
       </div>
       
-      <a className="btn btn-primary fab" href="#kontakt">Umów wizytę <span className="btn__ic"><svg><use href="#i-cal" /></svg></span></a>
       <div className="mobile-cta mobile-cta--fixed"><a className="mobile-cta__tel" href="tel:+48506815708" aria-label="Zadzwoń: +48 506 815 708"><svg><use href="#i-phone" /></svg></a><button className="btn btn-primary btn-sm mobile-cta__cfg" type="button" data-mpm-open="" aria-haspopup="dialog">Konfigurator zabiegów <span className="btn__ic"><svg><use href="#i-plus" /></svg></span></button></div>
     </>
   );

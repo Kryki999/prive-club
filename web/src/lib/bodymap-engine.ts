@@ -19,7 +19,8 @@ const ic = {
 };
 const pl = (n, a, b, c) => { const d = n % 10, t = n % 100; return n === 1 ? a : d >= 2 && d <= 4 && (t < 12 || t > 14) ? b : c; };
 const zab = (n) => `${n} ${pl(n, "zabieg", "zabiegi", "zabiegów")}`;
-const prb = (n) => `${n} ${pl(n, "problem", "problemy", "problemów")}`;
+// liczba RÓŻNYCH zabiegów w strefie (pokazujemy ofertę, nie „problemy” — nikt nie lubi mieć problemu)
+const nZab = (ps) => zab(new Set(ps.flatMap((p) => p.t)).size);
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
 // wspólne dla wszystkich instancji (sekcja na stronie + modal „Konfigurator zabiegów”)
@@ -192,7 +193,7 @@ function panel(dir) {
 
 const idleV = () => `
   <div class="mp__idle"><h3 class="bm-h">Pokaż, co chcesz <em>poprawić</em></h3><p>Kliknij punkt na sylwetce albo wybierz strefę.</p></div>
-  <div class="mp__scroll" style="padding:0"><div class="mp__zones">${ordered().map((z) => `<button class="mp__zr" data-z="${z.id}"><b>${z.name}</b><span>${prb(z.problems.length)}</span>${ic.chev}</button>`).join("")}</div></div>`;
+  <div class="mp__scroll" style="padding:0"><div class="mp__zones">${ordered().map((z) => `<button class="mp__zr" data-z="${z.id}"><b>${z.name}</b><span>${nZab(z.problems)}</span>${ic.chev}</button>`).join("")}</div></div>`;
 
 function zoneProblems() {
   const z = zone(S.zone);
@@ -205,10 +206,10 @@ function zoneV() {
   const open = S.openKey || (ps.length === 1 ? ps[0].key : null);
   const sub = S.sub ? D.FACE.find(([id]) => id === S.sub)[1] : null;
   return `
-    <div class="mp__mini" aria-hidden="true"><div><b>${z.name}</b><span>${prb(ps.length)}</span></div></div>
+    <div class="mp__mini" aria-hidden="true"><div><b>${z.name}</b><span>${nZab(ps)}</span></div></div>
     <header class="mp__head">
       <h3 class="mp__title">${z.name}</h3>
-      <p class="mp__meta">${prb(ps.length)}${sub ? `<button class="mp__tag" data-clear>${sub}${ic.close}</button>` : z.id === "twarz" ? " · wskaż miejsce na twarzy, by zawęzić" : ""}</p>
+      <p class="mp__meta">${nZab(ps)}${sub ? `<button class="mp__tag" data-clear>${sub}${ic.close}</button>` : z.id === "twarz" ? " · wskaż miejsce na twarzy, by zawęzić" : ""}</p>
     </header>
     <div class="mp__scroll"><div class="acc2">${ps.map((p) => {
       const o = p.key === open;
@@ -247,6 +248,23 @@ function select(id, opts = {}) {
   else { S.zone = id; panel(); paint(); }
   frame(true);
 }
+/* Kobieta ↔ mężczyzna: sylwetka podmienia się w miejscu (przenikanie z lekkim rozmyciem), bez przebudowy całego
+   komponentu — wcześniej render() stawiał kamerę od nowa w lewym górnym rogu i sylwetka „wjeżdżała” z lewej. */
+function swapSex(v, keep) {
+  const fig = $(".fig", root), sp = $(".mp__spots", root);
+  fig.classList.remove("is-swap"); void fig.offsetWidth; fig.classList.add("is-swap");
+  sp?.classList.add("is-swap");
+  $$('[data-seg="sex"] button', root).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.val === v)));
+  setTimeout(() => {
+    S.sex = v; S.zone = S.sub = S.tr = null;
+    const chips = $(".mp__chips", root);
+    if (chips) chips.innerHTML = ordered().map((z) => `<button class="pill" data-z="${z.id}" aria-pressed="false">${SHORT[z.id]}</button>`).join("");
+    figure(); spots(); panel(); paint();
+    sp?.classList.remove("is-swap");
+    if (keep) setTimeout(() => select(keep), 60);
+  }, 280);
+  setTimeout(() => fig.classList.remove("is-swap"), 640);
+}
 function flip(view, then) {
   const fig = $(".fig", root);
   fig.classList.remove("is-flip"); void fig.offsetWidth; fig.classList.add("is-flip");
@@ -264,7 +282,7 @@ root.addEventListener("click", (e) => {
   const sb = t.closest("[data-seg] button");
   if (sb) {
     const g = sb.parentElement.dataset.seg, v = sb.dataset.val;
-    if (g === "sex" && v !== S.sex) { const keep = S.zone && (zone(S.zone, v) ? S.zone : SWAP[S.zone]); S.sex = v; S.zone = S.sub = S.tr = null; render(); if (keep) setTimeout(() => select(keep), 60); }
+    if (g === "sex" && v !== S.sex) { const keep = S.zone && (zone(S.zone, v) ? S.zone : SWAP[S.zone]); swapSex(v, keep); }
     if (g === "view" && v !== S.view) { S.zone = S.sub = S.tr = null; panel("back"); paint(); flip(v); }
     return;
   }

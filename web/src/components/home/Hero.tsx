@@ -14,19 +14,20 @@ export function Hero() {
           </div>
           <div className="hx__in" data-hero-in="">
             <h1 className="display hx__title">
-              <span className="ln"><span>Twoje piękno</span></span>
-              <span className="ln"><span>w&nbsp;rękach</span></span>
-              <span className="ln"><span><em>ekspertki</em>.</span></span>
+              <span className="ln"><span>Piękno bez pośpiechu,</span></span>
+              <span className="ln"><span>w&nbsp;samym sercu</span></span>
+              <span className="ln"><span><em>Gdańska</em>.</span></span>
             </h1>
-            <p className="hx__lead">Fryzjerstwo, kosmetologia i modelowanie sylwetki w kameralnym salonie w Gdańsku.<span className="hx__lead-more"> Każdą wizytę prowadzi doświadczona specjalistka.</span></p>
+            <p className="hx__lead">Fryzjerstwo, kosmetologia i&nbsp;modelowanie sylwetki w&nbsp;kameralnym salonie.<span className="hx__lead-more"> Każdą wizytę zaczynamy od rozmowy i&nbsp;konsultacji.</span></p>
             <div className="hx__ctas">
-              <a className="btn btn-primary" href="#kontakt">Umów wizytę <span className="btn__ic"><svg><use href="#i-arrow" /></svg></span></a>
-              <a className="btn btn-glass" href="#rolki">Zobacz efekty <span className="btn__ic"><svg><use href="#i-play" /></svg></span></a>
-              <button className="hx__play" type="button" aria-label="Obejrzyj film o salonie" data-film-open=""><svg><use href="#i-play" /></svg></button>
+              <a className="btn btn-book" href="#kontakt">Umów wizytę <span className="btn__ic"><svg><use href="#i-cal" /></svg></span></a>
+              {/* film o salonie z lektorem — otwiera się w pionowym odtwarzaczu; wideo w tle gra cały czas */}
+              <button className="hx__watch" type="button" data-film-open="">
+                <span className="hx__watch-ic" aria-hidden="true"><svg><use href="#i-play" /></svg></span>
+                <span className="hx__watch-t"><b>Poznaj nasz salon</b><small>Obejrzyj wideo</small></span>
+              </button>
             </div>
           </div>
-          {/* film o salonie z lektorem (~40 s) — otwiera się w pionowym odtwarzaczu; wideo w tle gra cały czas */}
-          <button className="hx__film" type="button" aria-label="Obejrzyj film o salonie" data-film-open=""><svg><use href="#i-play" /></svg></button>
         </div>
         {/* Kafelek promocji (jak „Announcement” w ploy) — treść w src/data/promos.ts */}
         {promo && (

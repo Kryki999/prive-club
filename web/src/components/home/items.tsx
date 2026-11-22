@@ -2,6 +2,7 @@
 import type { BeforeAfter, OfferPanel, Opinion, ReelItem, VideoItem, World, Ph } from "@/data/home";
 import { HANDLE } from "@/data/home";
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { Rich } from "../Rich";
 
 const Icon = ({ id }: { id: string }) => (
@@ -137,7 +138,18 @@ export function OpinionCard({ o }: { o: Opinion }) {
 }
 
 /** Suwak przed / po */
-export function BeforeAfterItem({ slug: k, title, cat, start }: BeforeAfter) {
+export function BeforeAfterItem({ slug: k, title, cat, start, split }: BeforeAfter) {
+  if (split != null) return (
+    <figure className="bai">
+      <div className="ba ba--split" style={{ "--pos": `${split}%` } as CSSProperties}>
+        <Image className="media" src={`/media/ba/${k}.jpg`} alt={`${title} — przed (po lewej) i po (po prawej)`} fill sizes="(max-width: 900px) 78vw, 30vw" />
+        <span className="tag tag--glass ba__lbl ba__lbl--l">Przed</span>
+        <span className="tag tag--solid ba__lbl ba__lbl--r">Po</span>
+        <span className="ba__line"></span>
+      </div>
+      <figcaption><b>{title}</b><span>{cat}</span></figcaption>
+    </figure>
+  );
   return (
     <figure className="bai">
       <div className="ba">

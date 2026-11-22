@@ -184,6 +184,44 @@ export function initKit(): void {
     vids.forEach((v) => { v.muted = true; v.playsInline = true; v.loop = true; const h = v.parentElement; hostOf.set(h, v); io.observe(h); });
   }
 
+  /* 4b. Spis działów oferty (01 Włosy · 02 Twarz · 03 Ciało · 04 Dla panów): podświetla panel, w którym jesteś.
+         Panele się nakładają, więc aktywny = ostatni, który przecina środek ekranu. */
+  const oidx = $("[data-oidx]");
+  if (oidx) {
+    const links = $$("[data-oidx-link]", oidx);
+    const secs = links.map((l) => document.getElementById(l.dataset.oidxLink)).filter(Boolean);
+    const hit = new Set();
+    const mark = () => {
+      const last = secs.filter((s) => hit.has(s)).pop();
+      links.forEach((l) => {
+        const on = !!last && l.dataset.oidxLink === last.id;
+        if (on !== l.classList.contains("is-on")) {
+          l.classList.toggle("is-on", on);
+        }
+      });
+    };
+    const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? hit.add(e.target) : hit.delete(e.target))); mark(); }, { rootMargin: "-45% 0px -54% 0px" });
+    secs.forEach((s) => io.observe(s));
+    // szyna widoczna tylko, gdy panele zajmują środek ekranu
+    const stackEl = secs[0]?.parentElement;
+    if (stackEl) new IntersectionObserver(([e]) => document.documentElement.classList.toggle("in-offer", e.isIntersecting), { rootMargin: "-50% 0px -50% 0px" }).observe(stackEl);
+    // Klik: panele są przyklejone, więc przeglądarka nie wie, gdzie „naprawdę” leży panel — liczymy jego miejsce
+    // w normalnym układzie (początek stosu + wysokości poprzednich paneli + odstępy) i tam przewijamy.
+    // (to samo dla skrótów pod zdaniem „Zadbamy o Twoje włosy, twarz i ciało”)
+    $$("[data-oidx-link]").forEach((l) => l.addEventListener("click", (e) => {
+      const stack = secs[0]?.parentElement;
+      const j = secs.findIndex((s) => s.id === l.dataset.oidxLink);
+      if (!stack || j < 0) return;
+      e.preventDefault();
+      const gap = parseFloat(getComputedStyle(stack).rowGap) || 0;
+      let top = stack.getBoundingClientRect().top + scrollY;
+      for (let k = 0; k < j; k++) top += secs[k].offsetHeight + gap;
+      const off = headerH() + 12;
+      scrollTo({ top: Math.max(0, top - off), behavior: still ? "auto" : "smooth" });
+      history.replaceState(null, "", "#" + secs[j].id);
+    }));
+  }
+
   /* 5. Przed / po */
   $$(".ba").forEach((ba) => {
     const r = ba.querySelector('input[type="range"]');
@@ -444,6 +482,25 @@ export function initKit(): void {
     });
     ls.forEach((l) => l.addEventListener("animationend", () => l.classList.remove("is-wob")));
     pv.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" && !still) wave(); });
+    // Myszka: nad każdą literą leży nieruchomy, niewidoczny prostokąt — najechanie puszcza jeden pełny podskok litery.
+    // (Wcześniej :hover był na samej literze: podskakująca litera uciekała spod kursora, hover gasł i animacja
+    //  w kółko startowała od nowa; do tego trafić dało się tylko w cienkie kreski.)
+    if (pv instanceof SVGSVGElement && !still) {
+      const NS = "http://www.w3.org/2000/svg", hit = document.createElementNS(NS, "g");
+      hit.setAttribute("class", "pv__hit"); hit.setAttribute("aria-hidden", "true");
+      ls.forEach((l) => {
+        const b = l.getBBox(), pad = Math.min(b.width, b.height) * 0.12 + 1;
+        const r = document.createElementNS(NS, "rect");
+        r.setAttribute("x", String(b.x - pad)); r.setAttribute("y", String(b.y - pad));
+        r.setAttribute("width", String(b.width + 2 * pad)); r.setAttribute("height", String(b.height + 2 * pad));
+        r.addEventListener("pointerenter", (e) => {
+          if (e.pointerType !== "mouse" || l.classList.contains("is-wob")) return;
+          l.style.setProperty("--wd", "0s"); l.classList.add("is-wob");
+        });
+        hit.append(r);
+      });
+      pv.append(hit);
+    }
   });
 
   /* 15. Karuzela efektów: strzałki przewijają o jedną kartę */
@@ -463,7 +520,7 @@ export function initKit(): void {
   const setAcc = (k) => accItems.forEach((it, j) => it.classList.toggle("is-open", j === k));
   accItems.forEach((it, k) => it.querySelector(".acc__h").addEventListener("click", () => { setAcc(k); accManual = performance.now(); }));
 
-  /* 16b. Opinie: karty same przewijają się w oknie co ~2,8 s (górna gaśnie i rozmywa się, od dołu wjeżdża następna).
+  /* 16b. Opinie: karty same przewijają się w oknie co ~1,6 s (górna gaśnie i rozmywa się, od dołu wjeżdża następna).
          Działa w tle, tylko gdy sekcja jest widoczna; hover zatrzymuje. Pętla bez szwu dzięki klonom. */
   const ops = $("[data-ops]")?.closest(".ops");
   if (ops) {
@@ -487,12 +544,15 @@ export function initKit(): void {
         if (!vis || hov || document.hidden) return;
         i++;
         paint();
-        if (i === orig.length) setTimeout(() => { feed.classList.add("is-jump"); i = 0; paint(); feed.offsetHeight; feed.classList.remove("is-jump"); }, 950);
+        if (i === orig.length) setTimeout(() => { feed.classList.add("is-jump"); i = 0; paint(); feed.offsetHeight; feed.classList.remove("is-jump"); }, 720);
       };
       paint(); onLayoutResize(paint);
-      new IntersectionObserver(([e]) => (vis = e.isIntersecting), { threshold: 0.25 }).observe(win);
-      win.addEventListener("mouseenter", () => (hov = true)); win.addEventListener("mouseleave", () => (hov = false));
-      setInterval(step, 2800);
+      // szybciej niż wcześniej (2,8 s): opinii jest dużo, więc ma być dynamicznie; pierwsza zmiana od razu po wjechaniu sekcji
+      let timer = 0;
+      const run = () => { clearInterval(timer); timer = setInterval(step, 1600); };
+      new IntersectionObserver(([e]) => { const was = vis; vis = e.isIntersecting; if (vis && !was) { setTimeout(step, 450); run(); } }, { threshold: 0.25 }).observe(win);
+      win.addEventListener("mouseenter", () => (hov = true)); win.addEventListener("mouseleave", () => { hov = false; run(); });
+      run();
     }
   }
 
@@ -579,7 +639,7 @@ export function initKit(): void {
     const heroH = hero ? hero.offsetHeight || vh : vh;
     const sayR = say && !still ? say.getBoundingClientRect() : null;
     const sayOn = sayR && sayR.top < vh && sayR.bottom > 0;
-    const textR = sayOn ? sayText.getBoundingClientRect() : null;
+    const textR = sayOn && sayText ? sayText.getBoundingClientRect() : null;
     const panelTops = !still && !sda ? panels.map((pn) => pn.getBoundingClientRect().top) : [];
     const accTops = accItems.length && desk.matches && performance.now() - accManual > 1500 ? accItems.map((it) => it.getBoundingClientRect().top) : null;
 
@@ -610,9 +670,10 @@ export function initKit(): void {
         put(sayFilm, "borderRadius", k > 0.02 ? "" : "0px");
       }
       if (!sda) put(sayBrand, "opacity", (1 - k).toFixed(3));
-      // start dopiero, gdy cały napis jest na ekranie; koniec, gdy jego górna krawędź dojedzie pod nagłówek
-      const y0 = vh * 0.97, y1 = HH + 12;
-      const p = clamp((y0 - textR.bottom) / Math.max(vh * 0.25, y0 - textR.height - y1));
+      // bez przypinania: start, gdy górna krawędź napisu wjedzie na 90% wysokości ekranu, koniec, gdy dojedzie
+      // prawie do góry ekranu (ostatnie słowo jest wtedy jeszcze widoczne) — długi zakres = spokojne zapalanie
+      const a = vh * 0.9, b = vh * 0.04;
+      const p = clamp((a - textR.top) / (a - b));
       sweep(p);
       put(saySub, "opacity", (0.12 + 0.88 * clamp(p * 1.8 - 0.8)).toFixed(3));
       put(saySub, "transform", `translateY(${((1 - clamp(p * 1.8 - 0.8)) * 10).toFixed(1)}px)`);

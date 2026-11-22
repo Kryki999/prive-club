@@ -22,7 +22,7 @@ export function Nav({ base = "" }: { base?: string }) {
         </div>
         <div className="nv__actions">
           <a className="nv__btn" href="tel:+48506815708">Zadzwoń</a>
-          <a className="btn btn-primary btn-sm" href={`${base}#kontakt`}>Umów wizytę <span className="btn__ic"><svg><use href="#i-arrow" /></svg></span></a>
+          <a className="btn btn-book btn-sm" href={`${base}#kontakt`}>Umów wizytę <span className="btn__ic"><svg><use href="#i-cal" /></svg></span></a>
           <a className="nv__cta" href={`${base}#kontakt`}>Konsultacja</a>
         </div>
       </header>
