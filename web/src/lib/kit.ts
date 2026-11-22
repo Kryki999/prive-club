@@ -370,7 +370,16 @@ export function initKit(): void {
       each("[data-rp-pause]", (b) => { b.setAttribute("aria-label", v.paused ? "Odtwórz" : "Pauza"); $("use", b).setAttribute("href", v.paused ? "#i-play" : "#i-pause"); });
     };
     // przeglądarka może nie pozwolić na dźwięk bez gestu (np. automatyczne przejście na iPhonie) — wtedy gramy wyciszone
-    const play = () => v.play().catch(() => { if (!v.muted) { muted = v.muted = true; syncMute(); v.play().catch(() => {}); } });
+    // Szybkie przełączanie przerywa poprzednie play() (AbortError) — to nie blokada dźwięku, więc go ignorujemy.
+    // Wyciszamy tylko przy NotAllowedError i tylko dla rolki, która nadal jest na ekranie.
+    let playTok = 0;
+    const play = () => {
+      const tok = ++playTok;
+      v.play().catch((err) => {
+        if (tok !== playTok || err?.name !== "NotAllowedError" || v.muted) return;
+        muted = v.muted = true; syncMute(); v.play().catch(() => {});
+      });
+    };
     const paint = () => {
       const p = v.duration ? Math.min(1, v.currentTime / v.duration) : 0;
       const seg = segs.children[i];
