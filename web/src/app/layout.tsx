@@ -5,7 +5,7 @@ import "@/styles/bodymap.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Privé Beauty & Hair — salon w Gdańsku",
+  title: "Privé Beauty & Hair | Salon w Gdańsku",
   description:
     "Fryzjerstwo, kosmetologia i modelowanie sylwetki w kameralnym salonie w Gdańsku. Każdą wizytę prowadzi doświadczona specjalistka.",
 };

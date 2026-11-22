@@ -5,6 +5,15 @@ import { FAQ } from "@/data/home";
    odpowiada na wątpliwości, które blokują zapis. Szkolenia = ostatnie pytanie z linkiem do Anastasia PMU. ═══ */
 const TONES = ["rose", "nude", "lilac"] as const;
 
+function FaqHelp({ className }: { className: string }) {
+  return (
+    <div className={`faq__help ${className}`}>
+      <p className="small">Nie ma tu Twojego pytania? Zadzwoń, chętnie odpowiemy.</p>
+      <a className="btn btn-dark" href="tel:+48506815708">Zadzwoń: 506 815 708 <span className="btn__ic"><svg><use href="#i-phone" /></svg></span></a>
+    </div>
+  );
+}
+
 export function Faq() {
   const ld = {
     "@context": "https://schema.org",
@@ -17,8 +26,7 @@ export function Faq() {
         <div className="acad__side">
           <h2 className="h2">Zanim <em>przyjdziesz</em></h2>
           <p className="lead">Najczęstsze pytania klientek o konsultacje, zabiegi i dojazd do salonu.</p>
-          <p className="small">Nie ma tu Twojego pytania? Zadzwoń, chętnie odpowiemy.</p>
-          <a className="btn btn-ghost" href="tel:+48506815708">Zadzwoń: 506 815 708 <span className="btn__ic"><svg><use href="#i-phone" /></svg></span></a>
+          <FaqHelp className="faq__help--side" />
         </div>
         <div className="acc acc--faq" data-acc="click">
           {FAQ.map((f, i) => (
@@ -37,6 +45,8 @@ export function Faq() {
             </article>
           ))}
         </div>
+        {/* telefon: „Nie ma tu Twojego pytania?” pod pytaniami (na komputerze stoi w lewej kolumnie pod tytułem) */}
+        <FaqHelp className="faq__help--end" />
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </section>

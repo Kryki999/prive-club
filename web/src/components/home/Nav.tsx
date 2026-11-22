@@ -17,7 +17,7 @@ export function Nav({ base = "" }: { base?: string }) {
       <header className="nv" data-nv="">
         <div className="nv__pill">
           <button className="nv__burger" aria-label="Menu" aria-expanded="false" data-burger=""><svg><use href="#i-menu" /></svg></button>
-          <a className="nv__logo" href={base || "#"} aria-label="Privé Beauty & Hair — strona główna"><BrandMark className="pv--nav" /></a>
+          <a className="nv__logo" href={base || "#"} aria-label="Privé Beauty & Hair, strona główna"><BrandMark className="pv--nav" /></a>
           <nav className="nv__links" aria-label="Główna">{LINKS.map(([id, label]) => <a key={id} href={`${base}#${id}`}>{label}</a>)}</nav>
         </div>
         <div className="nv__actions">

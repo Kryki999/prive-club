@@ -144,7 +144,7 @@ export function BeforeAfterItem({ slug: k, title, cat, start, split }: BeforeAft
   if (split != null) return (
     <figure className="bai">
       <div className="ba ba--split" style={{ "--pos": `${split}%` } as CSSProperties}>
-        <Image className="media" src={`/media/ba/${k}.jpg`} alt={`${title} — przed (po lewej) i po (po prawej)`} fill sizes="(max-width: 900px) 78vw, 30vw" />
+        <Image className="media" src={`/media/ba/${k}.jpg`} alt={`${title}: przed (po lewej) i po (po prawej)`} fill sizes="(max-width: 900px) 78vw, 30vw" />
         <span className="tag tag--glass ba__lbl ba__lbl--l">Przed</span>
         <span className="tag tag--solid ba__lbl ba__lbl--r">Po</span>
         <span className="ba__line"></span>
@@ -155,9 +155,9 @@ export function BeforeAfterItem({ slug: k, title, cat, start, split }: BeforeAft
   return (
     <figure className="bai">
       <div className="ba">
-        <Image className="media" src={`/media/ba/${k}-przed.jpg`} alt={`${title} — przed`} fill sizes="(max-width: 900px) 78vw, 30vw" />
+        <Image className="media" src={`/media/ba/${k}-przed.jpg`} alt={`${title}: przed`} fill sizes="(max-width: 900px) 78vw, 30vw" />
         <div className="ba__after">
-          <Image className="media" src={`/media/ba/${k}-po.jpg`} alt={`${title} — po`} fill sizes="(max-width: 900px) 78vw, 30vw" />
+          <Image className="media" src={`/media/ba/${k}-po.jpg`} alt={`${title}: po`} fill sizes="(max-width: 900px) 78vw, 30vw" />
         </div>
         <span className="tag tag--glass ba__lbl ba__lbl--l">Przed</span>
         <span className="tag tag--solid ba__lbl ba__lbl--r">Po</span>

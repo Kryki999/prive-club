@@ -229,7 +229,7 @@ function trV() {
       <h3 class="mp__title mp__title--t">${name}</h3>
       <p class="mp__desc">${INFO[c] || ""}</p>
       <div class="mp__help"><span class="caption">Pomaga przy</span><div>${helps.map((h) => `<span class="t">${h}</span>`).join("")}</div></div>
-      <p class="mp__draft">Opis roboczy — do zatwierdzenia przez salon</p>
+      <p class="mp__draft">Opis roboczy, do zatwierdzenia przez salon</p>
     </div>
     <footer class="mp__foot mp__foot--two">
       <a class="btn btn-primary" href="#${hc ? "hair-clinic" : "zabieg-" + c}">${hc ? "Hair Clinic Privé" : "Poznaj zabieg"}<span class="btn__ic">${hc ? ic.ext : ic.arrow}</span></a>

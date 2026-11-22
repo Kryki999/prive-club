@@ -1785,3 +1785,11 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 .mpw__ic svg { width: 14px; height: 14px; }
 .mpw__hint { margin: calc(clamp(36px, 4vw, 64px) * -0.5) 0 18px; font: var(--t-small); color: var(--ink-2); }
 @media (max-width: 760px) { .mpw__hint { padding: 0 var(--gutter); margin-top: 0; } }
+
+/* FAQ: „Nie ma tu Twojego pytania?” — komputer: w lewej kolumnie pod tytułem; telefon: pod pytaniami */
+.faq__help { display: grid; gap: var(--s-4); justify-items: start; }
+.faq__help--end { display: none; }
+@media (max-width: 900px) {
+  .faq__help--side { display: none; }
+  .faq__help--end { display: grid; }
+}

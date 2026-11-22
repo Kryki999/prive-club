@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = promoBySlug(slug);
   if (!p) return {};
-  return { title: `${p.title.replace(/\*/g, "")} — promocja | Privé Beauty & Hair`, description: p.card };
+  return { title: `${p.title.replace(/\*/g, "")}: promocja | Privé Beauty & Hair`, description: p.card };
 }
 
 export default function PromoPage({ params }: { params: Promise<{ slug: string }> }) {

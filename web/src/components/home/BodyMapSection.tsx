@@ -21,7 +21,7 @@ export function BodyMapSection() {
               </div>
             </div>
           </div>
-          <p className="mpw__hint">Wskaż miejsce na sylwetce — pokażemy, z czym pracujemy w tej strefie i które zabiegi pomagają.</p>
+          <p className="mpw__hint">Wskaż miejsce na sylwetce. Pokażemy, z czym pracujemy w tej strefie i które zabiegi pomagają.</p>
           <div className="bm-stage"><section id="mp"></section></div>
         </div>
       </section>

@@ -50,7 +50,7 @@ const T: Record<string, Treatment> = {
   peel:   ["Peelingi chemiczne", "pee", "peelingi-laser"],
   kaw:    ["Peeling kawitacyjny", "pie", "filar-twarz"],
   storz:  ["Fala uderzeniowa Storz Medical", "mod", "modelowanie"],
-  storzf: ["Storz Medical — twarz", "mod", "modelowanie"],
+  storzf: ["Storz Medical na twarz", "mod", "modelowanie"],
   xwave:  ["Fala akustyczna BTL X-Wave", "mod", "modelowanie"],
   lpg:    ["Endermologia LPG Alliance", "mod", "vid-endermologia"],
   cavi:   ["Endermologia Cavi Lipo Dex", "mod", "vid-endermologia"],
