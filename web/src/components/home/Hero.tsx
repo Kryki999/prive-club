@@ -33,7 +33,7 @@ export function Hero() {
         {promo && (
           <a className="note" href={`/promocje/${promo.slug}`} data-note="">
             <span className="note__thumb"><Image src={promo.image} alt="" fill sizes="80px" /></span>
-            <span className="note__txt"><span className="kicker">{promo.kicker}</span><b>{promo.card}</b></span>
+            <span className="note__txt"><em className="note__k">{promo.kicker}</em><b>{promo.card}</b></span>
             <span className="note__ic"><svg><use href="#i-arrow-ur" /></svg></span>
             <button className="note__x" aria-label="Zamknij" data-note-x=""><svg><use href="#i-close" /></svg></button>
           </a>

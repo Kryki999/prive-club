@@ -699,9 +699,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 @media (max-width: 900px) {
   /* telefon/tablet: wideo na cały ekran, bez ramki; treść do lewej przy dole; pod przyciskami kafelek promocji (jak w ploy.ai) */
-  .hx { --promo-h: 0px; --cta-space: 92px; padding: 0; }
-  .hx--promo { --promo-h: 124px; }
-  .hx__frame { height: auto; min-height: calc(100svh + var(--promo-h)); max-height: none; border-radius: 0; text-align: left; }
+  /* Pod przyciskami tylko mały oddech — dolny pasek jest na starcie schowany, więc nie trzeba dla niego miejsca.
+     Z promocją: kafelek (ok. 76 px + 16 px od dołu) wystaje ~24 px spod dolnej krawędzi ekranu, a między
+     przyciskami a kafelkiem jest ~22 px. --promo-h = miejsce na kafelek pod przyciskami. */
+  .hx { --promo-h: 0px; --cta-space: 28px; padding: 0; }
+  .hx--promo { --promo-h: 114px; --cta-space: 0px; }
+  .hx__frame { height: auto; min-height: 100svh; max-height: none; border-radius: 0; text-align: left; }
+  .hx--promo .hx__frame { min-height: calc(100svh + 68px); }
   .hx__media::after { background: linear-gradient(to bottom, rgba(14,6,12,.32) 0%, rgba(14,6,12,.12) 26%, rgba(14,6,12,.3) 52%, rgba(14,6,12,.8) 100%); }
   .hx__in { width: 100%; box-sizing: border-box; justify-items: start; gap: 18px; padding: 0 16px calc(var(--promo-h) + var(--cta-space)); }
   .hx__title { font-size: clamp(54px, 17.6vw, 120px); line-height: .93; }  /* luźniej niż .84: akcent „Ś” nie zlewa się z ogonkiem „Ę” linię wyżej */
@@ -1561,3 +1565,12 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 @media (max-width: 900px) {
   html:not(.cta-on) .mobile-cta--fixed { transform: translateY(calc(100% + 24px)); opacity: 0; pointer-events: none; }
 }
+
+/* Kafelek promocji: „Aktualna promocja” tak jak wyróżnione słowa w nagłówkach — szeryf kursywą w fadzie Sunset,
+   większy, żeby od razu było widać, że to oferta do skorzystania */
+.note__k {
+  justify-self: start; font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 21px; line-height: 1; letter-spacing: -.01em;
+  padding: .04em .12em .1em .02em; margin: -.04em -.12em -.1em -.02em;
+  background-image: var(--fade-sunset-ink); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.note__txt { gap: 4px; }
