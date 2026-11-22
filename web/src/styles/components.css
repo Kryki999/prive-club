@@ -1087,6 +1087,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .eks__cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 76%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 4px; scrollbar-width: none; }
   .eks__cards::-webkit-scrollbar { display: none; }
   .eks__cards > * { scroll-snap-align: start; }
+  /* karty schowane w prawo nie dostawały .is-in → translateY(24px) rozpychał rząd w pionie */
+  .eks__cards > .reveal { opacity: 1; transform: none; }
+}
+/* karuzele przewijają się tylko w poziomie */
+@media (max-width: 900px) {
+  .wcards, .panel__grid, .bas, .vids, .eks__cards { overflow-y: hidden; overscroll-behavior-x: contain; }
 }
 
 /* ───────── Akademia — przyklejony opis + karty rozwijane scrollem (kropki w rogach) ───────── */
