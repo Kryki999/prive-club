@@ -571,7 +571,8 @@ export function initKit(): void {
     const dots = document.createElement("div");
     dots.className = "cdots"; dots.setAttribute("role", "tablist"); dots.setAttribute("aria-label", "Przewijanie kart");
     dots.innerHTML = items.map((_, i) => `<button type="button" role="tab" aria-label="Karta ${i + 1} z ${items.length}"></button>`).join("");
-    row.after(dots);
+    const slot = row.nextElementSibling?.hasAttribute("data-dots-slot") ? row.nextElementSibling : null;
+    if (slot) slot.prepend(dots); else row.after(dots);
     const btns = Array.from(dots.children);
     const at = (it) => row.scrollLeft + it.getBoundingClientRect().left - row.getBoundingClientRect().left;
     const cur = () => {

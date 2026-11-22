@@ -85,7 +85,7 @@ export function OfferPanelSection({ p, idx }: { p: OfferPanel; idx: number }) {
           </div>
           <div className="panel__aside">
             <p className="lead">{p.lead}</p>
-            <a className={`btn ${dark ? "btn-light" : "btn-dark"} btn-sm`} href={p.href ?? "#"}>
+            <a className={`btn ${dark ? "btn-light" : "btn-dark"} btn-sm panel__cta`} href={p.href ?? "#"}>
               {btn} <span className="btn__ic"><Icon id="arrow" /></span>
             </a>
           </div>
@@ -103,6 +103,12 @@ export function OfferPanelSection({ p, idx }: { p: OfferPanel; idx: number }) {
             </a>
           ))}
           <Reel i={100 + idx} ph={p.ph} title={p.reel} cat={p.cat} dur="0:30" className="panel__reel" />
+        </div>
+        {/* telefon: cennik pod kartami, w jednej linii z kropkami karuzeli (kropki wstawia kit.ts) — najpierw oferta, potem cennik */}
+        <div className="panel__foot" data-dots-slot="">
+          <a className={`btn ${dark ? "btn-light" : "btn-dark"} btn-sm`} href={p.href ?? "#"}>
+            {btn} <span className="btn__ic"><Icon id="arrow" /></span>
+          </a>
         </div>
       </div>
     </section>

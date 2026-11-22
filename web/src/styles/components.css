@@ -1574,3 +1574,12 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
   background-image: var(--fade-sunset-ink); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 .note__txt { gap: 4px; }
+
+/* Panele oferty — przycisk cennika: desktop w nagłówku (prawa kolumna), telefon pod kartami obok kropek karuzeli */
+.panel__foot { display: none; }
+@media (max-width: 900px) {
+  .panel__cta { display: none; }
+  .panel__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+  .panel__foot .cdots { margin: 0; }
+  .panel__foot .cdots[hidden] + .btn { margin-left: auto; }
+}
