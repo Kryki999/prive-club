@@ -12,7 +12,7 @@ const Icon = ({ id }: { id: string }) => (
 );
 
 /** Rolka 9:16 w pasku pod hero (bez górnej belki) */
-export function RailReel({ i, ph, title, cat, dur }: ReelItem & { i: number }) {
+export function RailReel({ i, ph, title, cat }: ReelItem & { i: number }) {
   return (
     <a className="reel reel--clean" href="#" data-reel={i} data-title={title} data-cat={cat} data-ph={ph}>
       <div className={`ph ph--${ph}`}></div>
@@ -20,7 +20,6 @@ export function RailReel({ i, ph, title, cat, dur }: ReelItem & { i: number }) {
       <div className="reel__bottom">
         <div>
           <p className="reel__title">{title}</p>
-          <span className="reel__meta">{dur} · {cat}</span>
         </div>
       </div>
     </a>
@@ -28,7 +27,7 @@ export function RailReel({ i, ph, title, cat, dur }: ReelItem & { i: number }) {
 }
 
 /** Rolka z belką (@handle, wyciszenie) — w panelach oferty */
-export function Reel({ i, ph, title, cat, dur, className = "" }: { i: number; ph: Ph; title: string; cat: string; dur: string; className?: string }) {
+export function Reel({ i, ph, title, cat, className = "" }: { i: number; ph: Ph; title: string; cat: string; dur?: string; className?: string }) {
   return (
     <a className={`reel ${className}`.trim()} href="#" data-reel={i} data-title={title} data-cat={cat} data-ph={ph}>
       <div className={`ph ph--${ph}`}></div>
@@ -40,7 +39,6 @@ export function Reel({ i, ph, title, cat, dur, className = "" }: { i: number; ph
       <div className="reel__bottom">
         <div>
           <p className="reel__title">{title}</p>
-          <span className="reel__meta">{dur} · {cat}</span>
         </div>
       </div>
       <div className="reel__progress"><span></span></div>

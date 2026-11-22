@@ -10,7 +10,7 @@ import { Opinions } from "@/components/home/Opinions";
 import { BeforeAfter } from "@/components/home/BeforeAfter";
 import { Videos } from "@/components/home/Videos";
 import { Expert } from "@/components/home/Expert";
-import { Academy } from "@/components/home/Academy";
+import { Faq } from "@/components/home/Faq";
 import { Final } from "@/components/home/Final";
 import { Footer } from "@/components/home/Footer";
 import { Overlays } from "@/components/home/Overlays";
@@ -26,12 +26,12 @@ export default function Home() {
         <ReelRail />
         <OfferStack />
         <BodyMapSection />
+        <VisitSteps />
         <Opinions />
         <BeforeAfter />
         <Videos />
         <Expert />
-        <Academy />
-        <VisitSteps />
+        <Faq />
         <Final />
       </main>
       <Footer />

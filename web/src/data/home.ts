@@ -126,3 +126,16 @@ export const VISIT_STEPS: { title: string; text: string }[] = [
   { title: "Plan dobrany do Ciebie", text: "Proponujemy zabieg albo serię zabiegów i mówimy, czego się spodziewać." },
   { title: "Zabieg i opieka po", text: "Wykonujemy zabieg i podpowiadamy, jak dbać o efekt w domu." },
 ];
+
+/** FAQ przed sekcją rezerwacji. todo: true = odpowiedź do potwierdzenia z salonem (ceny, czasy, płatności).
+    Odpowiedzi trafiają też do danych strukturalnych FAQPage (wyniki Google). */
+export type FaqItem = { q: string; a: string; link?: [string, string]; todo?: boolean };
+export const FAQ: FaqItem[] = [
+  { q: "Czy konsultacja jest płatna i ile trwa?", a: "Konsultacja trwa ok. 30 minut. Jeśli zdecydujesz się na zabieg, jej koszt odliczamy od ceny zabiegu.", todo: true },
+  { q: "Jak mogę się umówić na wizytę?", a: "Najszybciej przez Booksy, gdzie widzisz wolne terminy na bieżąco. Możesz też zadzwonić: +48 506 815 708 albo zostawić numer w formularzu poniżej, oddzwonimy.", link: ["Zarezerwuj w Booksy", "https://booksy.com/pl-pl/98864_prive-beauty-hair_salon-kosmetyczny_20383_gdansk"] },
+  { q: "Gdzie jest salon i gdzie zaparkować?", a: "Jesteśmy przy ul. Rajskiej 1/5F.G w centrum Gdańska, obok Galerii Madison i kilka minut pieszo od dworca Gdańsk Główny. Samochód najwygodniej zostawić na parkingu Galerii Madison.", todo: true },
+  { q: "Czy zabiegi bolą?", a: "Przy zabiegach, które mogą być nieprzyjemne (np. makijaż permanentny, mezoterapia), stosujemy znieczulenie miejscowe. O odczuciach i przebiegu zabiegu rozmawiamy zawsze na konsultacji." , todo: true },
+  { q: "Jak przygotować się do makijażu permanentnego?", a: "Kilka dni przed zabiegiem nie przyjmuj leków rozrzedzających krew i nie pij alkoholu, a w dniu zabiegu przyjdź bez makijażu w miejscu pigmentacji. Pełną listę zaleceń dostaniesz przy rezerwacji.", todo: true },
+  { q: "Czy macie vouchery podarunkowe?", a: "Tak, voucher możesz kupić w salonie na konkretny zabieg albo na dowolną kwotę.", todo: true },
+  { q: "Czy prowadzicie szkolenia?", a: "Tak. Anastazja Brusnitsena, certyfikowana trenerka makijażu permanentnego, prowadzi szkolenia stacjonarne i kursy online z makijażu permanentnego brwi i ust.", link: ["Zobacz szkolenia", "https://permanentny-anastazja.pl/szkolenia-stacjonarne/"] },
+];

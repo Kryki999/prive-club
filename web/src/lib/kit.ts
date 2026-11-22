@@ -515,10 +515,25 @@ export function initKit(): void {
   }
 
   /* 16. Akordeon akademii: na desktopie otwiera się karta, która minęła 55% ekranu; klik działa zawsze */
-  const accItems = $$("[data-acc-i]");
+  // Akordeony: data-acc="click" (FAQ) — otwiera się tylko kliknięciem w dowolne miejsce karty, ponowne kliknięcie zamyka;
+  // bez otwierania przy przewijaniu (wcześniej scroll i klik walczyły ze sobą). Pozostałe akordeony: jak dotąd.
+  const accItems = $$('[data-acc]:not([data-acc="click"]) [data-acc-i]');
   let accManual = 0;
   const setAcc = (k) => accItems.forEach((it, j) => it.classList.toggle("is-open", j === k));
   accItems.forEach((it, k) => it.querySelector(".acc__h").addEventListener("click", () => { setAcc(k); accManual = performance.now(); }));
+  $$('[data-acc="click"]').forEach((acc) => {
+    const items = $$("[data-acc-i]", acc);
+    items.forEach((it) => {
+      const h = it.querySelector(".acc__h");
+      h?.setAttribute("role", "button"); h?.setAttribute("tabindex", "0"); h?.setAttribute("aria-expanded", String(it.classList.contains("is-open")));
+      const toggle = () => {
+        const open = !it.classList.contains("is-open");
+        items.forEach((o) => { o.classList.toggle("is-open", o === it && open); o.querySelector(".acc__h")?.setAttribute("aria-expanded", String(o === it && open)); });
+      };
+      it.addEventListener("click", (e) => { if (e.target.closest("a, button")) return; toggle(); });
+      h?.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    });
+  });
 
   /* 16b. Opinie: karty same przewijają się w oknie co ~1,6 s (górna gaśnie i rozmywa się, od dołu wjeżdża następna).
          Działa w tle, tylko gdy sekcja jest widoczna; hover zatrzymuje. Pętla bez szwu dzięki klonom. */
@@ -565,7 +580,7 @@ export function initKit(): void {
 
   /* 16b. Kropki pod karuzelami — gdy rząd kart zamienia się w poziomą karuzelę (telefon/tablet):
          pokazują liczbę kart i aktualną, klik przewija do karty. Na szerokim ekranie same się chowają. */
-  $$(".wcards, .panel__grid, .bas, .vids").forEach((row) => {
+  $$(".wcards, .panel__grid, .bas, .vids, .eks__cards").forEach((row) => {
     const items = Array.from(row.children);
     if (items.length < 2) return;
     const dots = document.createElement("div");

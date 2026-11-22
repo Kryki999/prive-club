@@ -5,7 +5,7 @@ const LINKS: [string, string][] = [
   ["efekty", "Efekty"],
   ["opinie", "Opinie"],
   ["ekspertka", "Ekspertka"],
-  ["akademia", "Akademia"],
+  ["faq", "FAQ"],
   ["kontakt", "Kontakt"],
 ];
 

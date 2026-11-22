@@ -312,8 +312,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .reel__mute svg { width: 14px; height: 14px; }
 .reel__progress { position: absolute; left: 14px; right: 14px; bottom: 8px; height: 2px; background: rgba(255,255,255,.22); border-radius: 2px; z-index: 2; overflow: hidden; }
 .reel__progress span { display: block; height: 100%; width: 34%; background: var(--on-image); }
-.reel .play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; opacity: 0; transform: scale(.8); }
-.reel:hover .play, .reel:focus-visible .play { opacity: 1; transform: scale(1); }
 .reel:hover { transform: translateY(-6px); box-shadow: var(--shadow-float); }
 
 .reel-rail { position: relative; overflow: hidden; padding: 12px 0 24px; }
@@ -1033,29 +1031,62 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ───────── Ekspertka — ciemny panel ───────── */
 .panel--dark { background: var(--bg); color: var(--ink); }
+/* ═════ Ekspertka: „Pasja do piękna” — duży portret po lewej, rolka „O mnie” nachodzi na jego prawy dolny róg ═════ */
 .eks { margin-bottom: var(--frame); }
-.eks__in { grid-template-columns: 1fr 1.1fr; align-items: center; gap: clamp(32px, 5vw, 80px); }
-.eks__copy { display: grid; gap: var(--s-6); align-content: start; }
+.eks__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "media head" "media copy" "cards cards"; align-items: end; gap: clamp(20px, 2.6vw, 40px) clamp(32px, 5vw, 80px); }
 .eks__in > * { min-width: 0; }
-.eks__stats { display: flex; flex-wrap: wrap; gap: var(--s-4) clamp(24px, 4vw, 56px); padding-top: var(--s-6); border-top: 1px solid var(--line); }
-.eks__stats div { display: grid; gap: 6px; }
-.eks__stats b { font: 300 clamp(38px, 3.6vw, 58px)/1 var(--font-sans); letter-spacing: -0.03em; }
-.eks__stats span { font: var(--t-caption); font-stretch: var(--stretch-label); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
-.eks__media { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; align-items: end; }
-.eks__media .reel { width: 100%; }
-.eks__cards { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.ecard { display: grid; gap: var(--s-4); align-content: space-between; min-height: 170px; padding: 22px; border-radius: var(--r-md); background: var(--surface-2); color: var(--ink); }
-.ecard__t { margin: 0; font: 900 clamp(24px, 2vw, 30px)/0.95 var(--font-sans); font-stretch: var(--stretch-display); text-transform: uppercase; }
-.ecard__d { margin: 0; font: var(--t-small); color: var(--ink-2); }
-.ecard--accent { background: var(--accent-deep); color: #fff; transition: background var(--dur-ui); }
-.ecard--accent:hover { background: var(--accent); }
-.ecard__go { justify-self: end; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--accent-deep); transition: transform var(--dur-ui) var(--ease-out); }
-.ecard__go svg { width: 18px; height: 18px; }
-.ecard--accent:hover .ecard__go { transform: rotate(-45deg); }
+.eks__head { grid-area: head; align-self: end; display: grid; gap: 10px; }
+.eks__t { margin: 0; }
+/* imię i nazwisko: szeryf kursywą w fadzie (jak wyróżnione słowa w nagłówkach), duże */
+.eks__name { margin: 0; line-height: 1; }
+.eks__name em {
+  font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: clamp(42px, 4.6vw, 72px); letter-spacing: -.01em;
+  padding: 0 .12em .1em .02em; margin: 0 -.12em -.1em -.02em;
+  background-image: var(--fade-sunset); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.eks__copy { grid-area: copy; align-self: start; display: grid; gap: 14px; }
+.eks__role { margin: 0; font: var(--t-caption); font-stretch: var(--stretch-label); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); line-height: 1.5; }
+.eks__bio { margin: 2px 0 0; max-width: 48ch; }
+.eks__facts { list-style: none; margin: 10px 0 0; padding: 22px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.eks__facts li { display: grid; gap: 8px; align-content: start; }
+.eks__facts b { font: 300 clamp(34px, 3.2vw, 52px)/1 var(--font-sans); letter-spacing: -0.03em; white-space: nowrap; }
+.eks__facts span { font: var(--t-caption); font-stretch: var(--stretch-label); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); line-height: 1.4; }
+.eks__media { grid-area: media; position: relative; padding: 0 10% 8% 0; }
+.eks__photo { position: relative; margin: 0; aspect-ratio: 3 / 4; border-radius: var(--r-md); overflow: hidden; background: #6b6a6e; }
+.eks__photo img { object-fit: cover; object-position: 50% 20%; }
+.eks__reel { position: absolute; right: 0; bottom: 0; width: 38%; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .7); outline: 4px solid #1b1219; }
+
+/* kwadratowe karty w fade'ach (Sunset · Orchid · Lilac · Night) — tytuł i opis w środku karty */
+.eks__cards { grid-area: cards; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: clamp(8px, 2vw, 24px); }
+.sq {
+  position: relative; container-type: inline-size; aspect-ratio: 1; border-radius: var(--r-lg); overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: clamp(18px, 7cqi, 26px); color: #fff;
+  background: var(--sq-bg); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.sq::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(20, 6, 16, .42), rgba(20, 6, 16, 0) 58%); }
+.sq__t { margin: 0; font: 900 clamp(22px, 10cqi, 36px)/.92 var(--font-sans); font-stretch: var(--stretch-display); text-transform: uppercase; overflow-wrap: anywhere; }
+.sq__d { margin: 0; font: var(--t-small); font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, .86); }
+.sq__k { position: absolute; top: clamp(18px, 7cqi, 26px); left: clamp(18px, 7cqi, 26px); font: var(--t-caption); font-stretch: var(--stretch-label); letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
+.sq__go { position: absolute; top: clamp(14px, 6cqi, 22px); right: clamp(14px, 6cqi, 22px); width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #1b1219; transition: transform var(--dur-ui) var(--ease-out); }
+.sq__go svg { width: 18px; height: 18px; }
+.sq--cta:hover .sq__go { transform: rotate(-45deg); }
+.sq--sunset { --sq-bg: radial-gradient(95% 80% at 12% 8%, #FFD3B8 0%, rgba(255, 211, 184, 0) 60%), radial-gradient(90% 90% at 95% 100%, #751F5E 0%, rgba(117, 31, 94, 0) 62%), linear-gradient(150deg, #FF8FB8 0%, #E5007E 52%, #A3176F 100%); }
+.sq--orchid { --sq-bg: radial-gradient(95% 80% at 12% 8%, #F6D9EE 0%, rgba(246, 217, 238, 0) 58%), radial-gradient(90% 90% at 95% 100%, #4A1240 0%, rgba(74, 18, 64, 0) 62%), linear-gradient(150deg, #E79BD3 0%, #C2389F 52%, #8E2373 100%); }
+.sq--lilac { --sq-bg: radial-gradient(95% 80% at 12% 8%, #EEE3FF 0%, rgba(238, 227, 255, 0) 58%), radial-gradient(90% 90% at 95% 100%, #3A1450 0%, rgba(58, 20, 80, 0) 62%), linear-gradient(150deg, #C9A6F2 0%, #9A5CC9 52%, #6A2C8F 100%); }
+.sq--night { --sq-bg: radial-gradient(80% 70% at 14% 8%, #FF9BCB 0%, rgba(255, 155, 203, 0) 55%), radial-gradient(100% 100% at 95% 100%, #2A0C25 0%, rgba(42, 12, 37, 0) 65%), linear-gradient(150deg, #E5007E 0%, #751F5E 55%, #2A0C25 100%); }
+
 @media (max-width: 900px) {
-  .eks__in { grid-template-columns: 1fr; }
-  .eks__cards { grid-template-columns: 1fr 1fr; }
-  .ecard { min-height: 150px; padding: 18px; }
+  .eks__in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "head" "copy" "cards"; gap: 22px; }
+  .eks__media { padding: 0 14% 10% 0; }
+  .eks__reel { width: 40%; }
+  .eks__name em { font-size: clamp(40px, 12vw, 56px); }
+  /* fakty na telefonie: liczba i podpis w jednym wierszu */
+  .eks__facts { grid-template-columns: 1fr; gap: 12px; }
+  .eks__facts li { grid-template-columns: 118px 1fr; align-items: baseline; gap: 12px; }
+  .eks__facts b { font-size: 38px; }
+  .eks__cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 76%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 4px; scrollbar-width: none; }
+  .eks__cards::-webkit-scrollbar { display: none; }
+  .eks__cards > * { scroll-snap-align: start; }
 }
 
 /* ───────── Akademia — przyklejony opis + karty rozwijane scrollem (kropki w rogach) ───────── */
@@ -1474,14 +1505,6 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 .panel__reel .reel__top, .panel__reel .reel__bottom, .panel__reel .reel__progress { display: none; }
 .panel__reel::after { background: rgba(14, 6, 12, .34); transition: background var(--dur-ui); }
 .panel__reel:hover::after { background: rgba(14, 6, 12, .2); }
-.panel__reel .play {
-  left: 0; right: 0; top: 0; bottom: 0; margin: auto; translate: none;
-  width: clamp(72px, 32cqi, 100px); height: clamp(72px, 32cqi, 100px);
-  opacity: 1; transform: none; background: rgba(255, 255, 255, .14); border: 1.5px solid rgba(255, 255, 255, .75); color: #fff;
-}
-.panel__reel .play svg { width: 34%; height: 34%; margin-left: 6%; }
-.panel__reel:hover .play, .panel__reel:focus-visible .play { transform: scale(1.07); background: #fff; color: #1b1219; }
-.panel__reel { container-type: inline-size; }
 .panel__reel:hover { transform: none; box-shadow: none; }
 
 /* ═════ „Umów wizytę” — wygląd dawnego pływającego przycisku z prawego dolnego rogu (usunięty):
@@ -1583,3 +1606,48 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
   .panel__foot .cdots { margin: 0; }
   .panel__foot .cdots[hidden] + .btn { margin-left: auto; }
 }
+
+/* ═════ Przycisk play na rolkach — jeden wygląd wszędzie: duży, dokładnie na środku karty ═════
+   Pasek rolek pod hero: pokazuje się po najechaniu. Rolka w panelach oferty i „O mnie”: widoczny zawsze, wideo przygaszone,
+   film rusza dopiero po kliknięciu. (Wcześniej: przesunięcie translate + scale dawało krzywy, mały przycisk.) */
+.reel { container-type: inline-size; }
+.reel .play {
+  position: absolute; inset: 0; margin: auto; translate: none; z-index: 2;
+  width: clamp(64px, 30cqi, 96px); height: clamp(64px, 30cqi, 96px);
+  background: rgba(255, 255, 255, .14); border: 1.5px solid rgba(255, 255, 255, .75); color: #fff;
+  opacity: 0; transform: scale(.86);
+  transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out), background var(--dur-ui), color var(--dur-ui);
+}
+.reel .play svg { width: 34%; height: 34%; margin-left: 6%; }
+.reel:hover .play, .reel:focus-visible .play { opacity: 1; transform: none; }
+.panel__reel .play, .eks__reel .play { opacity: 1; transform: none; }
+.panel__reel:hover .play, .panel__reel:focus-visible .play, .eks__reel:hover .play, .eks__reel:focus-visible .play { transform: scale(1.07); background: #fff; color: #1b1219; }
+/* „O mnie”: przygaszona jak rolki w panelach, tytuł zostaje */
+.eks__reel::after { background: linear-gradient(to top, rgba(14, 6, 12, .6), rgba(14, 6, 12, .3) 45%); transition: background var(--dur-ui); }
+.eks__reel:hover::after { background: linear-gradient(to top, rgba(14, 6, 12, .5), rgba(14, 6, 12, .16) 45%); }
+.eks__reel:hover { transform: none; }
+
+/* ═════ FAQ: UI dawnej sekcji akademii (pastelowe karty z kropkami), pytania jako tytuły kart ═════ */
+.acc--faq { gap: 16px; padding-bottom: 0; }
+.acc--faq .acc__t { font-size: clamp(24px, 2.3vw, 36px); line-height: .98; }
+.acc--faq .acc__i { cursor: pointer; }
+.acc--faq .acc__i:not(.is-open):hover { --fill: color-mix(in srgb, var(--tint-rose) 35%, transparent); }
+.acc--faq .acc__row { margin-top: 14px; }
+.acc__a { margin: 18px 0 6px; max-width: 58ch; font: 400 17px/1.6 var(--font-sans); color: var(--ink); }
+.acc--faq .acc__row { margin-bottom: 4px; }
+@media (max-width: 900px) {
+  .acc--faq { padding-bottom: 0; }
+  .acc--faq .acc__t { font-size: clamp(22px, 6.4vw, 30px); }
+  .acc__a { font-size: 16px; }
+}
+
+/* ═════ Jeden rytm odstępów między sekcjami (od paneli oferty w dół) ═════
+   Wcześniej każda sekcja miała pełny odstęp u góry i u dołu (--section-y ≈ 152 px), więc między sąsiadami robiło się
+   ~250–300 px. Teraz każda sekcja bierze POŁOWĘ odstępu z każdej strony — dwie sąsiednie dają razem jeden --gap-y.
+   Panele z tłem (opinie, ekspertka) mają w środku własny oddech, a ich krawędź jest granicą sekcji. */
+:root { --gap-y: clamp(64px, 7.5vw, 112px); }
+#mapa.section, .visit, .bas-sec, .vids-sec, .faqs, .final { padding-top: calc(var(--gap-y) / 2); padding-bottom: calc(var(--gap-y) / 2); }
+#mapa.section { background: transparent; }  /* mapa to biała karta na płótnie, jak reszta (wcześniej biały pas przez całą szerokość) */
+.offer { padding-bottom: calc(var(--gap-y) / 2); }
+.ops, .eks { margin-block: calc(var(--gap-y) / 2); }  /* panel z tłem: jego krawędź = granica, więc odstęp na zewnątrz */
+.ft { margin-top: calc(var(--gap-y) / 2); }
