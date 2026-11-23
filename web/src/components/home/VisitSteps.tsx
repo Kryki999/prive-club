@@ -1,4 +1,4 @@
-import { VISIT_GEAR, VISIT_LEAD, VISIT_STEPS } from "@/data/home";
+import { VISIT_GEAR, VISIT_GEAR_BADGES, VISIT_LEAD, VISIT_STEPS } from "@/data/home";
 import { Lead, nbsp } from "@/lib/typo";
 
 /** Jak wygląda wizyta — 3 kroki budujące zaufanie: diagnoza na analizatorze, plan od specjalistki, zabieg na sprzęcie wiodących marek.
@@ -28,7 +28,7 @@ export function VisitSteps() {
           ))}
         </ol>
         <div className="visit__gear">
-          <p className="visit__gear-k">Na czym pracujemy</p>
+          <p className="visit__gear-k">Oryginalny sprzęt renomowanych marek</p>
           {/* pigułka z przewijanym paskiem sprzętu; lista ×2 dla płynnej pętli, druga kopia ukryta przed czytnikami */}
           <div className="gearbar">
             <div className="gearbar__vp"><div className="gearbar__track">
@@ -41,6 +41,11 @@ export function VisitSteps() {
               ))}
             </div></div>
           </div>
+          <ul className="visit__proof visit__proof--gear">
+            {VISIT_GEAR_BADGES.map((t) => (
+              <li key={t}><span className="visit__pi" aria-hidden="true"><svg><use href="#i-check" /></svg></span>{t}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

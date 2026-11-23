@@ -154,6 +154,8 @@ export const VISIT_STEPS: { title: string; text: string; proof: string[] }[] = [
   { title: "Zabieg i opieka po", text: "Zabieg wykonujemy na sprzęcie marek takich jak BTL, Storz Medical czy LPG. Potem dostajesz wskazówki, jak utrzymać efekt.", proof: ["Sprzęt wiodących marek", "Opieka po zabiegu"] },
 ];
 /** Pasek „Na czym pracujemy” pod krokami — nazwy urządzeń z obecnej strony salonu (prive-club.pl). */
+/** Plakietki pod paskiem sprzętu. „Serwisowane u producenta” dopisać dopiero po potwierdzeniu przez salon. */
+export const VISIT_GEAR_BADGES = ["300 m² salonu w centrum Gdańska", "Fryzjerstwo, kosmetologia i modelowanie sylwetki pod jednym dachem"];
 export const VISIT_GEAR: [name: string, what: string][] = [
   ["DermoDetector AI Pro", "analiza skóry"],
   ["BTL X-Wave", "cellulit i jędrność"],

@@ -1905,3 +1905,5 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 .gearbar__set span { font: 400 clamp(13px, 1vw, 15px)/1 var(--font-sans); color: rgba(255,255,255,.72); }
 @media (max-width: 900px) { .gearbar { width: 100%; } .gearbar__track { animation-duration: 30s; } }
 @media (prefers-reduced-motion: reduce) { .gearbar__track { animation: none; } .gearbar__vp { overflow-x: auto; } }
+.visit__proof--gear { justify-content: center; margin-top: 4px; }
+@media (max-width: 900px) { .visit__proof--gear { justify-content: flex-start; } .visit__proof--gear li { white-space: normal; line-height: 1.3; border-radius: 22px; padding-block: 9px; } }
