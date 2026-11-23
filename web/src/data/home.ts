@@ -125,8 +125,8 @@ export const OPINIONS: Opinion[] = [
 export type BeforeAfter = { slug: string; title: string; cat: string; start: number; split?: number };
 export const BEFORE_AFTER: BeforeAfter[] = [
   { slug: "keratyna", title: "Prostowanie keratynowe", cat: "Włosy", start: 50, split: 53 },
-  { slug: "oczy", title: "Fibryna pod oczy", cat: "Twarz", start: 60 },
-  { slug: "cialo", title: "Modelowanie sylwetki", cat: "Ciało", start: 50 },
+  { slug: "karboksyterapia", title: "Karboksyterapia twarzy", cat: "Twarz", start: 50, split: 50 },
+  { slug: "sylwetka", title: "Modelowanie sylwetki", cat: "Ciało", start: 50, split: 50 },
 ];
 
 /** Realizacje wideo — tytuł = klucz w MEDIA.reels */
