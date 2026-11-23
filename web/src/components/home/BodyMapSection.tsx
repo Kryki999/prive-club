@@ -22,8 +22,11 @@ export function BodyMapSection() {
               </div>
             </div>
           </div>
-          <p className="mpw__hint"><span className="mpw__dot" aria-hidden="true"></span>Wskaż miejsce na sylwetce, aby poznać zabiegi</p>
-          <div className="bm-stage"><section id="mp"></section></div>
+          {/* karta: różowy pasek z instrukcją przyklejony od góry do konfiguratora, całość z zaokrąglonymi rogami */}
+          <div className="bm-card">
+            <p className="mpw__hint">Wskaż miejsce na sylwetce, aby poznać zabiegi:</p>
+            <div className="bm-stage"><section id="mp"></section></div>
+          </div>
         </div>
       </section>
     </>
