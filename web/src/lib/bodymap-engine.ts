@@ -142,13 +142,14 @@ function layout() {
   const rel = (el) => { const o = offDoc(el); return { x: o.x - so.x, y: o.y - so.y }; };
   const segEl = $(".mp__top .seg", r), flipEl = $(".mp__bottom .seg", r), chipsEl = $(".mp__chips", r);
   const segB = mobile && segEl && segEl.offsetParent ? rel(segEl).y + segEl.offsetHeight : 56;
-  const flipT = mobile && flipEl && flipEl.offsetParent ? rel(flipEl).y : H - 62;
-  const fTop = segB + 22, fBot = flipT - 12;
-  const figH = mobile ? Math.max(300, fBot - fTop) : Math.min(H * 0.94, 980), figW = figH * AR();
+  // komputer też: stopy kończą się nad przełącznikiem Przód/Tył (wcześniej postać była wyśrodkowana i przełącznik leżał na stopach)
+  const flipT = flipEl && flipEl.offsetParent ? rel(flipEl).y : H - 62;
+  const fTop = mobile ? segB + 22 : 22, fBot = flipT - 14;
+  const figH = mobile ? Math.max(300, fBot - fTop) : Math.max(320, Math.min(fBot - fTop, 980)), figW = figH * AR();
   cam.style.width = figW + "px"; cam.style.height = figH + "px";
   const chipsR = mobile && chipsEl && chipsEl.offsetParent ? Math.max(0, ...Array.from(chipsEl.children).map((c) => rel(c).x + c.offsetWidth)) : 0;
   const FIG_L = 0.22; // lewa krawędź widocznej postaci (dłoń) jako ułamek szerokości zdjęcia
-  let s = 1, tx = mobile ? Math.max((W - figW) / 2, chipsR + 8 - FIG_L * figW) : (W - figW) / 2, ty = mobile ? fTop : (H - figH) / 2;
+  let s = 1, tx = mobile ? Math.max((W - figW) / 2, chipsR + 8 - FIG_L * figW) : (W - figW) / 2, ty = mobile ? fTop : fTop + Math.max(0, fBot - fTop - figH) / 2;
   const bottom = $(".mp__bottom", r);
   if (bottom) { // Przód/Tył wyśrodkowany pod postacią
     if (mobile && flipEl) { const bw = flipEl.offsetWidth; Object.assign(bottom.style, { justifyContent: "flex-start", paddingLeft: Math.max(8, Math.min(W - bw - 8, tx + figW * 0.49 - bw / 2)) + "px" }); }
