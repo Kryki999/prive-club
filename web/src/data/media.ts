@@ -20,7 +20,7 @@ export const MEDIA: MediaMap = {
   },
   reels: {
     // ── pasek rolek pod hero (rolki 9:16 z Instagrama i gotowe filmy) ──
-    "Koloryzacja":                 { loop: "/media/reels/koloryzacja-loop.mp4",   full: "/media/reels/koloryzacja.mp4",   poster: "/media/reels/koloryzacja-loop.jpg" },   // FRYZJER/koloryzacja/IMG_3407.MOV
+    "Stylizacja włosów":           { loop: "/media/reels/koloryzacja-loop.mp4",   full: "/media/reels/koloryzacja.mp4",   poster: "/media/reels/koloryzacja-loop.jpg" },   // FRYZJER/koloryzacja/IMG_3407.MOV
     "Rekonstrukcja włosów":        { loop: "/media/reels/rekonstrukcja-loop.mp4", full: "/media/reels/rekonstrukcja.mp4", poster: "/media/reels/rekonstrukcja-loop.jpg" }, // FRYZJER/rekonstrukcja/IMG_9285.MOV
     "True Keratin":                { loop: "/media/reels/true-keratin-loop.mp4",  full: "/media/reels/true-keratin.mp4",  poster: "/media/reels/true-keratin-loop.jpg" },  // FRYZJER/true keratin/IMG_9381 (1).MOV
     "Strzyżenie i modelowanie":    { loop: "/media/reels/strzyzenie-loop.mp4",    full: "/media/reels/strzyzenie.mp4",    poster: "/media/reels/strzyzenie-loop.jpg" },    // FRYZJER/strzyżenia_modelowanie/copy_3EA8….mov
@@ -31,22 +31,23 @@ export const MEDIA: MediaMap = {
     "Fala uderzeniowa":            { loop: "/media/reels/fala-loop.mp4",          full: "/media/reels/fala.mp4",          poster: "/media/reels/fala-loop.jpg" },          // MODELOWANIE SYLWETKI/BTL…/PriveMalgorzata.mp4
 
     // ── rolki w panelach filarów ──
-    "Diagnoza skóry":              { loop: "/media/loops/diagnoza.mp4",       full: "/media/reels/konsultacja.mp4", poster: "/media/loops/diagnoza.jpg" },          // ujecia 5/material_11_6
+    "Koloryzacja i stylizacja":    { loop: "/media/loops/wlosy.mp4",          full: "/media/reels/wlosy.mp4",       poster: "/media/loops/wlosy.jpg" },             // FRYZJER/koloryzacja/3.mp4 (16:9, kadr 9:16 prowadzony za akcją)
+    "Diagnoza skóry":              { loop: "/media/loops/diagnoza.mp4",       full: "/media/reels/diagnoza.mp4",    poster: "/media/loops/diagnoza.jpg" },          // pętla: ujecia 5/material_11_6, film: LASEROTERAPIA/FOTOODMŁADZANIE/wideo/analizator skóry.MP4
     "Strefa dla mężczyzn":         { loop: "/media/loops/strefa-meska.mp4",   full: "/media/reels/strefa-meska.mp4", poster: "/media/loops/strefa-meska.jpg" },    // FRYZJER/strefa dla męszczyzn/47.mp4 (16:9, kadr 9:16)
 
-    // ── karty kategorii 9:16 w panelach — same zdjęcia (wideo ma tylko rolka, czwarta karta panelu) ──
-    "Fryzjer":                     { still: "/media/stills/fryzjer.jpg" },
-    "Rekonstrukcja i keratyna":    { still: "/media/stills/keratyna.jpg" },
-    "Przedłużanie włosów":         { still: "/media/stills/przedluzanie.jpg" },    // tape one przedłużanie .mp4 (16:9, kadr 9:16)
-    "Kosmetologia":                { still: "/media/stills/kosmetologia.jpg" },    // ujecia 1/material_5_31
-    "Peelingi i laser":            { still: "/media/stills/peelingi-laser.jpg" },  // ujecia 6/material_11_11
-    // "Makijaż permanentny": brak materiału w folderze — do pozyskania od Anastasia PMU
-    "Modelowanie sylwetki":        { still: "/media/stills/modelowanie.jpg" },     // ujecia 4/material_9_7
-    "Karboksyterapia i lipoliza":  { still: "/media/stills/karboksyterapia.jpg" }, // ujecia 8/material_13_2 (Julie)
-    "Depilacja":                   { still: "/media/stills/depilacja.jpg" },       // ujecia 7/material_13_5
-    "Panowie: Twarz":              { still: "/media/stills/panowie-twarz.jpg" },   // ujecia 10/material_16_2
-    "Panowie: Ciało":              { still: "/media/stills/panowie-cialo.jpg" },   // ujecia 11/material_16_5
-    "Panowie: Włosy":              { still: "/media/stills/panowie-wlosy.jpg" },   // ujecia 11/material_16_17
+    // ── karty kategorii 9:16 w panelach — prawdziwe zdjęcia z materiałów (public/media/cards), same zdjęcia (wideo ma tylko rolka, czwarta karta panelu) ──
+    "Fryzjer":                     { still: "/media/cards/fryzjer.jpg" },          // FRYZJER/strzyżenia_modelowanie/DSCF8521.jpeg
+    "Rekonstrukcja i keratyna":    { still: "/media/cards/rekonstrukcja.jpg" },    // FRYZJER/strzyżenia_modelowanie/IMG_7840.JPEG (prawa połowa, „po”)
+    "Przedłużanie włosów":         { still: "/media/cards/przedluzanie.jpg" },     // FRYZJER/przedłużanie włósów/6.jpg (prawa połowa, bez znaku wodnego)
+    "Kosmetologia":                { still: "/media/cards/kosmetologia.jpg" },     // zdjecia/9/post/13.jpg
+    "Peelingi i laser":            { still: "/media/cards/peelingi-laser.jpg" },   // zdjecia/6/post/7.jpg
+    "Makijaż permanentny":         { still: "/media/cards/pmu.jpg" },              // tymczasowo z permanentny-anastazja.pl (image_6483441-3.jpg), do podmiany na zdjęcie od Anastazji
+    "Modelowanie sylwetki":        { still: "/media/cards/modelowanie.jpg" },      // zdjecia/4/post/8.jpg
+    "Karboksyterapia i lipoliza":  { still: "/media/cards/karboksyterapia.jpg" },  // zdjecia/8/stories/15.jpg
+    "Depilacja":                   { still: "/media/cards/depilacja.jpg" },        // zdjecia/8/post/12.jpg (do potwierdzenia przez salon, czy to depilacja)
+    "Panowie: Kosmetolog dla panów": { still: "/media/cards/panowie-twarz.jpg" },    // zdjecia/10/post/3.jpg
+    "Panowie: Ciało i depilacja":  { still: "/media/cards/panowie-cialo.jpg" },    // zdjecia/7/post/6.jpg
+    "Panowie: Fryzjer męski":      { still: "/media/cards/panowie-wlosy.jpg" },    // FRYZJER/strefa dla męszczyzn/TRWAŁA ONDULACJA … (1).png
 
     // ── karty trzech filarów ──
     "Filar: Włosy":                { loop: "/media/loops/filar-wlosy.mp4",     still: "/media/stills/filar-wlosy.jpg" },     // FRYZJER/rekonstrukcja/IMG_9285.MOV

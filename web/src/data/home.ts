@@ -11,7 +11,7 @@ export type Ph = "hair" | "skin" | "salon" | "plum" | "studio" | "neon" | "nails
 /** Rolki 9:16 w pasku pod hero: tytuł = klucz w MEDIA.reels */
 export type ReelItem = { ph: Ph; title: string; cat: string; dur: string };
 export const REELS: ReelItem[] = [
-  { ph: "hair", title: "Koloryzacja", cat: "Włosy", dur: "0:12" },
+  { ph: "hair", title: "Stylizacja włosów", cat: "Włosy", dur: "0:12" },
   { ph: "skin", title: "Blizny", cat: "Twarz", dur: "0:46" },
   { ph: "salon", title: "Rekonstrukcja włosów", cat: "Włosy", dur: "0:21" },
   { ph: "neon", title: "Laser na przebarwienia", cat: "Twarz", dur: "0:32" },
@@ -42,7 +42,7 @@ export const PANELS: OfferPanel[] = [
   {
     id: "wlosy", tone: "nude", n: "01", cat: "Włosy", h: "Fryzjerstwo i pielęgnacja *włosów*",
     lead: "Strzyżenie i koloryzacja w rękach doświadczonych stylistek oraz zabiegi, które odbudowują włosy od środka.",
-    ph: "hair", reel: "Koloryzacja",
+    ph: "hair", reel: "Koloryzacja i stylizacja",
     cards: [
       ["Fryzjer", "Strzyżenie i modelowanie, koloryzacja, polerowanie końcówek, trwała ondulacja."],
       ["Rekonstrukcja i keratyna", "Odbudowa włosa, rytuał SPA dla włosów i wygładzanie True Keratin."],
@@ -70,13 +70,13 @@ export const PANELS: OfferPanel[] = [
     ],
   },
   {
-    id: "panowie", tone: "dark", n: "", cat: "Dla panów", h: "Zabiegi dla *panów*",
-    lead: "Twarz, ciało i włosy w wersji dla mężczyzn. Krótkie wizyty, konkretne efekty, ten sam standard co dla naszych klientek.",
+    id: "panowie", tone: "dark", n: "", cat: "Dla panów", h: "Strefa dla *panów*",
+    lead: "Włosy, twarz i ciało w wersji dla mężczyzn. Krótkie wizyty, konkretne efekty, ten sam standard co dla naszych klientek.",
     ph: "studio", reel: "Strefa dla mężczyzn", btn: "Oferta dla panów", href: "https://prive-club.pl/zabiegi-dla-panow/",
     cards: [
-      ["Twarz", "Peelingi chemiczne, stymulatory tkankowe i osocze bogatopłytkowe."],
-      ["Ciało", "Lipoliza, endermologia i karboksyterapia na brzuch i sylwetkę."],
-      ["Włosy", "Strefa dla mężczyzn: strzyżenie i stylizacja oraz kuracja wzmacniająca Dr Cyj."],
+      ["Fryzjer męski", "Strzyżenie i stylizacja u naszych fryzjerów, a gdy włosy słabną, kuracja wzmacniająca Dr Cyj."],
+      ["Kosmetolog dla panów", "Peelingi chemiczne, stymulatory tkankowe i osocze bogatopłytkowe."],
+      ["Ciało i depilacja", "Lipoliza, endermologia, karboksyterapia i depilacja laserowa."],
     ],
   },
 ];
