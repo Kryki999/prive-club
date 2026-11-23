@@ -101,10 +101,21 @@ export const OPINIONS: Opinion[] = [
   { kind: "ms", p: "Booksy", big: "2 100+", line: "opinii klientek salonu na Booksy", fade: "night" },
   { who: "Anna", svc: "Laserowe zamykanie naczynek", by: "Julia", txt: "Czułam się zaopiekowana na każdym etapie, profesjonalizm i opieka, super" },
   { who: "Kasia", svc: "Tonowanie włosów", by: "Nikola", txt: "W lepsze ręce nie mogłam trafić, Pani Nikola perfekcyjnie dobrała kolor i zrobiła idealne cięcie. Jestem zachwycona!" },
-  { kind: "ms", p: "Google", big: "4,5", unit: "/ 5", line: "średnia z ponad 600 opinii w Google", fade: "orchid" },
   { who: "Emilia", svc: "Korekta brwi", by: "Anastazja", txt: "Pani Anastazja, przemiła osoba, robi cudne i bardzo naturalne brwi. Polecam gorąco i serdecznie pozdrawiam" },
   { who: "Izabela", svc: "Fala uderzeniowa Storz Medical", by: "Julia", txt: "Polecam serdecznie. Pani Julia jest cudowna. Efekty zabiegów 100%. Profesjonalizm" },
   { who: "Kamila", svc: "Strzyżenie damskie", by: "Luda", txt: "Super! Obcinam włosy u Pani Ludy już 3 raz. Wszystko jest wykonane perfekcyjnie!" },
+  { who: "Monika", svc: "Makijaż permanentny ust", by: "Anastazja", txt: "Profesjonalnie i z ogromną uwagą na moje potrzeby i oczekiwania. Polecam." },
+  { who: "Kaja", svc: "Koloryzacja balejaż", by: "Agata", txt: "Kolejna bardzo udana wizyta, przepiękny blond, świetne cięcie a to wszystko w bardzo przyjemnej atmosferze" },
+  { kind: "ms", p: "Booksy", big: "4,9", unit: "/ 5", line: "średnia ocen klientek na Booksy", fade: "sunset" },
+  { who: "Dominika", svc: "Depilacja laserowa", by: "Monika", txt: "U Pani Moniki jak zawsze super profesjonalnie, dokładnie, a przy tym miło i sympatycznie :)" },
+  { who: "Wiktoria", svc: "Stylizacja rzęs i brwi", by: "Julia", txt: "Bardzo polecam Panią Julię. Profesjonalnie wykonana usługa i bardzo miła atmosfera :)" },
+  { who: "Marianna", svc: "Koloryzacja balejaż", by: "Luda", txt: "Pani Luda jest perfekcjonistką i za każdym razem kolor wychodzi przepięknie. Serdecznie dziękuję i polecam z całego serca!" },
+  { who: "Ewa", svc: "Peeling azelainowy", by: "Monika", txt: "Zabieg dobrany do moich potrzeb, jak zawsze w miłej atmosferze" },
+  { who: "Małgorzata", svc: "Odświeżenie brwi", by: "Anastazja", txt: "To moja kolejna wizyta w PRIVE, tym razem odświeżenie brwi. Kształt i wykonanie świetne, polecam bardzo" },
+  { kind: "ms", p: "Booksy", big: "2 100+", line: "opinii klientek salonu na Booksy", fade: "night" },
+  { who: "Kasia", svc: "Endermologia LPG Alliance", by: "Julia", txt: "Polecam Panią Julię. Duża wiedza i świetny kontakt z klientem." },
+  { who: "Jolanta", svc: "Strzyżenie damskie", by: "Kasia", txt: "Jestem bardzo zadowolona z usługi fryzjerskiej. Polecam. Jestem już umówiona na następną wizytę" },
+  { who: "Alla", svc: "Zamykanie naczynek", by: "Julia", txt: "Bardzo profesjonalna oraz miła obsługa. Zabieg wykonany perfekcyjnie. Polecam" },
 ];
 
 /** Przed / po — pliki w /media/ba/{slug}-przed.jpg i -po.jpg (suwak).
