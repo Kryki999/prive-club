@@ -399,7 +399,7 @@ export function initKit(): void {
     });
     const show = () => {
       const it = list[i], n = list.length;
-      const pos = n > 1 ? `${it.cat} · ${i + 1} z ${n}` : it.cat;
+      const pos = n > 1 ? `${i + 1} z ${n}` : ""; // bez podziału na kategorie — tylko miejsce w liście
       each("[data-rp-title]", (el) => (el.textContent = it.title));
       each("[data-rp-pos]", (el) => (el.textContent = pos));
       $("[data-rp-desc]", rp).textContent = it.desc;
@@ -433,7 +433,7 @@ export function initKit(): void {
       list = set.map(item);
       i = Math.max(0, set.indexOf(el));
       rp.classList.toggle("is-single", list.length < 2);
-      listEl.innerHTML = list.length > 1 ? list.map((it, k) => `<li><button type="button" data-rp-go="${k}">${it.poster ? `<img src="${esc(it.poster)}" alt="" loading="lazy">` : "<img alt=\"\">"}<span><b>${esc(it.title)}</b><small>${esc(it.cat)}</small></span><em>Teraz</em></button></li>`).join("") : "";
+      listEl.innerHTML = list.length > 1 ? list.map((it, k) => `<li><button type="button" data-rp-go="${k}">${it.poster ? `<img src="${esc(it.poster)}" alt="" loading="lazy">` : "<img alt=\"\">"}<span><b>${esc(it.title)}</b></span><em>Teraz</em></button></li>`).join("") : "";
       lastFocus = document.activeElement;
       rp.hidden = false;
       document.documentElement.classList.add("rp-open");

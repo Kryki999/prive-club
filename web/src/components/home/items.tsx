@@ -112,35 +112,31 @@ export function OfferPanelSection({ p, idx }: { p: OfferPanel; idx: number }) {
 }
 
 /** Karta opinii (null = karta zbiorcza z Booksy) */
+/** Karta opinii (wariant B „edytorski”): cytat kursywą szeryfową + podpis; kamień milowy = karta w gradiencie z dużą liczbą */
 export function OpinionCard({ o }: { o: Opinion }) {
-  if (!o)
+  if (o.kind === "ms")
     return (
-      <article className="op op--sum">
-        <div className="op__top">
-          <span className="op__meta">Booksy · cały profil salonu</span>
-          <span className="op__stars" aria-label="Średnia 4,9 na 5">★★★★★</span>
+      <article className={`op op--ms op--${o.fade}`}>
+        <div className="op__ml">
+          <span className="op__p">{o.p}</span>
+          <span className="op__line">{o.line}</span>
         </div>
-        <p className="op__big">4,9<small> / 5</small></p>
-        <p className="op__txt">Średnia z 2 170 opinii klientek salonu w Booksy.</p>
+        <p className="op__num">{o.big}{o.unit && <small>{o.unit}</small>}</p>
       </article>
     );
   return (
     <article className={`op${o.todo ? " op--todo" : ""}`}>
-      <div className="op__top">
-        <span className="op__meta">Booksy · <span className="todo">data</span></span>
-        <span className={`tag op__tag op__tag--${o.tone}`}>{o.tag}</span>
+      <p className="op__q"><span className="op__mark" aria-hidden="true">“</span><span className="op__txt">{o.txt}</span></p>
+      <div className="op__foot">
+        <span className="op__who"><b>{o.whoTodo ? <span className="todo">{o.who}</span> : o.who}</b></span>
+        <span className="op__src">Booksy <span className="op__stars" role="img" aria-label="Ocena 5 na 5">★★★★★</span></span>
       </div>
-      <p className="op__who">
-        {o.whoTodo ? <span className="todo">{o.who}</span> : o.who}
-        <small>{o.svc} · {o.by}</small>
-      </p>
-      <p className="op__txt">„{o.txt}”</p>
     </article>
   );
 }
 
 /** Suwak przed / po */
-export function BeforeAfterItem({ slug: k, title, cat, start, split }: BeforeAfter) {
+export function BeforeAfterItem({ slug: k, title, start, split }: BeforeAfter) {
   if (split != null) return (
     <figure className="bai">
       <div className="ba ba--split" style={{ "--pos": `${split}%` } as CSSProperties}>
@@ -149,7 +145,7 @@ export function BeforeAfterItem({ slug: k, title, cat, start, split }: BeforeAft
         <span className="tag tag--solid ba__lbl ba__lbl--r">Po</span>
         <span className="ba__line"></span>
       </div>
-      <figcaption><b>{title}</b><span>{cat}</span></figcaption>
+      <figcaption><b>{title}</b></figcaption>
     </figure>
   );
   return (
@@ -165,22 +161,20 @@ export function BeforeAfterItem({ slug: k, title, cat, start, split }: BeforeAft
         <span className="ba__knob"><Icon id="split" /></span>
         <input type="range" min="0" max="100" defaultValue={start} aria-label={`Porównaj przed i po: ${title}`} />
       </div>
-      <figcaption><b>{title}</b><span>{cat}</span></figcaption>
+      <figcaption><b>{title}</b></figcaption>
     </figure>
   );
 }
 
 /** Karta realizacji wideo — klik otwiera odtwarzacz */
-export function VideoCard({ ph, title, meta, cat }: VideoItem) {
+export function VideoCard({ ph, title, cat }: VideoItem) {
   return (
     <a className="vid" href="#" data-vid="" data-title={title} data-cat={cat} data-ph={ph}>
       <div className={`ph ph--${ph}`}></div>
+      {/* ten sam przycisk ▶ co na rolkach w panelach: na środku, zawsze widoczny */}
+      <span className="play vid__play" aria-hidden="true"><Icon id="play" /></span>
       <div className="vid__body">
-        <div>
-          <p className="vid__t">{title}</p>
-          <p className="vid__m">{meta}</p>
-        </div>
-        <span className="play play--solid"><Icon id="play" /></span>
+        <p className="vid__t">{title}</p>
       </div>
       <span className="vid__hover" aria-hidden="true">Odtwórz</span>
     </a>

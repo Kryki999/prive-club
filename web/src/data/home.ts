@@ -81,15 +81,30 @@ export const PANELS: OfferPanel[] = [
   },
 ];
 
-/** Opinie — prawdziwe, z profilu Booksy (19.11.2026). null = karta zbiorcza 4,9 / 2 170. todo = do uzupełnienia. */
-export type Opinion = { who: string; svc: string; tag: string; tone: "nude" | "rose" | "lilac"; by: string; txt: string; whoTodo?: boolean; todo?: boolean } | null;
+/** Opinie w sekcji „Co mówią o nas” — karty przewijają się same; opinie przeplatane kamieniami milowymi z platform.
+    Kamień milowy (kind: "ms") pokazuje się tylko z prawdziwą liczbą — Google / Facebook / Instagram dopisz, gdy salon poda dane:
+      { kind: "ms", p: "Google", big: "4,9", unit: "/ 5", line: "średnia z 312 opinii w Google", fade: "orchid" },
+      { kind: "ms", p: "Facebook", big: "5 200", line: "obserwujących na Facebooku", fade: "lilac" },
+      { kind: "ms", p: "Instagram", big: "12 tys.", line: "obserwujących na Instagramie", fade: "night" },
+    (liczby powyżej to tylko przykład formatu) */
+export type Review = { kind?: "op"; who: string; svc: string; by: string; txt: string; whoTodo?: boolean; todo?: boolean };
+export type Milestone = { kind: "ms"; p: string; big: string; unit?: string; line: string; fade: "sunset" | "orchid" | "lilac" | "night" };
+export type Opinion = Review | Milestone;
+// Prawdziwe opinie 5★ z profilu salonu na Booksy (pobrane 23.11.2026). Treść bez zmian; usunięte tylko emoji i spacje przed kropką.
 export const OPINIONS: Opinion[] = [
-  { who: "Emilia", svc: "Koloryzacja 1 kolor", tag: "Włosy", tone: "nude", by: "stylistka Agata", txt: "Bardzo miła wizyta, wszystko przebiegło sprawnie w przyjemnej atmosferze. Kolor wyszedł dokładnie tak, jak oczekiwałam." },
-  { who: "Weronika", svc: "Stylizacja rzęs i brwi", tag: "Twarz", tone: "rose", by: "stylistka Monika", txt: "Bardzo polecam!" },
-  null,
-  { who: "Klientka Booksy", svc: "Stylizacja rzęs i brwi", tag: "Twarz", tone: "rose", by: "o stylistce Agacie", whoTodo: true, txt: "Z całego serca polecam Panią Agatę! Pełen profesjonalizm, ogromny talent i cudowne podejście do klienta." },
-  { who: "Imię", svc: "Usługa", tag: "Opinia", tone: "lilac", by: "do uzupełnienia", whoTodo: true, todo: true, txt: "Miejsce na kolejną prawdziwą opinię z Booksy: pełna treść, imię, usługa i data." },
-  { who: "Imię", svc: "Usługa", tag: "Opinia", tone: "lilac", by: "do uzupełnienia", whoTodo: true, todo: true, txt: "Miejsce na kolejną prawdziwą opinię z Booksy: pełna treść, imię, usługa i data." },
+  { who: "Emilia", svc: "Koloryzacja 1 kolor", by: "Agata", txt: "Bardzo miła wizyta, wszystko przebiegło sprawnie w przyjemnej atmosferze. Kolor wyszedł dokładnie tak, jak oczekiwałam. Polecam" },
+  { who: "Karolina", svc: "Makijaż permanentny brwi", by: "Anastazja", txt: "Brwi wyszły cudowne! Jestem bardzo zadowolona z pracy Pani Anastazji, mogę serdecznie polecić!" },
+  { kind: "ms", p: "Booksy", big: "4,9", unit: "/ 5", line: "średnia ocen klientek na Booksy", fade: "sunset" },
+  { who: "Magdalena", svc: "Depilacja laserowa", by: "Julia", txt: "Super miejsce, Pani Julia najlepsza!! Spokojnie i jasno tłumaczy, wprowadza bezpieczną atmosferę, polecam każdemu!!" },
+  { who: "Paula", svc: "Koloryzacja sombre/ombre", by: "Nikola", txt: "Jestem bardzo zadowolona z koloryzacji u Pani Nikoli. Zależało mi na naturalnych i nie za jasnych pasemkach i wyszło obłędnie. Dziękuję" },
+  { who: "Natalia", svc: "Fotoodmładzanie laserowe", by: "Anastazja", txt: "Wizyty w Prive to zawsze świetnie wykonana usługa. Wracam i będę wracać. Polecam :)" },
+  { kind: "ms", p: "Booksy", big: "2 100+", line: "opinii klientek salonu na Booksy", fade: "night" },
+  { who: "Anna", svc: "Laserowe zamykanie naczynek", by: "Julia", txt: "Czułam się zaopiekowana na każdym etapie, profesjonalizm i opieka, super" },
+  { who: "Kasia", svc: "Tonowanie włosów", by: "Nikola", txt: "W lepsze ręce nie mogłam trafić, Pani Nikola perfekcyjnie dobrała kolor i zrobiła idealne cięcie. Jestem zachwycona!" },
+  { kind: "ms", p: "Google", big: "4,5", unit: "/ 5", line: "średnia z ponad 600 opinii w Google", fade: "orchid" },
+  { who: "Emilia", svc: "Korekta brwi", by: "Anastazja", txt: "Pani Anastazja, przemiła osoba, robi cudne i bardzo naturalne brwi. Polecam gorąco i serdecznie pozdrawiam" },
+  { who: "Izabela", svc: "Fala uderzeniowa Storz Medical", by: "Julia", txt: "Polecam serdecznie. Pani Julia jest cudowna. Efekty zabiegów 100%. Profesjonalizm" },
+  { who: "Kamila", svc: "Strzyżenie damskie", by: "Luda", txt: "Super! Obcinam włosy u Pani Ludy już 3 raz. Wszystko jest wykonane perfekcyjnie!" },
 ];
 
 /** Przed / po — pliki w /media/ba/{slug}-przed.jpg i -po.jpg (suwak).
@@ -115,7 +130,7 @@ export const VIDEOS: VideoItem[] = [
     (np. obserwujący na Instagramie, lata działalności) dopisz tutaj, gdy salon je poda. */
 export const TRUST: { value: string; label: string }[] = [
   { value: "4,9", label: "średnia ocen w Booksy" },
-  { value: "2 170", label: "opinii klientek" },
+  { value: "2 100+", label: "opinii klientek" },
   { value: "3", label: "specjalizacje: włosy, twarz i ciało" },
   { value: "6 dni", label: "w tygodniu, w centrum Gdańska" },
 ];
