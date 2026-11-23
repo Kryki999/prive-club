@@ -1856,3 +1856,6 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 .op__line { font: 700 18px/1.25 var(--font-sans); max-width: 240px; }
 .op .op__who { font-size: 15px; }
 @media (max-width: 900px) { .op__line { font-size: 16px; } }
+
+/* przed/po bez suwaka: zdjęcie nie może blokować przesuwania karuzeli w bok (pan-y było potrzebne tylko suwakowi) */
+.ba--split { touch-action: auto; }

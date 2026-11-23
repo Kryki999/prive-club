@@ -150,7 +150,8 @@ export function BeforeAfterItem({ slug: k, title, start, split }: BeforeAfter) {
   );
   return (
     <figure className="bai">
-      <div className="ba">
+      {/* bez suwaka (przeciąganie przeszkadzało w przewijaniu na telefonie): stały podział w miejscu `start` */}
+      <div className="ba ba--split" style={{ "--pos": `${start}%` } as CSSProperties}>
         <Image className="media" src={`/media/ba/${k}-przed.jpg`} alt={`${title}: przed`} fill sizes="(max-width: 900px) 78vw, 30vw" />
         <div className="ba__after">
           <Image className="media" src={`/media/ba/${k}-po.jpg`} alt={`${title}: po`} fill sizes="(max-width: 900px) 78vw, 30vw" />
@@ -158,8 +159,6 @@ export function BeforeAfterItem({ slug: k, title, start, split }: BeforeAfter) {
         <span className="tag tag--glass ba__lbl ba__lbl--l">Przed</span>
         <span className="tag tag--solid ba__lbl ba__lbl--r">Po</span>
         <span className="ba__line"></span>
-        <span className="ba__knob"><Icon id="split" /></span>
-        <input type="range" min="0" max="100" defaultValue={start} aria-label={`Porównaj przed i po: ${title}`} />
       </div>
       <figcaption><b>{title}</b></figcaption>
     </figure>

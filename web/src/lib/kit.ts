@@ -179,7 +179,16 @@ export function initKit(): void {
     const pick = () => {
       const max = matchMedia("(max-width: 900px)").matches ? 1 : 2;
       if (document.documentElement.classList.contains("rp-open")) { keep = new Set(); vids.forEach(off); return; }
-      keep = new Set([...ratios].filter(([, r]) => r >= 0.35).sort((a, b) => (scene(b[0]) - scene(a[0])) || b[1] - a[1]).slice(0, max).map(([v]) => v));
+      // panele oferty leżą jeden na drugim: przyklejony panel przykryty następnym dalej „przecina” ekran w 100%,
+      // więc bez tego jego rolka zabierała miejsce rolkom z paneli 3 i 4. Przykryta rolka nie gra.
+      const covered = (v) => {
+        const pn = v.closest(".stack > .panel");
+        if (!pn) return false;
+        const hr = v.parentElement.getBoundingClientRect();
+        for (let nx = pn.nextElementSibling; nx; nx = nx.nextElementSibling) if (nx.getBoundingClientRect().top < hr.bottom - hr.height * 0.4) return true;
+        return false;
+      };
+      keep = new Set([...ratios].filter(([v, r]) => r >= 0.35 && !covered(v)).sort((a, b) => (scene(b[0]) - scene(a[0])) || b[1] - a[1]).slice(0, max).map(([v]) => v));
       vids.forEach((v) => (keep.has(v) ? on(v) : off(v)));
     };
     // obserwujemy kartę/kadr (rodzica), bo samo <video> bez pliku jest ukryte
