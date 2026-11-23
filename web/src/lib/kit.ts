@@ -679,12 +679,25 @@ export function initKit(): void {
     });
   });
 
-  /* 16b. Opinie: karty same przewijają się w oknie co ~1,6 s (górna gaśnie i rozmywa się, od dołu wjeżdża następna).
+  /* 16b. Opinie: karty same przewijają się w oknie co 2 s (górna gaśnie i rozmywa się, od dołu wjeżdża następna).
          Działa w tle, tylko gdy sekcja jest widoczna; hover zatrzymuje. Pętla bez szwu dzięki klonom. */
   const ops = $("[data-ops]")?.closest(".ops");
   if (ops) {
     const win = $("[data-ops-win]", ops), feed = $("[data-ops-feed]", ops);
     const orig = [...feed.children];
+    // Dłuższa opinia nie może skończyć się „…”: karty mają stałą wysokość, więc tekst sam zmniejsza krój, aż zmieści się w całości
+    const fitOps = () => {
+      const min = innerWidth <= 900 ? 14.5 : 16;
+      feed.querySelectorAll(".op__txt").forEach((t) => {
+        t.style.fontSize = "";
+        const box = t.parentElement;
+        let fs = parseFloat(getComputedStyle(t).fontSize);
+        while (t.scrollHeight > box.clientHeight + 1 && fs > min) { fs -= 0.5; t.style.fontSize = fs + "px"; }
+      });
+    };
+    fitOps();
+    document.fonts?.ready.then(fitOps);
+    onLayoutResize(fitOps);
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { ops.classList.add("is-in"); o.disconnect(); } }, { threshold: 0.3 }).observe(ops);
     if (!still && orig.length > 3) {
       orig.forEach((c) => { const k = c.cloneNode(true); k.setAttribute("aria-hidden", "true"); feed.appendChild(k); });
@@ -706,9 +719,9 @@ export function initKit(): void {
         if (i === orig.length) setTimeout(() => { feed.classList.add("is-jump"); i = 0; paint(); feed.offsetHeight; feed.classList.remove("is-jump"); }, 720);
       };
       paint(); onLayoutResize(paint);
-      // szybciej niż wcześniej (2,8 s): opinii jest dużo, więc ma być dynamicznie; pierwsza zmiana od razu po wjechaniu sekcji
+      // co 2 s (wcześniej 2,8 s, potem 1,6 s): dynamicznie, ale da się przeczytać; pierwsza zmiana od razu po wjechaniu sekcji
       let timer = 0;
-      const run = () => { clearInterval(timer); timer = setInterval(step, 1600); };
+      const run = () => { clearInterval(timer); timer = setInterval(step, 2000); };
       new IntersectionObserver(([e]) => { const was = vis; vis = e.isIntersecting; if (vis && !was) { setTimeout(step, 450); run(); } }, { threshold: 0.25 }).observe(win);
       win.addEventListener("mouseenter", () => (hov = true)); win.addEventListener("mouseleave", () => { hov = false; run(); });
       run();
