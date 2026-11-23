@@ -860,7 +860,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media all {
   .stack > .panel {
     position: sticky; top: var(--st, var(--frame));  /* --st z JS: panel przykleja się dopiero, gdy cały jest na ekranie */
-    min-height: calc(100svh - var(--frame) * 2);
+    min-height: calc(100svh - var(--frame) - var(--pn-bot, var(--frame)));  /* --pn-bot z JS (placePanels): dolny pasek / wolny pas */
     display: grid; align-items: center;
     /* przyciemnienie = nakładka .panel__dim (opacity); panel się nie skaluje */
   }
@@ -1793,3 +1793,6 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
   .faq__help--side { display: none; }
   .faq__help--end { display: grid; }
 }
+
+/* komputer: odstęp między panelami = wolny pas pod przyklejonym panelem (--pn-res z placePanels) */
+.offer .stack { row-gap: calc(var(--frame) + var(--pn-res, 0px)); }

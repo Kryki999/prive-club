@@ -865,7 +865,13 @@ export function initKit(): void {
     // telefon: dolny pasek (telefon + konfigurator) zasłania dół ekranu — panel przykleja się nad nim, żeby kropki pod kartami były widoczne
     const cta = document.querySelector(".mobile-cta--fixed");
     const ctaOn = cta && getComputedStyle(cta).display !== "none" && cta.offsetHeight;
-    const bot = ctaOn ? cta.offsetHeight + (parseFloat(getComputedStyle(cta).bottom) || 12) + 8 : fr;
+    // komputer: pod przyklejonym panelem zostaje wolny pas (~10% ekranu) — po zatrzymaniu panelu następny najpierw
+    // wjeżdża w ten pas, a dopiero potem nachodzi na obecny, więc łatwo „wcelować” i zobaczyć panel w całości
+    const reserve = innerWidth > 900 ? Math.round(Math.min(110, Math.max(56, innerHeight * 0.1))) : 0;
+    const bot = (ctaOn ? cta.offsetHeight + (parseFloat(getComputedStyle(cta).bottom) || 12) + 8 : fr) + reserve;
+    document.documentElement.style.setProperty("--pn-bot", bot + "px");
+    // ...i o tyle samo większy odstęp między panelami: bez niego następny panel od razu siedziałby w tym pasie
+    document.documentElement.style.setProperty("--pn-res", reserve + "px");
     // Panel ma się zatrzymać CAŁY (z tytułem). Jeśli jest wyższy niż ekran: ciaśniejsze odstępy (data-fit),
     // a jeśli to nie wystarczy — niższe karty (--card-h; na telefonie też węższe, żeby zostały pionowe).
     // Gdy karty wyszłyby za małe (bardzo niskie ekrany), zostaje stare zachowanie: panel staje, gdy jego dół dojedzie do dołu ekranu.
