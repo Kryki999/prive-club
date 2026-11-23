@@ -1,3 +1,4 @@
+import { Lead } from "@/lib/typo";
 export function BodyMapSection() {
   return (
     <>
@@ -10,13 +11,13 @@ export function BodyMapSection() {
               <h2 className="h2">Nowoczesne zabiegi, <em>dobrane do Ciebie</em></h2>
             </div>
             <div className="section-head__aside mpw__aside">
-              <p className="body">Pracujemy na nowoczesnym sprzęcie i sprawdzonych metodach, a każdą decyzję opieramy na aktualnej wiedzy z kosmetologii i dermatologii.</p>
+              <Lead text="Nowoczesny sprzęt i sprawdzone metody. Każdą decyzję opieramy na aktualnej wiedzy z kosmetologii i dermatologii." />
               <div className="mpw__mission">
                 <p className="mpw__mk">Co to dla Ciebie znaczy:</p>
                 <ul className="mpw__list">
                   <li><span className="mpw__ic"><svg><use href="#i-check" /></svg></span>Plan zabiegów ułożony pod Twoją skórę i cel</li>
                   <li><span className="mpw__ic"><svg><use href="#i-check" /></svg></span>Skupienie na efekcie, który naprawdę widać</li>
-                  <li><span className="mpw__ic"><svg><use href="#i-check" /></svg></span>Porady, jak dbać o siebie także między wizytami</li>
+                  <li><span className="mpw__ic"><svg><use href="#i-check" /></svg></span>Porady, jak dbać o siebie także między&nbsp;wizytami</li>
                 </ul>
               </div>
             </div>

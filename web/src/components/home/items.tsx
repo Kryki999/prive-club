@@ -2,6 +2,7 @@
 import type { BeforeAfter, OfferPanel, Opinion, ReelItem, VideoItem, World, Ph } from "@/data/home";
 import { HANDLE } from "@/data/home";
 import Image from "next/image";
+import { Lead } from "@/lib/typo";
 import type { CSSProperties } from "react";
 import { Rich } from "../Rich";
 
@@ -80,7 +81,7 @@ export function OfferPanelSection({ p, idx }: { p: OfferPanel; idx: number }) {
             <h2 className="h2 panel__h"><Rich text={p.h} /></h2>
           </div>
           <div className="panel__aside">
-            <p className="lead">{p.lead}</p>
+            <Lead text={p.lead} />
             <a className={`btn ${dark ? "btn-light" : "btn-dark"} btn-sm panel__cta`} href={p.href ?? "#"}>
               {btn} <span className="btn__ic"><Icon id="arrow" /></span>
             </a>

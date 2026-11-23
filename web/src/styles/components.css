@@ -1859,3 +1859,49 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 
 /* przed/po bez suwaka: zdjęcie nie może blokować przesuwania karuzeli w bok (pan-y było potrzebne tylko suwakowi) */
 .ba--split { touch-action: auto; }
+
+/* ───────── Podtytuły sekcji: jeden styl jak w FAQ — większy krój, krótka myśl, równy łamany tekst ───────── */
+.panel__aside .lead,
+.section-head__aside .lead { font: var(--t-lead); color: var(--ink-2); max-width: 38ch; text-wrap: pretty; }
+.visit__p { font: 400 clamp(16px, 1.25vw, 18px)/1.55 var(--font-sans); max-width: 30ch; text-wrap: pretty; }
+.lead__k { display: block; font-weight: 500; color: var(--ink); }
+
+/* ───────── Wizyta: podtytuł, dowody przy krokach, pasek marek ───────── */
+.visit__head { display: grid; justify-items: center; gap: clamp(14px, 1.6vw, 20px); text-align: center; }
+.visit__lead { max-width: 62ch; }
+.visit__body { max-width: 34ch; gap: 10px; }
+.visit__p { max-width: 34ch; }
+.visit__proof { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.visit__proof li { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px 7px 9px; border-radius: 999px; background: var(--paper, #fff); border: 1px solid var(--line); font: 600 13px/1 var(--font-sans); color: var(--ink); white-space: nowrap; }
+.visit__pi { flex: none; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: var(--tint-ink); color: #fff; }
+.visit__pi svg { width: 11px; height: 11px; }
+.visit__gear { display: grid; justify-items: center; gap: 14px; padding-top: clamp(20px, 2.4vw, 32px); border-top: 1px solid var(--line); }
+.visit__gear-k { margin: 0; font: 600 12px/1 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.visit__gear-l { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px clamp(18px, 2.4vw, 34px); }
+.visit__gear-l li { font: 700 clamp(15px, 1.3vw, 18px)/1.2 var(--font-sans); letter-spacing: -.01em; color: var(--ink); opacity: .78; }
+@media (max-width: 900px) {
+  .visit__head { justify-items: start; text-align: left; }
+  .visit__gear { justify-items: start; }
+  .visit__gear-l { justify-content: flex-start; gap: 8px 18px; }
+}
+
+/* ───────── Pasek sprzętu: zaokrąglona pigułka w śliwce, nazwy przewijają się same (bez blokowania scrolla) ───────── */
+.visit__gear { border-top: 0; padding-top: 0; }
+.gearbar {
+  width: min(78%, 1100px); position: relative; overflow: hidden; border-radius: 999px;
+  background: linear-gradient(100deg, #5c1849 0%, #751F5E 45%, #A3176F 100%); color: #fff;
+  box-shadow: 0 18px 40px -24px rgba(117, 31, 94, .55);
+  padding-inline: clamp(14px, 2vw, 26px);
+}
+.gearbar__vp { overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); }
+.gearbar__track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.gearbar:hover .gearbar__track { animation-play-state: paused; }
+.gearbar__set { list-style: none; margin: 0; padding: 0; display: flex; flex: none; }
+.gearbar__set li { display: flex; align-items: baseline; gap: 10px; padding: clamp(16px, 1.6vw, 22px) clamp(22px, 2.4vw, 34px); white-space: nowrap; position: relative; }
+.gearbar__set li::after { content: ""; position: absolute; right: 0; top: 50%; width: 5px; height: 5px; margin-top: -2px; border-radius: 50%; background: rgba(255,255,255,.45); }
+.gearbar__set b { font: 700 clamp(16px, 1.35vw, 19px)/1 var(--font-sans); letter-spacing: -.01em; }
+.gearbar__set span { font: 400 clamp(13px, 1vw, 15px)/1 var(--font-sans); color: rgba(255,255,255,.72); }
+@media (max-width: 900px) { .gearbar { width: 100%; } .gearbar__track { animation-duration: 30s; } }
+@media (prefers-reduced-motion: reduce) { .gearbar__track { animation: none; } .gearbar__vp { overflow-x: auto; } }

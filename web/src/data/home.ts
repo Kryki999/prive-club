@@ -41,7 +41,7 @@ export type OfferPanel = {
 export const PANELS: OfferPanel[] = [
   {
     id: "wlosy", tone: "nude", n: "01", cat: "Włosy", h: "Fryzjerstwo i pielęgnacja *włosów*",
-    lead: "Strzyżenie i koloryzacja w rękach doświadczonych stylistek oraz zabiegi, które odbudowują włosy od środka.",
+    lead: "Strzyżenie, koloryzacja i odbudowa włosów. Efekt, który dobrze wygląda nie tylko w dniu wizyty.",
     ph: "hair", reel: "Koloryzacja i stylizacja",
     cards: [
       ["Fryzjer", "Strzyżenie i modelowanie, koloryzacja, polerowanie końcówek, trwała ondulacja."],
@@ -51,7 +51,7 @@ export const PANELS: OfferPanel[] = [
   },
   {
     id: "twarz", tone: "rose", n: "02", cat: "Twarz", h: "Zabiegi dobrane do *skóry*",
-    lead: "Kosmetologia pielęgnacyjna i estetyczna, peelingi, laser i makijaż permanentny. Plan zabiegów powstaje po diagnozie skóry.",
+    lead: "Kosmetologia, peelingi, laser i makijaż permanentny. Każdy plan zaczynamy od diagnozy skóry.",
     ph: "skin", reel: "Diagnoza skóry",
     cards: [
       ["Kosmetologia", "Oczyszczanie, Geneo, masaż Kobido; mezoterapia, stymulatory tkankowe, osocze, RF mikroigłowa."],
@@ -61,7 +61,7 @@ export const PANELS: OfferPanel[] = [
   },
   {
     id: "cialo", tone: "lilac", n: "03", cat: "Ciało", h: "Modelowanie i pielęgnacja *ciała*",
-    lead: "Technologie na cellulit, ujędrnienie i sylwetkę oraz depilacja. Serię zabiegów układamy pod Twój cel.",
+    lead: "Cellulit, jędrność, sylwetka i depilacja. Serię zabiegów układamy pod Twój cel.",
     ph: "plum", reel: "Fala uderzeniowa",
     cards: [
       ["Modelowanie sylwetki", "Endermologia LPG Alliance, Cavi Lipo DEX, fala uderzeniowa BTL X-Wave i Storz Medical."],
@@ -71,7 +71,7 @@ export const PANELS: OfferPanel[] = [
   },
   {
     id: "panowie", tone: "dark", n: "", cat: "Dla panów", h: "Strefa dla *panów*",
-    lead: "Włosy, twarz i ciało w wersji dla mężczyzn. Krótkie wizyty, konkretne efekty, ten sam standard co dla naszych klientek.",
+    lead: "Strzyżenie, pielęgnacja twarzy i ciała. Krótkie wizyty, konkretne efekty.",
     ph: "studio", reel: "Strefa dla mężczyzn", btn: "Oferta dla panów", href: "https://prive-club.pl/zabiegi-dla-panow/",
     cards: [
       ["Fryzjer męski", "Strzyżenie i stylizacja u naszych fryzjerów, a gdy włosy słabną, kuracja wzmacniająca Dr Cyj."],
@@ -147,10 +147,22 @@ export const TRUST: { value: string; label: string }[] = [
 ];
 
 /** „Jak wygląda wizyta” — sekcja między rolkami a sceną oferty (zamiast paska liczb TRUST, który można przywrócić). */
-export const VISIT_STEPS: { title: string; text: string }[] = [
-  { title: "Konsultacja i diagnoza", text: "Rozmawiamy o tym, czego potrzebujesz, i sprawdzamy stan skóry lub włosów." },
-  { title: "Plan dobrany do Ciebie", text: "Proponujemy zabieg albo serię zabiegów i mówimy, czego się spodziewać." },
-  { title: "Zabieg i opieka po", text: "Wykonujemy zabieg i podpowiadamy, jak dbać o efekt w domu." },
+export const VISIT_LEAD = "Za efektem stoi diagnoza, wiedza i sprzęt. Pracujemy na urządzeniach wiodących marek i niczego nie zgadujemy.";
+export const VISIT_STEPS: { title: string; text: string; proof: string[] }[] = [
+  { title: "Konsultacja i diagnoza", text: "Zanim coś zaproponujemy, sprawdzamy. Skórę badamy analizatorem DermoDetector AI Pro, który widzi więcej niż oko.", proof: ["Analiza skóry AI", "Rozmowa ze specjalistką"] },
+  { title: "Plan dobrany do Ciebie", text: "Plan układa specjalistka od Twojego problemu. Wybiera spośród kilkunastu technologii i mówi wprost, czego się spodziewać.", proof: ["Kilkanaście technologii", "Plan krok po kroku"] },
+  { title: "Zabieg i opieka po", text: "Zabieg wykonujemy na sprzęcie marek takich jak BTL, Storz Medical czy LPG. Potem dostajesz wskazówki, jak utrzymać efekt.", proof: ["Sprzęt wiodących marek", "Opieka po zabiegu"] },
+];
+/** Pasek „Na czym pracujemy” pod krokami — nazwy urządzeń z obecnej strony salonu (prive-club.pl). */
+export const VISIT_GEAR: [name: string, what: string][] = [
+  ["DermoDetector AI Pro", "analiza skóry"],
+  ["BTL X-Wave", "cellulit i jędrność"],
+  ["Storz Medical", "fala uderzeniowa"],
+  ["LPG Alliance", "endermologia"],
+  ["E-Light IPL+RF", "przebarwienia"],
+  ["SHR Epil Motion", "depilacja laserowa"],
+  ["Dermapen 4.0", "mikronakłuwanie"],
+  ["Geneo", "dotlenienie skóry"],
 ];
 
 /** FAQ przed sekcją rezerwacji. todo: true = odpowiedź do potwierdzenia z salonem (ceny, czasy, płatności).
