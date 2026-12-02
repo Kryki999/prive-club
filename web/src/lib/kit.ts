@@ -177,7 +177,7 @@ export function initKit(): void {
       v._off = setTimeout(() => { if (!keep.has(v)) { v.removeAttribute("src"); v.load(); } }, 600); // po wygaszeniu
     };
     const pick = () => {
-      const max = matchMedia("(max-width: 900px)").matches ? 1 : 2;
+      const max = matchMedia("(max-width: 900px)").matches ? 2 : 3; // v0.3: na komputerze grają 3 widoczne rolki, na telefonie 2
       if (document.documentElement.classList.contains("rp-open")) { keep = new Set(); vids.forEach(off); return; }
       // panele oferty leżą jeden na drugim: przyklejony panel przykryty następnym dalej „przecina” ekran w 100%,
       // więc bez tego jego rolka zabierała miejsce rolkom z paneli 3 i 4. Przykryta rolka nie gra.
@@ -312,7 +312,7 @@ export function initKit(): void {
     fly.addEventListener("pointerup", end); fly.addEventListener("pointercancel", end);
     // Ruch paska robi animacja przeglądarki (Web Animations) — kompozytor karty graficznej przesuwa pasek płynnie
     // także przy 120 Hz i gdy główny wątek jest zajęty. JS wtrąca się tylko przy hoverze (płynne hamowanie) i przeciąganiu.
-    const base = () => (innerWidth < 900 ? 28 : 42); // px/s — stała prędkość
+    const base = () => (innerWidth < 900 ? 34 : 50); // px/s — stała prędkość (v0.3: +20%, salon prosił o szybsze rolki)
     let anim = null, rate = 1, ramp = 0;
     let builtW = 0, builtB = 0;
     const build = () => {
@@ -463,7 +463,7 @@ export function initKit(): void {
       repickAuto();
       lastFocus?.focus?.({ preventScroll: true });
       // po „Wstecz” przeglądarka przywraca pozycję strony — przewijamy do celu chwilę później, żeby jej nie nadpisała
-      if (pending) { const to = pending; pending = null; setTimeout(() => $(to)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), 80); }
+      if (pending) { const to = pending; pending = null; if (to.startsWith("#")) setTimeout(() => $(to)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), 80); else location.href = to; }
     };
     // zamknięcie cofa wpis historii dodany przy otwarciu — dzięki temu „Wstecz” na telefonie zamyka odtwarzacz, a nie stronę
     const close = () => { if (rp.hidden) return; if (pushed) { pushed = false; history.back(); setTimeout(() => { if (!rp.hidden) teardown(); }, 400); } else teardown(); };

@@ -41,16 +41,16 @@
 .mpw .tr__g {display: none; }
 }
 .mpw .fig svg {display: block; width: 100%; height: 100%; overflow: visible; --fg-top: #fdf9fb; --fg-bot: #f0e3eb; }
-.mpw .fg-part {fill: url(#fg-fill); stroke: rgba(117,31,94,.4); stroke-width: 1.05; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.mpw .fg-hair {fill: #ead9e4; stroke: rgba(117,31,94,.32); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.mpw .fg-hairm, .mpw .fg-hairb {fill: #e4d1dd; stroke: rgba(117,31,94,.32); stroke-width: .9; vector-effect: non-scaling-stroke; }
-.mpw .fg-det {fill: none; stroke: rgba(117,31,94,.26); stroke-width: .9; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.mpw .fg-face path {fill: none; stroke: rgba(117,31,94,.55); stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.mpw .fg-part {fill: url(#fg-fill); stroke: rgba(27,18,25,.4); stroke-width: 1.05; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.mpw .fg-hair {fill: #e1e4e8; stroke: rgba(27,18,25,.32); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.mpw .fg-hairm, .mpw .fg-hairb {fill: #d9dde2; stroke: rgba(27,18,25,.32); stroke-width: .9; vector-effect: non-scaling-stroke; }
+.mpw .fg-det {fill: none; stroke: rgba(27,18,25,.26); stroke-width: .9; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.mpw .fg-face path {fill: none; stroke: rgba(27,18,25,.55); stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .mpw .fg-face {opacity: 0; transition: opacity .6s var(--ease-out) .2s; }
 .mpw .is-face .fg-face {opacity: 1; }
 .mpw .spot {position: absolute; z-index: 2; width: 0; height: 0; }
 .mpw .spot__b {position: absolute; left: 0; top: 0; width: 44px; height: 44px; transform: translate(-50%, -50%) scale(var(--inv, 1)); display: grid; place-items: center; transition: transform .9s var(--ease-out), opacity .4s; }
-.mpw .spot__b::before {content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px #fff, 0 6px 18px rgba(117,31,94,.45); transition: transform var(--dur-ui) var(--ease-out), background var(--dur-ui); }
+.mpw .spot__b::before {content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px #fff, 0 6px 18px rgba(27,18,25,.45); transition: transform var(--dur-ui) var(--ease-out), background var(--dur-ui); }
 .mpw .spot__b::after {content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--accent); animation: ring 2.4s var(--ease-out) infinite; animation-delay: var(--d, 0s); }
 @keyframes ring { 0% { transform: scale(1); opacity: .9; } 80%, 100% { transform: scale(2.8); opacity: 0; } }
 .mpw .spot__l {position: absolute; left: 34px; top: 50%; transform: translate(0, -50%); padding: 7px 12px; border-radius: var(--r-pill); background: var(--ink); color: #fff; font: 600 13px/1 var(--font-sans); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--dur-ui), transform var(--dur-ui) var(--ease-out); }
@@ -58,7 +58,7 @@
 .mpw .spot__b:hover .spot__l, .mpw .spot__b:focus-visible .spot__l {opacity: 1; transform: translate(4px, -50%); }
 .mpw .spot.is-left .spot__l {left: auto; right: 34px; }
 .mpw .spot.is-left .spot__b:hover .spot__l {transform: translate(-4px, -50%); }
-.mpw .spot.is-sel .spot__b::before {background: var(--spark); transform: scale(1.3); box-shadow: 0 0 0 5px #fff, 0 0 0 10px rgba(229,0,126,.18), 0 8px 22px rgba(229,0,126,.5); }
+.mpw .spot.is-sel .spot__b::before {background: var(--spark); transform: scale(1.3); box-shadow: 0 0 0 5px #fff, 0 0 0 10px rgba(27,18,25,.18), 0 8px 22px rgba(27,18,25,.5); }
 .mpw .spot.is-sel .spot__b::after {border-color: var(--spark); }
 .mpw .spot.is-sel .spot__l {opacity: 1; }
 .mpw .spot.is-dim .spot__b {opacity: .5; }
@@ -72,7 +72,7 @@
 .mpw .mp {position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 460px); height: clamp(680px, 86vh, 840px); border-radius: var(--r-xl); background: var(--surface); overflow: hidden; }
 .mpw .mp__stage {position: relative; overflow: hidden; touch-action: pan-y; background:
   radial-gradient(60% 50% at 50% 45%, #fff 0%, rgba(255,255,255,0) 70%),
-  linear-gradient(180deg, var(--tint-rose) 0%, #f8eef3 100%); }
+  linear-gradient(180deg, var(--tint-rose) 0%, #f3f5f7 100%); }
 .mpw .mp__cam {position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform .95s var(--ease-out); }
 .mpw .mp__cam .fig {position: absolute; inset: 0; }
 .mpw .mp__cam .fig.is-flip {animation: flip .7s var(--ease-in-out); }
@@ -82,7 +82,7 @@
 .mpw .mp__spots {transition: opacity .25s; }
 .mpw .mp__spots.is-swap {opacity: 0; }
 .mpw .mp__photo {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-.mpw .mp__ph {position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; border: 1.5px dashed rgba(117,31,94,.35); border-radius: 24px; font: var(--t-small); color: var(--ink-3); }
+.mpw .mp__ph {position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; border: 1.5px dashed rgba(27,18,25,.35); border-radius: 24px; font: var(--t-small); color: var(--ink-3); }
 .mpw .mp__ph b {display: block; font: 650 15px/1.3 var(--font-sans); color: var(--ink-2); margin-bottom: 6px; }
 .mpw .mp__top {position: absolute; z-index: 5; left: 18px; right: 18px; top: 18px; display: flex; justify-content: space-between; gap: 10px; pointer-events: none; }
 .mpw .mp__top > * {pointer-events: auto; }
@@ -190,7 +190,7 @@
 .mpw .mp.is-zoom .mp__top .seg, .mpw .mp.is-zoom .mp__chips {opacity: 0; transform: translateY(-10px); pointer-events: none; }
 .mpw .mp__grab {cursor: default; }
 }
-.mpw .mp__scroll, .mpw .mp__view {scrollbar-width: thin; scrollbar-color: rgba(117,31,94,.45) transparent; }
+.mpw .mp__scroll, .mpw .mp__view {scrollbar-width: thin; scrollbar-color: rgba(27,18,25,.45) transparent; }
 .mpw .mp__scroll:hover, .mpw .mp__view:hover {scrollbar-color: var(--accent) transparent; }
 .mpw .mp__scroll::-webkit-scrollbar, .mpw .mp__view::-webkit-scrollbar {width: 6px; }
 .mpw .mp__scroll::-webkit-scrollbar-track, .mpw .mp__view::-webkit-scrollbar-track {background: transparent; }
@@ -224,7 +224,7 @@
 .mpw .mp__face img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply;
   -webkit-mask-image: radial-gradient(70% 62% at 50% 46%, #000 62%, transparent 100%); mask-image: radial-gradient(70% 62% at 50% 46%, #000 62%, transparent 100%); }
 .mpw .mp__face .spot__b {transform: translate(-50%, -50%); }
-.mpw .mp__photo {mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 30px 40px rgba(117,31,94,.12)); }
+.mpw .mp__photo {mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 30px 40px rgba(27,18,25,.12)); }
 .mpw .mp__face img {mix-blend-mode: normal; -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 98%); mask-image: linear-gradient(180deg, #000 78%, transparent 98%); }
 @container bm (max-width: 760px) {
 .mpw .mp__view {display: flex; flex-direction: column; }
@@ -295,9 +295,9 @@ html.mpm-open, html.mpm-open body { overflow: hidden; }
 /* Telefon: mniejsze kropki, żeby nie zasłaniały sylwetki — obszar dotyku zostaje 44×44 px (niewidoczny przycisk wokół kropki) */
 @container bm (max-width: 760px) {
 .mpw .spot__b::before, .mpw .spot__b::after {width: 10px; height: 10px; }
-.mpw .spot__b::before {box-shadow: 0 0 0 2.5px #fff, 0 3px 10px rgba(117,31,94,.4); }
+.mpw .spot__b::before {box-shadow: 0 0 0 2.5px #fff, 0 3px 10px rgba(27,18,25,.4); }
 .mpw .spot__b::after {border-width: 1.5px; }
-.mpw .spot.is-sel .spot__b::before {transform: scale(1.35); box-shadow: 0 0 0 2.5px #fff, 0 0 0 6px rgba(229,0,126,.2), 0 4px 12px rgba(229,0,126,.45); }
+.mpw .spot.is-sel .spot__b::before {transform: scale(1.35); box-shadow: 0 0 0 2.5px #fff, 0 0 0 6px rgba(27,18,25,.2), 0 4px 12px rgba(27,18,25,.45); }
 .mpw .spot--f .spot__b::before, .mpw .spot--f .spot__b::after {width: 9px; height: 9px; }
 .mpw .mp__chips {gap: 5px; }
 .mpw .mp__chips .pill {height: 30px; padding: 0 10px; font-size: 12.5px; }

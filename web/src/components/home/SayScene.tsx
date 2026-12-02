@@ -1,33 +1,62 @@
 import Image from "next/image";
-import { PANELS } from "@/data/home";
 
-// Miniatury do skrótów działów (kadry z rolek; next/image zmniejsza je do ~40 px)
-const THUMB: Record<string, string> = {
-  wlosy: "/media/reels/koloryzacja-loop.jpg",
-  twarz: "/media/reels/konsultacja-loop.jpg",
-  cialo: "/media/reels/fala-loop.jpg",
-  panowie: "/media/loops/strefa-meska.jpg",
-};
+/* Oferta v6: 6 działów jak na dotychczasowej stronie salonu (jej kategorie, pogrupowane) + pasek „Zabiegi dla panów”.
+   Układ „bento”: 2 duże kafle (to, co salon chce sprzedawać najbardziej), pod nimi 4 mniejsze.
+   Kafle prowadzą na podstrony działów — na razie stare podstrony prive-club.pl, docelowo nowe. */
+type Cat = { name: string; img: string; tags: string[]; href: string; big?: boolean; pos?: string };
+const OLD = "https://prive-club.pl";
+const CATS: Cat[] = [
+  { name: "Laseroterapia", img: "/media/cards/peelingi-laser.jpg", big: true, pos: "50% 62%", href: "/laseroterapia",
+    tags: ["Depilacja laserowa", "Naczynka", "Przebarwienia", "Trądzik i trądzik różowaty", "Fotoodmładzanie"] },
+  { name: "Modelowanie sylwetki", img: "/media/cards/modelowanie.jpg", big: true, pos: "50% 55%", href: `${OLD}/modelowanie-sylwetki/`,
+    tags: ["Fala uderzeniowa", "Endermologia LPG", "Cavi Lipo", "Karboksyterapia"] },
+  { name: "Kosmetologia estetyczna", img: "/media/cards/mikroiglowa.jpg", href: `${OLD}/kosmetologia-estetyczna/`,
+    tags: ["Stymulatory", "Osocze", "Mezoterapia", "Peelingi chemiczne"] },
+  { name: "Kosmetologia pielęgnacyjna", img: "/media/cards/kosmetologia.jpg", href: `${OLD}/kosmetologia-pielegnacyjna/`,
+    tags: ["Oczyszczanie", "Oxybrazja", "Geneo", "Masaż kobido"] },
+  { name: "Makijaż permanentny", img: "/media/cards/pmu.jpg", href: `${OLD}/makijaz-permanentny/`,
+    tags: ["Brwi", "Usta"] },
+  { name: "Włosy i skóra głowy", img: "/media/cards/rekonstrukcja.jpg", href: `${OLD}/leczenie-wypadajacych-wlosow/`,
+    tags: ["Wypadanie", "Rekonstrukcja", "Keratyna", "Przedłużanie", "Fryzjer"] },
+];
+
+const MEN = { img: "/media/cards/panowie-cialo.jpg", href: `${OLD}/zabiegi-dla-panow/`, tags: ["Depilacja laserowa", "Stymulatory", "Lipoliza", "Fryzjer męski"] };
+
+const Arrow = () => <svg aria-hidden="true"><use href="#i-arrow" /></svg>;
 
 export function SayScene() {
   return (
-    <>
-      {/* ═══ WEJŚCIE DO OFERTY — jasne tło (bez wideo: oddech po rolkach), zdanie „zapala się” scrollem, pod nim skróty do działów ═══ */}
-      <section className="say say--light" data-say="">
-        {/* bez przypinania — strona przewija się normalnie, a napis zapala się powoli przez cały przejazd przez ekran */}
+    <section className="oin" id="oferta" aria-labelledby="oin-t">
+      {/* zdanie „zapala się” przy przewijaniu (kit.ts: [data-say] + [data-say-text]) — efekt spod rolek z wcześniejszej wersji */}
+      <div className="say say--light oin__say" data-say="">
         <div className="say__in">
-          <h2 className="display say__text" data-say-text="">Zadbamy o&nbsp;Twoje włosy, twarz i&nbsp;<em>ciało</em>.</h2>
-          <nav className="ochips" aria-label="Działy oferty">
-            {PANELS.map((p, i) => (
-              <a key={p.id} className="ochip" href={`#${p.id}`} data-oidx-link={p.id}>
-                {THUMB[p.id] && <span className="ochip__img"><Image src={THUMB[p.id]} alt="" fill sizes="44px" /></span>}
-                <span className="ochip__l">{p.cat}</span>
-                <span className="ochip__n" aria-hidden="true">{p.n || String(i + 1).padStart(2, "0")}</span>
-              </a>
-            ))}
-          </nav>
+          <h2 className="display say__text" id="oin-t" data-say-text="">Szeroki wybór skutecznych <em>zabiegów</em></h2>
         </div>
-      </section>
-    </>
+      </div>
+      <nav className="oin__grid" aria-label="Działy oferty">
+        {CATS.map((c) => (
+          <a key={c.name} className={`otile${c.big ? " otile--big" : ""}`} href={c.href}>
+            <span className="otile__img">
+              <Image src={c.img} alt="" fill sizes={c.big ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 760px) 50vw, 25vw"} style={c.pos ? { objectPosition: c.pos } : undefined} />
+            </span>
+            <span className="otile__body">
+              <span className="otile__name">{c.name}</span>
+              <span className="otile__tags">
+                {c.tags.map((g) => <span key={g} className="otile__tag">{g}</span>)}
+              </span>
+            </span>
+            <span className="otile__go" aria-hidden="true"><Arrow /></span>
+          </a>
+        ))}
+      </nav>
+      <a className="omen" href={MEN.href}>
+        <span className="omen__img"><Image src={MEN.img} alt="" fill sizes="96px" /></span>
+        <span className="omen__body">
+          <span className="omen__name">Zabiegi dla panów</span>
+          <span className="otile__tags omen__tags">{MEN.tags.map((g) => <span key={g} className="otile__tag">{g}</span>)}</span>
+        </span>
+        <span className="omen__go" aria-hidden="true"><Arrow /></span>
+      </a>
+    </section>
   );
 }

@@ -3,7 +3,9 @@ import { SiteRuntime } from "@/components/SiteRuntime";
 import { Nav } from "@/components/home/Nav";
 import { Hero } from "@/components/home/Hero";
 import { ReelRail } from "@/components/home/ReelRail";
-import { OfferStack } from "@/components/home/OfferStack";
+// OfferStack (nachodzące panele działów) — odłożony na później, komponent zostaje w projekcie bez zmian
+import { SayScene as Offer } from "@/components/home/SayScene";
+import { Flagship } from "@/components/home/Flagship";
 import { VisitSteps } from "@/components/home/VisitSteps";
 import { BodyMapSection } from "@/components/home/BodyMapSection";
 import { Opinions } from "@/components/home/Opinions";
@@ -24,12 +26,13 @@ export default function Home() {
       <main>
         <Hero />
         <ReelRail />
-        <OfferStack />
+        <Offer />
+        <Flagship />
         <BodyMapSection />
         <VisitSteps />
-        <Opinions />
         <BeforeAfter />
         <Videos />
+        <Opinions />
         <Expert />
         <Faq />
         <Final />

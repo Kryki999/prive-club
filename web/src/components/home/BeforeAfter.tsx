@@ -9,7 +9,7 @@ export function BeforeAfter() {
       <section className="section bas-sec" id="efekty">
         <div className="container">
           <div className="section-head reveal">
-            <div className="section-head__main"><h2 className="h2">Przed i <em>po</em></h2></div>
+            <div className="section-head__main"><h2 className="h2">Efekty <em>przed i po</em></h2></div>
             <div className="section-head__aside"><Lead text="Prawdziwe efekty z naszego salonu. Po lewej przed zabiegiem, po prawej po." /></div>
           </div>
           <div className="bas reveal">

@@ -6,7 +6,7 @@ export function Final() {
       {/* ═══ 12 · FINAŁ — wielki nagłówek + pigułka rezerwacji ═══ */}
       <section className="final" id="kontakt">
         <div className="container final__in">
-          <h2 className="display final__t reveal">Umów swoją <em>wizytę</em>.</h2>
+          <h2 className="display final__t reveal">Umów swoją <em>wizytę</em></h2>
           <p className="lead reveal">Wybierz usługę i zostaw numer. Oddzwonimy i dobierzemy termin, albo zarezerwuj od razu w Booksy.</p>
           <BookingForm />
           <p className="final__small reveal">Oddzwaniamy w godzinach pracy salonu · pon.–pt. 8–20, sob. 8–16</p>

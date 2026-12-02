@@ -59,13 +59,13 @@
 :root {
   /* Płótno */
   --bg: #ffffff;
-  --bg-2: #f6f2f4;          /* v0.2: pudrowe płótno strony — karty i panele leżą na nim jak w ploy.ai */
+  --bg-2: #f3f4f6;          /* v0.2: pudrowe płótno strony — karty i panele leżą na nim jak w ploy.ai */
   --bg-inverse: #150e13;
 
   /* Powierzchnie */
   --surface: #ffffff;
-  --surface-2: #f6f1f4;
-  --surface-3: #ede4ea;
+  --surface-2: #eff1f3;
+  --surface-3: #e2e6ea;
 
   /* Linie */
   --line: rgba(40, 14, 32, 0.1);
@@ -78,30 +78,31 @@
   --ink-inverse: #fbf7fa;
 
   /* Akcent — fiolet marki (śliwka). Jedyny mocny kolor: akcja, aktywny stan, jedno słowo w nagłówku. */
-  --accent: #751f5e;
-  --accent-hi: #8f2c74;
-  --accent-deep: #561444;
-  --accent-text: #751f5e;
+  /* v0.3: akcent = grafit. Róż/fiolet marki zostaje WYŁĄCZNIE w słowach-akcentach nagłówków (--fade-sunset*). */
+  --accent: #1b1219;
+  --accent-hi: #3a3540;
+  --accent-deep: #0c090b;
+  --accent-text: #1b1219;
   /* Fade „Sunset” (wybrany z trzech wariantów): od brzoskwini przez neonowy róż do śliwki.
      --fade-sunset — na ciemnym tle / wideo; --fade-sunset-ink — ten sam zachód, ale z ciemniejszym startem, czytelny na jasnym tle */
   --fade-sunset: linear-gradient(180deg, #FFD3B8 0%, #FF8FB8 26%, #E5007E 52%, #A3176F 74%, #751F5E 100%);
   --fade-sunset-ink: linear-gradient(180deg, #FF9A6B 0%, #FF5FA8 28%, #E5007E 54%, #A3176F 78%, #751F5E 100%);
-  --fade-btn: linear-gradient(100deg, #751F5E 0%, #A3176F 34%, #E5007E 70%, #FF5FA8 100%);
+  --fade-btn: linear-gradient(100deg, #1b1219 0%, #34303a 50%, #1b1219 100%);
   --fade-text: var(--fade-sunset-ink);
   /* „beauty & hair” pod PRIVÉ: jasna brzoskwinia jak na okładce; na jasnym tle ciemniejszy morelowy, żeby był czytelny */
   --pv-sub: #EC7C52;
-  --accent-soft: rgba(117, 31, 94, 0.08);
-  --accent-tint: #f3e8f0;   /* tło chipów aktywnych, zaznaczeń */
+  --accent-soft: rgba(27, 18, 25, 0.06);
+  --accent-tint: #e9e9ee;   /* tło chipów aktywnych, zaznaczeń */
   --on-accent: #ffffff;
 
   /* Iskra — róż marki. TYLKO punktowo: kropka „na żywo”, kursor, licznik. Nigdy tło ani przycisk. */
-  --spark: #e5007e;
+  --spark: #1b1219;
 
   /* v0.2 — Pastele paneli (z rodziny śliwki, jak kolorowe sceny w ploy.ai).
      Tylko jako tło całego panelu sekcji / aktywnej karty. Tekst na nich = --ink. */
-  --tint-nude: #f1e6dc;    /* szampan — włosy */
-  --tint-rose: #f5dbe9;    /* pudrowy róż — kosmetologia */
-  --tint-lilac: #e6dcf1;   /* lila — trychologia / akademia */
+  --tint-nude: #eceff1;    /* v0.3 chłodna szarość — włosy */
+  --tint-rose: #e8ebee;    /* v0.3 chłodna szarość — laser i sylwetka, mapa ciała */
+  --tint-lilac: #e0e5ea;   /* v0.3 chłodna szarość — kosmetologia */
   --tint-ink: #1b1219;     /* ciemna karta na pastelu */
 
   /* Feedback */
@@ -111,7 +112,7 @@
   /* Cienie */
   --shadow-card: 0 1px 2px rgba(40, 14, 32, 0.05), 0 24px 60px -34px rgba(40, 14, 32, 0.32);
   --shadow-float: 0 30px 80px -24px rgba(60, 14, 46, 0.38);
-  --shadow-accent: 0 14px 34px -14px rgba(117, 31, 94, 0.55);
+  --shadow-accent: 0 14px 34px -14px rgba(20, 18, 24, 0.45);
 
   color-scheme: light;
 }
@@ -135,14 +136,14 @@
   --ink-inverse: #1b1219;
 
   /* Na ciemnym fiolet jaśnieje — inaczej ginie */
-  --accent: #b9579f;
-  --accent-hi: #d074b8;
-  --accent-deep: #751f5e;
-  --accent-text: #e2a5d1;
+  --accent: #f1f1f4;
+  --accent-hi: #ffffff;
+  --accent-deep: #d6d6dc;
+  --accent-text: #f1f1f4;
   --fade-text: var(--fade-sunset);
   --pv-sub: #FFD3B8;
-  --accent-soft: rgba(185, 87, 159, 0.16);
-  --accent-tint: rgba(185, 87, 159, 0.2);
+  --accent-soft: rgba(255, 255, 255, 0.1);
+  --accent-tint: rgba(255, 255, 255, 0.14);
   --on-accent: #ffffff;
 
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 60px -30px rgba(0, 0, 0, 0.8);

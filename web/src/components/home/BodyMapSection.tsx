@@ -8,18 +8,10 @@ export function BodyMapSection() {
         <div className="container">
           <div className="section-head reveal">
             <div className="section-head__main">
-              <h2 className="h2">Nowoczesne zabiegi, <em>dobrane do Ciebie</em></h2>
+              <h2 className="h2">Nowoczesne zabiegi, dobrane do&nbsp;<em>Ciebie</em></h2>
             </div>
             <div className="section-head__aside mpw__aside">
-              <Lead text="Nowoczesny sprzęt i sprawdzone metody. Każdą decyzję opieramy na aktualnej wiedzy z kosmetologii i dermatologii." />
-              <div className="mpw__mission">
-                <p className="mpw__mk">Co to dla Ciebie znaczy:</p>
-                <ul className="mpw__list">
-                  <li><span className="mpw__ic"><svg><use href="#i-check" /></svg></span>Plan zabiegów ułożony pod Twoją skórę i cel</li>
-                  <li><span className="mpw__ic"><svg><use href="#i-check" /></svg></span>Skupienie na efekcie, który naprawdę widać</li>
-                  <li><span className="mpw__ic"><svg><use href="#i-check" /></svg></span>Porady, jak dbać o siebie także między&nbsp;wizytami</li>
-                </ul>
-              </div>
+              <Lead text="Nie musisz znać nazw zabiegów. Wystarczy, że wiesz, co Ci przeszkadza, a resztę dobierzemy na konsultacji." />
             </div>
           </div>
           {/* karta: różowy pasek z instrukcją przyklejony od góry do konfiguratora, całość z zaokrąglonymi rogami */}

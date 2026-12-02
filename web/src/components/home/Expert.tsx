@@ -1,17 +1,18 @@
 import Image from "next/image";
+import { DragRow } from "./DragRow";
 
-/* ═══ 09 · EKSPERTKA — ciemny panel w ramce (zostaje), w środku: nagłówek „Pasja do piękna”, Anastazja,
-   zdjęcie + rolka „O mnie”, fakty budujące jej autorytet i 4 kwadratowe karty w fade'ach.
-   Układ: duży portret po lewej, rolka „O mnie” nachodzi na jego prawy dolny róg (wybrany wariant 2).
-   Opis w pierwszej osobie (jej głosem) — do akceptacji przez Anastazję przed publikacją.
-   Fakty z permanentny-anastazja.pl (o mnie): salon od 2012 r. + wcześniejsza praca = 15+ lat w branży (do potwierdzenia z Anastazją), ponad 8 lat jako certyfikowana trenerka PMU,
-   ponad 2 000 zadowolonych klientek, salon od 2012 r. Rolka „O mnie” czeka na film od salonu (.todo). */
+/* ═══ 09 · ZESPÓŁ PRIVÉ — ciemny panel w ramce: „Pasja do piękna / Zespół Privé”, karuzela pionowych zdjęć
+   specjalistek (imię, nazwisko i tytuł na dole zdjęcia; karuzela płynie cały czas, w kółko), opis zespołu i fakty.
+   ZDJĘCIA I PODPISY TYMCZASOWE: kadry z materiałów salonu. Do zebrania od salonu: pionowe portrety całego zespołu
+   (to samo tło i światło), imię i nazwisko, tytuł (np. magister kosmetologii). Julia Płackowska — imię z filmu salonu. */
 
-const CARDS = [
-  { fade: "sunset", t: "Konsultacja z Anastazją", d: "Plan zabiegów i pielęgnacji układany osobiście przez właścicielkę salonu." },
-  { fade: "orchid", t: "Makijaż permanentny", d: "Brwi i usta wykonywane osobiście, pod marką Anastasia PMU." },
-  { fade: "lilac", t: "Metamorfozy", d: "Przemiany prowadzone od pierwszej diagnozy do efektu końcowego." },
-] as const;
+type Member = { name: string; role: string; img: string; pos?: string };
+const TEAM: Member[] = [
+  { name: "Anastazja Brusnitsena", role: "Założycielka · trenerka makijażu permanentnego", img: "/media/stills/anastazja.jpg", pos: "50% 20%" },
+  { name: "Julia Płackowska", role: "Specjalistka kosmetologii", img: "/media/team/julia.jpg" },
+  { name: "Imię i nazwisko", role: "Tytuł do uzupełnienia", img: "/media/team/specjalistka-2.jpg" },
+];
+
 
 export function Expert() {
   return (
@@ -20,45 +21,32 @@ export function Expert() {
         <div className="panel__in eks__in">
           <header className="eks__head reveal">
             <h2 className="h1 eks__t">Pasja do piękna</h2>
-            <p className="eks__name"><em>Anastazja Brusnitsena</em></p>
+            <p className="eks__name"><em>Zespół Privé</em></p>
           </header>
 
           <div className="eks__copy reveal">
-            <p className="eks__role">Założycielka Privé Beauty &amp; Hair · certyfikowana trenerka makijażu permanentnego</p>
-            <p className="lead eks__bio">„Prowadzę Privé od 2012 roku i współtworzyłam Hair Clinic Privé. Makijaż permanentny brwi i ust wykonuję osobiście, a wiedzę, którą zdobywałam u edukatorów PMU w całej Europie, przekazuję dziś kolejnym specjalistkom na szkoleniach.”</p>
+            <p className="eks__role">Kosmetologia · laseroterapia · modelowanie sylwetki · makijaż permanentny</p>
+            <p className="lead eks__bio">Każda z nas specjalizuje się w innej dziedzinie, dlatego zabieg wykonuje osoba, która zna go najlepiej. Zespół prowadzi Anastazja Brusnitsena, założycielka salonu i certyfikowana trenerka makijażu permanentnego.</p>
             <ul className="eks__facts">
-              <li><b>15+</b><span>lat w branży beauty</span></li>
-              <li><b>8+</b><span>lat jako trenerka PMU</span></li>
-              <li><b>2&nbsp;000+</b><span>zadowolonych klientek</span></li>
+              <li><b>14+</b><span>lat w branży</span></li>
+              <li><b>2012</b><span>rok otwarcia salonu</span></li>
+              <li><b>3&nbsp;000+</b><span>zadowolonych klientek</span></li>
             </ul>
           </div>
 
           <div className="eks__media reveal">
-            <figure className="eks__photo">
-              <Image src="/media/stills/anastazja.jpg" alt="Anastazja Brusnitsena, założycielka Privé Beauty & Hair" fill sizes="(max-width: 900px) 86vw, 40vw" />
-            </figure>
-            {/* rolka „O mnie” — do podmiany na film od salonu (MEDIA.reels["O mnie"]) */}
-            <a className="reel eks__reel" href="#" data-reel="200" data-title="O mnie" data-cat="Anastazja" data-ph="salon">
-              <div className="ph ph--salon"></div>
-              <span className="play"><svg><use href="#i-play" /></svg></span>
-              <div className="reel__bottom"><div><p className="reel__title">O mnie</p></div></div>
-            </a>
+            <DragRow className="team" label="Zespół Privé" flow={32} loop>
+              {TEAM.map((m) => (
+                <figure className="team__m" key={m.img}>
+                  <span className="team__img">
+                    <Image src={m.img} alt={m.name} fill sizes="(max-width: 900px) 70vw, 22vw" draggable={false} style={m.pos ? { objectPosition: m.pos } : undefined} />
+                    <figcaption className="team__cap"><b>{m.name}</b><span>{m.role}</span></figcaption>
+                  </span>
+                </figure>
+              ))}
+            </DragRow>
           </div>
 
-          <div className="eks__cards">
-            {CARDS.map((c) => (
-              <div className={`sq sq--${c.fade} reveal`} key={c.t}>
-                <p className="sq__t">{c.t}</p>
-                <p className="sq__d">{c.d}</p>
-              </div>
-            ))}
-            <a className="sq sq--night sq--cta reveal" href="https://permanentny-anastazja.pl/szkolenia-stacjonarne/" target="_blank" rel="noopener">
-              <span className="sq__k">Akademia Privé</span>
-              <p className="sq__t">Szkoli nowe pokolenie specjalistek</p>
-              <p className="sq__d">Kursy makijażu permanentnego: online i na sali szkoleniowej.</p>
-              <span className="sq__go" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span>
-            </a>
-          </div>
         </div>
       </section>
     </>

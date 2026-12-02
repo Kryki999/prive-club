@@ -11,15 +11,12 @@ export type Ph = "hair" | "skin" | "salon" | "plum" | "studio" | "neon" | "nails
 /** Rolki 9:16 w pasku pod hero: tytuł = klucz w MEDIA.reels */
 export type ReelItem = { ph: Ph; title: string; cat: string; dur: string };
 export const REELS: ReelItem[] = [
-  { ph: "hair", title: "Stylizacja włosów", cat: "Włosy", dur: "0:12" },
-  { ph: "skin", title: "Blizny", cat: "Twarz", dur: "0:46" },
-  { ph: "salon", title: "Rekonstrukcja włosów", cat: "Włosy", dur: "0:21" },
-  { ph: "neon", title: "Laser na przebarwienia", cat: "Twarz", dur: "0:32" },
-  { ph: "studio", title: "True Keratin", cat: "Włosy", dur: "0:12" },
-  { ph: "plum", title: "Fala uderzeniowa", cat: "Ciało", dur: "0:48" },
-  { ph: "hair", title: "Strzyżenie i modelowanie", cat: "Włosy", dur: "0:12" },
-  { ph: "skin", title: "Konsultacja i analiza skóry", cat: "Salon", dur: "0:42" },
-  { ph: "salon", title: "Trwała ondulacja", cat: "Włosy", dur: "0:12" },
+  { ph: "neon", title: "Laser na przebarwienia", cat: "Laseroterapia", dur: "0:32" },
+  { ph: "plum", title: "Fala uderzeniowa", cat: "Modelowanie sylwetki", dur: "0:48" },
+  { ph: "neon", title: "Laser na trądzik różowaty", cat: "Laseroterapia", dur: "0:25" },
+  { ph: "skin", title: "Trądzik i stany zapalne", cat: "Kosmetologia estetyczna", dur: "0:44" },
+  { ph: "plum", title: "Endermologia LPG", cat: "Modelowanie sylwetki", dur: "0:46" },
+  { ph: "skin", title: "Blizny", cat: "Kosmetologia estetyczna", dur: "0:46" },
 ];
 
 /** Trzy filary — karty-wejścia do oferty */
@@ -40,43 +37,43 @@ export type OfferPanel = {
 };
 export const PANELS: OfferPanel[] = [
   {
-    id: "wlosy", tone: "nude", n: "01", cat: "Włosy", h: "Fryzjerstwo i pielęgnacja *włosów*",
-    lead: "Strzyżenie, koloryzacja i odbudowa włosów. Efekt, który dobrze wygląda nie tylko w dniu wizyty.",
-    ph: "hair", reel: "Koloryzacja i stylizacja",
+    id: "technologie", tone: "rose", n: "01", cat: "Laser i sylwetka", h: "Laseroterapia i modelowanie *sylwetki*",
+    lead: "Naczynka, przebarwienia, zbędne owłosienie i cellulit. Pracujemy na oryginalnych urządzeniach E‑Light, SHR, BTL i LPG.",
+    ph: "neon", reel: "Laser na przebarwienia", btn: "Oferta laser i sylwetka",
     cards: [
-      ["Fryzjer", "Strzyżenie i modelowanie, koloryzacja, polerowanie końcówek, trwała ondulacja."],
-      ["Rekonstrukcja i keratyna", "Odbudowa włosa, rytuał SPA dla włosów i wygładzanie True Keratin."],
-      ["Przedłużanie włosów", "Długość i objętość dobrane kolorem i strukturą do Twoich włosów."],
+      ["Laser na naczynka i przebarwienia", "E-Light IPL+RF: naczynka, rumień, przebarwienia, trądzik i fotoodmładzanie."],
+      ["Depilacja laserowa", "SHR Epil Motion: szybka i komfortowa depilacja dla niej i dla niego."],
+      ["Modelowanie sylwetki", "BTL X-Wave, Storz Medical, endermologia LPG Alliance i Cavi Lipo DEX na cellulit i jędrność."],
     ],
   },
   {
-    id: "twarz", tone: "rose", n: "02", cat: "Twarz", h: "Zabiegi dobrane do *skóry*",
-    lead: "Kosmetologia, peelingi, laser i makijaż permanentny. Każdy plan zaczynamy od diagnozy skóry.",
-    ph: "skin", reel: "Diagnoza skóry",
+    id: "kosmetologia", tone: "lilac", n: "02", cat: "Kosmetologia", h: "Kosmetologia *zaawansowana*",
+    lead: "Gdy domowa pielęgnacja już nie wystarcza. Mikroigłową RF, stymulatory tkankowe i osocze dobieramy po analizie skóry.",
+    ph: "skin", reel: "Diagnoza skóry", btn: "Oferta kosmetologia",
     cards: [
-      ["Kosmetologia", "Oczyszczanie, Geneo, masaż Kobido; mezoterapia, stymulatory tkankowe, osocze, RF mikroigłowa."],
-      ["Peelingi i laser", "PCA Skin, DermaQuest, PRX-T33; laser na przebarwienia, naczynka, trądzik, fotoodmładzanie."],
+      ["Mikronakłuwanie i peelingi", "RF mikroigłowa, Dermapen 4.0 oraz peelingi PCA Skin, DermaQuest i PRX-T33."],
+      ["Stymulatory i osocze", "Stymulatory tkankowe, osocze bogatopłytkowe, mezoterapia, karboksyterapia i lipoliza."],
       ["Makijaż permanentny", "Brwi i usta wykonywane przez Anastasia PMU, z wizytą korygującą."],
     ],
   },
   {
-    id: "cialo", tone: "lilac", n: "03", cat: "Ciało", h: "Modelowanie i pielęgnacja *ciała*",
-    lead: "Cellulit, jędrność, sylwetka i depilacja. Serię zabiegów układamy pod Twój cel.",
-    ph: "plum", reel: "Fala uderzeniowa",
+    id: "panowie", tone: "dark", n: "03", cat: "Dla panów", h: "Strefa dla *panów*",
+    lead: "Depilacja laserowa, skóra twarzy i sylwetka. Krótkie wizyty i jasny plan, bez zbędnych rytuałów.",
+    ph: "studio", reel: "Strefa dla mężczyzn", btn: "Oferta dla panów", href: "https://prive-club.pl/zabiegi-dla-panow/",
     cards: [
-      ["Modelowanie sylwetki", "Endermologia LPG Alliance, Cavi Lipo DEX, fala uderzeniowa BTL X-Wave i Storz Medical."],
-      ["Karboksyterapia i lipoliza", "Na cellulit i miejscową tkankę tłuszczową, w serii dobranej do celu."],
-      ["Depilacja", "Depilacja laserowa i woskiem, dla niej i dla niego."],
+      ["Ciało i depilacja", "Depilacja laserowa, lipoliza, endermologia i karboksyterapia."],
+      ["Kosmetolog dla panów", "Peelingi chemiczne, stymulatory tkankowe i osocze bogatopłytkowe."],
+      ["Fryzjer męski", "Strzyżenie i stylizacja, a gdy włosy słabną, kuracja wzmacniająca Dr Cyj."],
     ],
   },
   {
-    id: "panowie", tone: "dark", n: "", cat: "Dla panów", h: "Strefa dla *panów*",
-    lead: "Strzyżenie, pielęgnacja twarzy i ciała. Krótkie wizyty, konkretne efekty.",
-    ph: "studio", reel: "Strefa dla mężczyzn", btn: "Oferta dla panów", href: "https://prive-club.pl/zabiegi-dla-panow/",
+    id: "wlosy", tone: "nude", n: "04", cat: "Włosy", h: "Włosy i skóra *głowy*",
+    lead: "Najpierw skóra głowy, potem fryzura. Kuracje na wypadanie, odbudowa włosa, strzyżenie i koloryzacja.",
+    ph: "hair", reel: "Koloryzacja i stylizacja", btn: "Oferta włosy",
     cards: [
-      ["Fryzjer męski", "Strzyżenie i stylizacja u naszych fryzjerów, a gdy włosy słabną, kuracja wzmacniająca Dr Cyj."],
-      ["Kosmetolog dla panów", "Peelingi chemiczne, stymulatory tkankowe i osocze bogatopłytkowe."],
-      ["Ciało i depilacja", "Lipoliza, endermologia, karboksyterapia i depilacja laserowa."],
+      ["Skóra głowy i wypadanie włosów", "Mezoterapia skóry głowy i kuracja wzmacniająca Dr Cyj z lampą LED."],
+      ["Rekonstrukcja i keratyna", "Odbudowa włosa, rytuał SPA dla włosów i wygładzanie True Keratin."],
+      ["Fryzjer", "Strzyżenie, koloryzacja, modelowanie i przedłużanie włosów."],
     ],
   },
 ];
@@ -124,9 +121,9 @@ export const OPINIONS: Opinion[] = [
     mocniejsze „przed” (np. naczynka) zostają na podstronach zabiegów. */
 export type BeforeAfter = { slug: string; title: string; cat: string; start: number; split?: number };
 export const BEFORE_AFTER: BeforeAfter[] = [
-  { slug: "keratyna", title: "Prostowanie keratynowe", cat: "Włosy", start: 50, split: 53 },
-  { slug: "karboksyterapia", title: "Karboksyterapia twarzy", cat: "Twarz", start: 50, split: 50 },
-  { slug: "sylwetka", title: "Modelowanie sylwetki", cat: "Ciało", start: 50, split: 50 },
+  { slug: "przebarwienia", title: "Laserowe usuwanie przebarwień", cat: "Laseroterapia", start: 50, split: 50 },
+  { slug: "fibryna", title: "Fibryna bogatopłytkowa", cat: "Kosmetologia estetyczna", start: 50, split: 50 },
+  { slug: "karboksyterapia-twarz", title: "Karboksyterapia twarzy", cat: "Kosmetologia estetyczna", start: 50, split: 50 },
 ];
 
 /** Realizacje wideo — tytuł = klucz w MEDIA.reels */
@@ -142,20 +139,20 @@ export const VIDEOS: VideoItem[] = [
 export const TRUST: { value: string; label: string }[] = [
   { value: "4,9", label: "średnia ocen w Booksy" },
   { value: "2 100+", label: "opinii klientek" },
-  { value: "3", label: "specjalizacje: włosy, twarz i ciało" },
+  { value: "4", label: "specjalizacje: laser, kosmetologia, panowie i włosy" },
   { value: "6 dni", label: "w tygodniu, w centrum Gdańska" },
 ];
 
 /** „Jak wygląda wizyta” — sekcja między rolkami a sceną oferty (zamiast paska liczb TRUST, który można przywrócić). */
-export const VISIT_LEAD = "Za efektem stoi diagnoza, wiedza i sprzęt. Pracujemy na urządzeniach wiodących marek i niczego nie zgadujemy.";
-export const VISIT_STEPS: { title: string; text: string; proof: string[] }[] = [
-  { title: "Konsultacja i diagnoza", text: "Zanim coś zaproponujemy, sprawdzamy. Skórę badamy analizatorem DermoDetector AI Pro, który widzi więcej niż oko.", proof: ["Analiza skóry AI", "Rozmowa ze specjalistką"] },
-  { title: "Plan dobrany do Ciebie", text: "Plan układa specjalistka od Twojego problemu. Wybiera spośród kilkunastu technologii i mówi wprost, czego się spodziewać.", proof: ["Kilkanaście technologii", "Plan krok po kroku"] },
-  { title: "Zabieg i opieka po", text: "Zabieg wykonujemy na sprzęcie marek takich jak BTL, Storz Medical czy LPG. Potem dostajesz wskazówki, jak utrzymać efekt.", proof: ["Sprzęt wiodących marek", "Opieka po zabiegu"] },
+export const VISIT_LEAD = "Nie dobieramy zabiegów na oko. Plan powstaje dopiero wtedy, gdy wiemy, z czym pracujemy.";
+export const VISIT_STEPS: { title: string; text: string; proof: string[]; img: string }[] = [
+  { title: "Badanie skóry", img: "/media/diag/analiza.jpg", text: "Zaczynamy od analizy na DermoDetector AI Pro. Urządzenie pokazuje stan skóry i zmiany, których nie widać w lustrze, a wynik omawiamy z Tobą przy ekranie.", proof: ["Analiza skóry AI", "Wynik omawiany na miejscu"] },
+  { title: "Plan zabiegów", img: "/media/diag/konsultacja.jpg", text: "Na konsultacji specjalistka dobiera technologię, liczbę zabiegów i odstępy między nimi. Od początku wiesz, jakiego efektu się spodziewać.", proof: ["Konsultacja ze specjalistką", "Plan krok po kroku"] },
+  { title: "Zabieg i opieka po nim", img: "/media/diag/zabieg.jpg", text: "Pracujemy na oryginalnym sprzęcie, m.in. BTL, Storz Medical i LPG. Wychodzisz z zaleceniami, jak utrzymać efekt do kolejnej wizyty.", proof: ["Sprzęt renomowanych marek", "Zalecenia pozabiegowe"] },
 ];
 /** Pasek „Na czym pracujemy” pod krokami — nazwy urządzeń z obecnej strony salonu (prive-club.pl). */
 /** Plakietki pod paskiem sprzętu. „Serwisowane u producenta” dopisać dopiero po potwierdzeniu przez salon. */
-export const VISIT_GEAR_BADGES = ["300 m² salonu w centrum Gdańska", "Fryzjerstwo, kosmetologia i modelowanie sylwetki pod jednym dachem"];
+export const VISIT_GEAR_BADGES = ["300 m² salonu w centrum Gdańska", "Kosmetologia, laseroterapia i modelowanie sylwetki pod jednym dachem"];
 export const VISIT_GEAR: [name: string, what: string][] = [
   ["DermoDetector AI Pro", "analiza skóry"],
   ["BTL X-Wave", "cellulit i jędrność"],
@@ -189,10 +186,41 @@ export const REEL_INFO: Record<string, { desc?: string; poster?: string }> = {
 };
 /** Drugi przycisk w odtwarzaczu: kategoria rolki → panel oferty na stronie */
 export const REEL_OFFER: Record<string, { label: string; href: string }> = {
+  // działy ze starej strony salonu (kafle oferty) — docelowo nowe podstrony
+  "Laseroterapia": { label: "Laseroterapia", href: "/laseroterapia" },
+  "Modelowanie sylwetki": { label: "Modelowanie sylwetki", href: "https://prive-club.pl/modelowanie-sylwetki/" },
+  "Kosmetologia estetyczna": { label: "Kosmetologia estetyczna", href: "https://prive-club.pl/kosmetologia-estetyczna/" },
   "Włosy": { label: "Oferta włosy", href: "#wlosy" },
-  "Twarz": { label: "Oferta twarz", href: "#twarz" },
-  "Twarz i ciało": { label: "Oferta twarz", href: "#twarz" },
-  "Ciało": { label: "Oferta ciało", href: "#cialo" },
+  "Twarz": { label: "Oferta kosmetologia", href: "#kosmetologia" },
+  "Kosmetologia": { label: "Oferta kosmetologia", href: "#kosmetologia" },
+  "Laser i sylwetka": { label: "Oferta laser i sylwetka", href: "#technologie" },
+  "Twarz i ciało": { label: "Oferta kosmetologia", href: "#kosmetologia" },
+  "Ciało": { label: "Oferta laser i sylwetka", href: "#technologie" },
   "Dla panów": { label: "Oferta dla panów", href: "#panowie" },
   "Salon": { label: "Zobacz ofertę", href: "#oferta" },
 };
+
+/** Zabiegi flagowe — jeden panel z karuzelą pod kafelkami oferty. Konkretne zabiegi (nazwy jak w gabinecie),
+    nie działy. Kolejność = to, co salon chce sprzedawać najbardziej. Wybór i opisy do potwierdzenia przez salon.
+    href: na razie podstrona działu na starej stronie; docelowo podstrona zabiegu. */
+export type Flagship = { name: string; cat: string; for: string; img: string; href: string };
+const OLD = "https://prive-club.pl";
+export const FLAGSHIP: Flagship[] = [
+  { name: "Laserowe zamykanie naczynek", cat: "Laseroterapia", for: "Naczynka, rumień i trądzik różowaty", img: "/media/cards/peelingi-laser.jpg", href: "/laseroterapia/zamykanie-naczynek" },
+  { name: "Depilacja laserowa SHR", cat: "Laseroterapia", for: "Trwała redukcja owłosienia, także dla panów", img: "/media/cards/depilacja.jpg", href: `${OLD}/laseroterapia/` },
+  { name: "Radiofrekwencja mikroigłowa", cat: "Kosmetologia estetyczna", for: "Blizny, rozszerzone pory i utrata jędrności", img: "/media/cards/mikroiglowa.jpg", href: `${OLD}/kosmetologia-estetyczna/` },
+  { name: "Stymulatory tkankowe", cat: "Kosmetologia estetyczna", for: "Jędrność, gęstość i nawilżenie skóry", img: "/media/cards/stymulatory.jpg", href: `${OLD}/kosmetologia-estetyczna/` },
+  { name: "Fala uderzeniowa BTL X-Wave", cat: "Modelowanie sylwetki", for: "Cellulit i wiotkość skóry", img: "/media/cards/modelowanie.jpg", href: `${OLD}/modelowanie-sylwetki/` },
+  { name: "Endermologia LPG Alliance", cat: "Modelowanie sylwetki", for: "Cellulit, obrzęki i modelowanie sylwetki", img: "/media/stills/vid-endermologia.jpg", href: `${OLD}/modelowanie-sylwetki/` },
+  { name: "Karboksyterapia", cat: "Kosmetologia estetyczna", for: "Cienie pod oczami, rozstępy i cellulit", img: "/media/cards/karboksyterapia.jpg", href: `${OLD}/kosmetologia-estetyczna/` },
+  { name: "Kuracja Dr Cyj", cat: "Włosy", for: "Wypadanie i osłabienie włosów", img: "/media/cards/skora-glowy.jpg", href: `${OLD}/leczenie-wypadajacych-wlosow/` },
+];
+
+/** Diagnostyka — pierwszy z dwóch paneli pod ofertą. DO POTWIERDZENIA przez salon: czy kontrola efektów na analizatorze
+    jest standardem i czy dochodzą inne badania (np. skóry głowy). href: na razie podstrona kosmetologii pielęgnacyjnej
+    (tam DermoDetector na starej stronie); docelowo podstrona diagnostyki. */
+export const DIAG: { name: string; for: string; img: string; href: string }[] = [
+  { name: "Analiza skóry DermoDetector AI Pro", for: "Mapa przebarwień, naczynek, porów i nawilżenia. Pokazuje zmiany, których nie widać w lustrze.", img: "/media/diag/analiza-skory.jpg", href: `${OLD}/kosmetologia-pielegnacyjna/` },
+  { name: "Konsultacja kosmetologiczna", for: "Wywiad, ocena skóry i plan zabiegów dopasowany do Ciebie, z liczbą wizyt i odstępami.", img: "/media/diag/konsultacja.jpg", href: "#kontakt" },
+  { name: "Kontrola efektów", for: "Porównanie wyników z analizatora przed serią zabiegów i po niej. Efekt widać w liczbach.", img: "/media/diag/kontrola.jpg", href: "#kontakt" },
+];

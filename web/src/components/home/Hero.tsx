@@ -14,11 +14,11 @@ export function Hero() {
           </div>
           <div className="hx__in" data-hero-in="">
             <h1 className="display hx__title">
-              <span className="ln"><span>Piękno bez pośpiechu,</span></span>
-              <span className="ln"><span>w&nbsp;samym sercu</span></span>
-              <span className="ln"><span><em>Gdańska</em>.</span></span>
+              <span className="ln"><span>Piękno oparte</span></span>
+              <span className="ln"><span>na&nbsp;wiedzy</span></span>
+              <span className="ln"><span><em>specjalistów</em></span></span>
             </h1>
-            <p className="hx__lead">Fryzjerstwo, kosmetologia i&nbsp;modelowanie sylwetki w&nbsp;przestronnym salonie.<span className="hx__lead-more"> Każdą wizytę zaczynamy od rozmowy i&nbsp;konsultacji.</span></p>
+            <p className="hx__lead">Laseroterapia, kosmetologia i&nbsp;modelowanie sylwetki w&nbsp;centrum Gdańska.<span className="hx__lead-more"> Zabiegi dobieramy po badaniu skóry, nie z&nbsp;cennika.</span></p>
             <div className="hx__ctas">
               <a className="btn btn-book" href="#kontakt">Umów wizytę <span className="btn__ic"><svg><use href="#i-cal" /></svg></span></a>
               {/* film o salonie z lektorem — otwiera się w pionowym odtwarzaczu; wideo w tle gra cały czas */}

@@ -5,9 +5,9 @@ import "@/styles/bodymap.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Privé Beauty & Hair | Salon w Gdańsku",
+  title: "Privé Beauty & Hair | Zaawansowana kosmetologia w Gdańsku",
   description:
-    "Fryzjerstwo, kosmetologia i modelowanie sylwetki w przestronnym salonie w centrum Gdańska. Każdą wizytę prowadzi doświadczona specjalistka.",
+    "Laseroterapia, kosmetologia zaawansowana i modelowanie sylwetki w centrum Gdańska. Zabiegi dobieramy po diagnozie skóry.",
 };
 
 export const viewport: Viewport = {
