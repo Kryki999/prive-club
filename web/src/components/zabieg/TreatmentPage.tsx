@@ -8,6 +8,12 @@ import { TpCarousel } from "./TpCarousel";
    czy to dla mnie → jak to działa → jak wygląda cały proces → na co pomaga → efekty → na czym → bezpieczeństwo
    → cena i kto wykonuje → pytania → podobne zabiegi → rezerwacja. Treść: src/data/zabiegi.ts. */
 
+const TEAM_PH = [
+  { img: "/media/team/julia.jpg", pos: "50% 20%" },
+  { img: "/media/stills/anastazja.jpg", pos: "50% 20%" },
+  { img: "/media/team/specjalistka-2.jpg", pos: "50% 20%" },
+];
+
 const Arrow = () => <svg aria-hidden="true"><use href="#i-arrow" /></svg>;
 
 export function TreatmentPage({ t }: { t: Treatment }) {
@@ -65,13 +71,32 @@ export function TreatmentPage({ t }: { t: Treatment }) {
               </div>
             ))}
           </TpCarousel>
-          <p className="tp-axis__k">Seria zabiegów</p>
-          <ol className="tp-axis">
-            {Array.from({ length: t.series.sessions }, (_, i) => (
-              <li key={i}><span className="tp-axis__dot">{i + 1}</span><span className="tp-axis__t">{i === 0 ? "Pierwszy zabieg" : t.series.every}</span></li>
-            ))}
-            <li className="tp-axis__end"><span className="tp-axis__dot"><svg><use href="#i-check" /></svg></span><span className="tp-axis__t">Pełny efekt</span></li>
-          </ol>
+          {/* seria: każdy krok = odstęp + co się dzieje ze skórą + próbka skóry, na której naczynka bledną */}
+          <div className="tp-ser">
+            <div className="tp-ser__top">
+              <h3 className="tp-ser__t">{t.series.title}</h3>
+              <ul className="tp-ser__packs">{t.series.packs.map(([k, v]) => <li key={k}>{k} <b>{v}</b></li>)}</ul>
+            </div>
+            <ol className="tp-ser__steps">
+              {t.series.steps.map((st, i) => (
+                <li key={st.k} className={i === t.series.steps.length - 1 ? "is-end" : undefined}>
+                  <svg className="tp-ser__skin" viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <rect width="120" height="80" rx="14" fill="#f3d5c6" />
+                    <rect width="120" height="80" rx="14" fill="#e9a99a" opacity={st.lvl * .55} />
+                    <g fill="none" stroke="#c42b42" strokeLinecap="round" opacity={st.lvl}>
+                      <path d="M8 26 C 30 16, 44 36, 64 26 S 96 18, 112 30" strokeWidth="2.4" />
+                      <path d="M40 30 C 46 40, 58 44, 62 56" strokeWidth="1.6" />
+                      <path d="M14 58 C 34 50, 52 66, 74 58 S 100 52, 108 62" strokeWidth="2" />
+                      <path d="M86 24 C 84 34, 92 40, 90 50" strokeWidth="1.4" />
+                    </g>
+                  </svg>
+                  <span className="tp-ser__k">{st.k}</span>
+                  <span className="tp-ser__when">{st.when}</span>
+                  <p>{st.txt}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -146,10 +171,17 @@ export function TreatmentPage({ t }: { t: Treatment }) {
             <ul className="tp-plist">{t.price.list.map(([k, v]) => <li key={k}><span>{k}</span><b>{v}</b></li>)}</ul>
             <a className="btn btn-book" href="#kontakt">Umów konsultację <span className="btn__ic"><svg><use href="#i-cal" /></svg></span></a>
           </div>
-          <figure className="tp-who">
-            <span className="tp-who__img"><Image src={t.who.img} alt={t.who.name} fill sizes="(max-width: 900px) 40vw, 20vw" /></span>
-            <figcaption><p className="tp-dev__k">Zabieg wykonuje</p><b>{t.who.name}</b><span>{t.who.role}</span></figcaption>
-          </figure>
+          {/* zabiegi wykonuje kilka specjalistek — zamiast jednego nazwiska: zespół, doświadczenie salonu, link do zespołu */}
+          <div className="tp-team">
+            <div className="tp-team__ph">
+              {TEAM_PH.map((m) => <span key={m.img} className="tp-team__img"><Image src={m.img} alt="" fill sizes="(max-width: 900px) 30vw, 12vw" style={{ objectPosition: m.pos }} /></span>)}
+            </div>
+            <p className="tp-dev__k">Kto wykonuje zabieg</p>
+            <b className="tp-team__t">Nasze specjalistki</b>
+            <p>Zabieg wykonuje jedna ze specjalistek z naszego zespołu, zawsze po ocenie skóry.</p>
+            <ul className="tp-team__facts"><li><b>14+ lat</b>w branży</li><li><b>3 000+</b>zadowolonych klientek</li></ul>
+            <a className="tp-team__more" href="/#ekspertka">Poznaj zespół <Arrow /></a>
+          </div>
         </div>
       </section>
 

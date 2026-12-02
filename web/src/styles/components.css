@@ -2583,3 +2583,44 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 @keyframes iplN3 { 0%, 54% { opacity: 0; translate: 0 6px; } 58%, 80% { opacity: 1; translate: 0 0; } 85%, 100% { opacity: 0; translate: 0 -4px; } }
 @media (max-width: 760px) { .ipl__note { font-size: 12px; padding: 6px 10px 6px 8px; } .ipl__note--2, .ipl__note--3 { left: 50%; } .ipl__note--1 { left: 58%; top: 8%; } }
 @media (prefers-reduced-motion: reduce) { .ipl__note { animation: none !important; } .ipl__note--3 { opacity: 1; translate: none; } }
+/* v0.5f · Seria zabiegów (podstrona zabiegu): karta z krokami — odstęp, co się dzieje, próbka skóry; pakiety w nagłówku */
+.tp-axis__k, .tp-axis { display: none; }
+.tp-ser { margin-top: clamp(28px, 3.4vw, 48px); padding: clamp(22px, 3vw, 40px); border-radius: var(--r-xl, 28px); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.tp-ser__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: clamp(20px, 2.4vw, 30px); }
+.tp-ser__t { margin: 0; font: 900 clamp(24px, 2.2vw, 32px)/1 var(--font-sans); font-stretch: var(--stretch-h3); text-transform: uppercase; }
+.tp-ser__packs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tp-ser__packs li { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 6px 0 14px; border-radius: 999px; background: var(--bg-2); font: 600 14px/1 var(--font-sans); }
+.tp-ser__packs b { padding: 6px 9px; border-radius: 999px; background: var(--tint-ink); color: #fff; font: 700 13px/1 var(--font-sans); }
+.tp-ser__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); position: relative; }
+.tp-ser__steps li { display: grid; align-content: start; gap: 6px; position: relative; }
+.tp-ser__steps li:not(:last-child)::after { content: ""; position: absolute; top: calc(50% * 0); right: calc(-1 * clamp(12px, 1.6vw, 22px)); width: clamp(12px, 1.6vw, 22px); height: 0; }
+.tp-ser__skin { display: block; width: 100%; height: auto; margin-bottom: 8px; border-radius: 14px; }
+.tp-ser__k { font: 700 17px/1.2 var(--font-sans); }
+.tp-ser__when { font: 600 12px/1.2 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.tp-ser__steps p { margin: 4px 0 0; font: var(--t-small); font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.tp-ser__steps li.is-end .tp-ser__k::before { content: "✓ "; }
+@media (max-width: 900px) {
+  .tp-ser__steps { grid-template-columns: 1fr 1fr; row-gap: 22px; }
+  .tp-ser__k { font-size: 16px; }
+  .tp-ser__when { font-size: 11px; }
+  .tp-ser__steps p { font-size: 13.5px; }
+  .tp-ser__packs { width: 100%; }
+  .tp-ser__packs li { flex: 1 1 0; justify-content: space-between; font-size: 13px; }
+}
+.tp-ser__skin { aspect-ratio: 2 / 1; overflow: hidden; }
+.tp-ser__packs li { white-space: nowrap; }
+@media (max-width: 900px) { .tp-ser__packs li { padding-left: 12px; font-size: 12.5px; } .tp-ser__packs b { font-size: 12px; padding: 5px 7px; } }
+/* v0.5g · „Kto wykonuje zabieg”: zespół zamiast jednego nazwiska */
+.tp-team { display: grid; align-content: start; gap: 10px; padding: 14px 14px clamp(22px, 2.6vw, 30px); border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.tp-team > :not(.tp-team__ph) { margin-left: clamp(8px, 1.2vw, 16px); margin-right: clamp(8px, 1.2vw, 16px); }
+.tp-team__ph { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.tp-team__img { position: relative; aspect-ratio: 3 / 4; border-radius: var(--r-md, 18px); overflow: hidden; background: var(--surface-3); }
+.tp-team__img img { object-fit: cover; }
+.tp-team__t { font: 900 clamp(22px, 2vw, 28px)/1.05 var(--font-sans); font-stretch: var(--stretch-h3); text-transform: uppercase; }
+.tp-team p { margin: 0; color: var(--ink-2); }
+.tp-team__facts { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tp-team__facts li { display: inline-flex; align-items: baseline; gap: 6px; padding: 9px 14px; border-radius: 999px; background: var(--bg-2); font: 500 13.5px/1 var(--font-sans); color: var(--ink-2); }
+.tp-team__facts b { font: 700 14.5px/1 var(--font-sans); color: var(--ink); }
+.tp-team__more { justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font: 600 15px/1 var(--font-sans); color: var(--ink); text-decoration: none; }
+.tp-team__more svg { width: 14px; height: 14px; transition: transform var(--dur-ui) var(--ease-out); }
+.tp-team__more:hover svg { transform: translateX(3px); }

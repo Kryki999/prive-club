@@ -11,7 +11,7 @@ export type Treatment = {
   ba: { img: string; title: string }[];
   how: { intro: string; lead: string; points: string[] };
   visit: { k: string; title: string; txt: string; img: string }[];
-  series: { sessions: number; every: string; note: string; todo?: boolean };
+  series: { note: string; title: string; steps: { k: string; when: string; txt: string; lvl: number }[]; packs: [string, string][] };
   device: { name: string; img: string; txt: string; chips: string[] };
   safety: { no: string[]; prep: string[] };
   price: { from: string; note: string; list: [string, string][] };
@@ -52,7 +52,17 @@ export const NACZYNKA: Treatment = {
     { k: "Etap 1", title: "Światło i radiofrekwencja", txt: "Okulary ochronne, żel na skórę i błyski głowicy E-Light. Czujesz tylko lekkie ciepło.", img: "/media/diag/zabieg.jpg" },
     { k: "Etap 2", title: "Maska kojąca", txt: "Na koniec maska, która uspokaja skórę i przyspiesza regenerację. Wracasz do swoich zajęć od razu.", img: "/media/zabiegi/naczynka/po.jpg" },
   ],
-  series: { sessions: 3, every: "Kolejny zabieg", note: "Zwykle potrzeba kilku zabiegów. Ich liczba zależy od nasilenia zmian i miejsca. Proponujemy pakiety 3 i 5 zabiegów." },
+  series: {
+    note: "Zwykle potrzeba kilku zabiegów. Ich liczba zależy od nasilenia zmian i miejsca.",
+    title: "Efekt buduje seria",
+    steps: [
+      { k: "1. zabieg", when: "Start", txt: "Najbardziej widoczne naczynka bledną, część znika od razu.", lvl: 1 },
+      { k: "2. zabieg", when: "po 3–4 tygodniach", txt: "Zamykamy kolejne naczynka, rumień wyraźnie słabnie.", lvl: .55 },
+      { k: "3. zabieg", when: "po 3–4 tygodniach", txt: "Widoczny efekt serii. Przy silnych zmianach seria to 5 zabiegów.", lvl: .22 },
+      { k: "Utrzymanie", when: "raz na jakiś czas", txt: "Zamknięte naczynka nie wracają. Gdy z czasem pojawią się nowe, wystarczy pojedynczy zabieg.", lvl: .06 },
+    ],
+    packs: [["Pakiet 3 zabiegi", "−20%"], ["Pakiet 5 zabiegów", "−25%"]],
+  },
   device: {
     name: "E-Light IPL+RF", img: "/media/zabiegi/naczynka/sprzet.jpg",
     txt: "Łączy światło IPL z radiofrekwencją. Światło zamyka naczynka, a radiofrekwencja wspiera regenerację skóry. Parametry ustawiamy osobno dla każdej skóry.",
