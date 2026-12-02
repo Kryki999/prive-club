@@ -2624,3 +2624,17 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 .tp-team__more { justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font: 600 15px/1 var(--font-sans); color: var(--ink); text-decoration: none; }
 .tp-team__more svg { width: 14px; height: 14px; transition: transform var(--dur-ui) var(--ease-out); }
 .tp-team__more:hover svg { transform: translateX(3px); }
+/* v0.5h · Hero: ocena z Booksy pod przyciskami — jedna cicha linia, bez plakietek */
+.hx__rate { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; color: var(--on-image-2, rgba(255, 255, 255, .85)); font: 500 14px/1 var(--font-sans); text-decoration: none; }
+.hx__rate b { color: #fff; font-weight: 700; }
+.hx__stars { letter-spacing: 1px; color: #fff; font-size: 13px; }
+.hx__rate:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .hx__rate { margin-top: 14px; font-size: 13px; } .hx__stars { font-size: 12px; } }
+/* v0.5i · ocena w hero minimalnie większa; baner działu na telefonie: więcej powietrza między rzędami przycisków */
+.hx__rate { gap: 9px; font-size: 15.5px; margin-top: 20px; }
+.hx__rate b { font-size: 16.5px; }
+.hx__stars { font-size: 15px; }
+@media (max-width: 900px) {
+  .hx__rate { font-size: 14px; margin-top: 16px; } .hx__rate b { font-size: 15px; } .hx__stars { font-size: 13.5px; }
+  .lc-hero__cta { row-gap: 12px; }
+}

@@ -27,6 +27,10 @@ export function Hero() {
                 <span className="hx__watch-t"><b>Poznaj nasz salon</b><small>Obejrzyj wideo</small></span>
               </button>
             </div>
+            {/* dowód od klientek przy przyciskach: ocena z Booksy (dane od salonu, 12.2026) */}
+            <a className="hx__rate" href="https://booksy.com/pl-pl/98864_prive-beauty-hair_salon-kosmetyczny_20383_gdansk" target="_blank" rel="noopener">
+              <span className="hx__stars" aria-hidden="true">★★★★★</span><b>4,9</b><span>2000+ opinii na Booksy</span>
+            </a>
           </div>
         </div>
         {/* Kafelek promocji (jak „Announcement” w ploy) — treść w src/data/promos.ts */}
