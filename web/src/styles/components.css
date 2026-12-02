@@ -2644,3 +2644,8 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
   .otile:not(.otile--big) .otile__name { padding-right: 0; font-size: 1em; }
   .otile:not(.otile--big) .otile__go { top: 10px; bottom: auto; right: 10px; }
 }
+/* v0.5k · /laseroterapia telefon: karta „Nie wiesz, który zabieg wybrać?” tej samej wysokości co kafle zabiegów, treść przy dole */
+@media (max-width: 900px) {
+  .lc-card--cta { aspect-ratio: 4 / 3; min-height: 0; }
+  .lc-card--cta .lc-card__body { align-content: end; gap: 12px; padding: 22px 20px; }
+}
