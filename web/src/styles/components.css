@@ -2649,3 +2649,9 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
   .lc-card--cta { aspect-ratio: 4 / 3; min-height: 0; }
   .lc-card--cta .lc-card__body { align-content: end; gap: 12px; padding: 22px 20px; }
 }
+/* v0.5l · oferta na telefonie bez plakietek (kafle i pas „Zabiegi dla panów”): czytelne zdjęcie i tytuł; na desktopie plakietki zostają */
+@media (max-width: 900px) {
+  #oferta .otile__tags { display: none; }
+  #oferta .otile__body { grid-template-rows: auto; gap: 0; }
+  #oferta .omen__body { align-content: center; }
+}
