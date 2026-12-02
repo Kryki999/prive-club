@@ -2638,3 +2638,9 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
   .hx__rate { font-size: 14px; margin-top: 16px; } .hx__rate b { font-size: 15px; } .hx__stars { font-size: 13.5px; }
   .lc-hero__cta { row-gap: 12px; }
 }
+/* v0.5j · małe kafle oferty na wąskich telefonach (np. S23, 360 px): strzałka w prawy górny róg, tytuł na całą szerokość — długie słowa (PIELĘGNACYJNA) nie wchodzą pod strzałkę */
+@media (max-width: 900px) {
+  .otile:not(.otile--big) .otile__body { padding-right: 12px; font-size: clamp(15px, 4.6vw, 17px); }
+  .otile:not(.otile--big) .otile__name { padding-right: 0; font-size: 1em; }
+  .otile:not(.otile--big) .otile__go { top: 10px; bottom: auto; right: 10px; }
+}
