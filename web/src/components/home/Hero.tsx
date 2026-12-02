@@ -18,7 +18,7 @@ export function Hero() {
               <span className="ln"><span>na&nbsp;wiedzy</span></span>
               <span className="ln"><span><em>specjalistów</em></span></span>
             </h1>
-            <p className="hx__lead">Laseroterapia, kosmetologia i&nbsp;modelowanie sylwetki w&nbsp;centrum Gdańska.<span className="hx__lead-more"> Zabiegi dobieramy po badaniu skóry, nie z&nbsp;cennika.</span></p>
+            <p className="hx__lead">Laseroterapia, kosmetologia i&nbsp;modelowanie sylwetki w&nbsp;centrum Gdańska.<span className="hx__lead-more"> Zabiegi dobieramy po konsultacji i&nbsp;badaniu skóry.</span></p>
             <div className="hx__ctas">
               <a className="btn btn-book" href="#kontakt">Umów wizytę <span className="btn__ic"><svg><use href="#i-cal" /></svg></span></a>
               {/* film o salonie z lektorem — otwiera się w pionowym odtwarzaczu; wideo w tle gra cały czas */}
