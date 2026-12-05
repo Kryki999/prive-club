@@ -7,8 +7,13 @@ export type Category = {
   chips: { label: string; href: string }[];
   video: { title: string; poster: string; dur: string };
   facts: { k: string; v: string }[];
-  items: { name: string; img: string; tags: string[]; from: string; href: string }[];
-  targets: { lead: string; list: { name: string; hit: string; tone: string }[] };
+  items: { name: string; img: string; tags: string[]; from?: string; href: string }[];
+  /** „Jak to działa” z animacją (opcjonalne) */
+  how?: { art: "hair"; intro: string; lead: string; points: string[] };
+  targets: { title?: [string, string]; lead: string; list: { name: string; hit: string; tone: string }[] };
+  visitLead?: string;
+  /** blok „Gdy zabiegi to za mało” — przejście do innej firmy/strony (opcjonalne) */
+  beyond?: { title: [string, string]; txt: string; btn: string; href: string; img: string };
   ba: { img: string; title: string; href: string }[];
   visit: { k: string; title: string; txt: string; img: string }[];
   devices: { name: string; img: string; txt: string; chips: string[] }[];
@@ -77,5 +82,75 @@ export const LASER: Category = {
     { q: "Ile zabiegów potrzebuję?", a: "Zwykle serię. Liczbę dobieramy po ocenie skóry. Przy seriach proponujemy pakiety: 3 zabiegi taniej o 20%, 5 zabiegów taniej o 25%." },
     { q: "Czy mogę robić zabiegi latem?", a: "Tak, jeśli skóra nie jest świeżo opalona. Po zabiegu chroń ją filtrem SPF." },
     { q: "Nie wiem, który zabieg wybrać.", a: "Umów konsultację. Specjalistka oceni skórę i zaproponuje zabieg, który najlepiej odpowie na Twój problem." },
+  ],
+};
+
+/** Leczenie wypadających włosów — zabiegi z obecnej strony prive-club.pl (12.2026): Dr Cyj Hair Filler (peptydy + kwas hialuronowy),
+    mezoterapia igłowa, osocze i fibryna, Dermapen 4.0 z egzosomami, karboksyterapia, trychopigmentacja (ceny z jej podstrony).
+    Przeszczepy wykonuje osobna klinika: Hair Clinic Privé (hairclinicprive.pl).
+    Do potwierdzenia przez salon: przeciwwskazania, przygotowanie, liczba zabiegów w serii. */
+export const HAIRLOSS: Category = {
+  name: "Leczenie wypadających", nameEm: "włosów",
+  promise: "Zabiegi, które wzmacniają cebulki i pobudzają odrost. Dla kobiet i mężczyzn, przy przerzedzeniu, wypadaniu po stresie i łysieniu androgenowym.",
+  scene: "wlosy",
+  chips: [],
+  video: { title: "Mezoterapia skóry głowy", poster: "/media/stills/vid-mezoterapia-glowy.jpg", dur: "0:40" },
+  facts: [
+    { k: "Dla kogo", v: "kobiety i mężczyźni" },
+    { k: "Metody", v: "6 rozwiązań" },
+    { k: "Seria", v: "kilka zabiegów" },
+    { k: "Rekonwalescencja", v: "bez przerwy" },
+  ],
+  items: [
+    { name: "Dr Cyj Hair Filler z LED", img: "/media/kategorie/wlosy/cyj.jpg", tags: ["Peptydy", "Kwas hialuronowy", "Lampa LED"], href: `${OLD}/leczenie-wypadajacych-wlosow/dr-cyj/` },
+    { name: "Mezoterapia igłowa", img: "/media/kategorie/wlosy/mezo.jpg", tags: ["Witaminy", "Skóra głowy"], href: `${OLD}/kosmetologia-estetyczna/mezoterapia-iglowa/` },
+    { name: "Osocze i fibryna", img: "/media/stills/vid-osocze.jpg", tags: ["Czynniki wzrostu", "Z Twojej krwi"], href: `${OLD}/kosmetologia-estetyczna/osocze-bogatoplytkowe/` },
+    { name: "Dermapen 4.0 z egzosomami", img: "/media/cards/dermapen.jpg", tags: ["Mikronakłucia", "Egzosomy"], href: `${OLD}/kosmetologia-estetyczna/mezoterapia-mikroiglowa/` },
+    { name: "Karboksyterapia", img: "/media/kategorie/wlosy/karbo.jpg", tags: ["CO₂", "Ukrwienie"], href: `${OLD}/kosmetologia-estetyczna/karboksyterapia/` },
+    { name: "Trychopigmentacja", img: "/media/kategorie/wlosy/trycho.jpg", tags: ["Zagęszczenie", "Blizny po FUE"], from: "od 600 zł", href: `${OLD}/leczenie-wypadajacych-wlosow/trychopigmentacja-gdansk/` },
+  ],
+  how: {
+    art: "hair",
+    intro: "Włos rośnie z cebulki ukrytej w skórze głowy. Kiedy cebulka jest słabo odżywiona, włosy robią się cieńsze, krótsze i szybciej wypadają.",
+    lead: "Zabiegi dostarczają składniki aktywne prosto do skóry głowy i pobudzają jej ukrwienie. Cebulka dostaje więcej tego, czego potrzebuje, a nowe włosy rosną grubsze i mocniejsze.",
+    points: ["Działamy u źródła, w skórze głowy", "Metodę dobieramy do przyczyny wypadania", "Efekt widać po serii, w miarę odrastania włosów"],
+  },
+  targets: {
+    title: ["Różne drogi do", "gęstszych włosów"],
+    lead: "Każda metoda działa trochę inaczej. Często łączymy dwie, żeby szybciej osiągnąć efekt.",
+    list: [
+      { name: "Dr Cyj Hair Filler", hit: "peptydy i kwas hialuronowy przy cebulce", tone: "#6aa7a0" },
+      { name: "Mezoterapia igłowa", hit: "witaminy i składniki aktywne", tone: "#f2c14e" },
+      { name: "Osocze i fibryna", hit: "czynniki wzrostu z Twojej krwi", tone: "#c42b42" },
+      { name: "Karboksyterapia", hit: "lepsze ukrwienie skóry głowy", tone: "#8fb3d9" },
+      { name: "Dermapen 4.0", hit: "mikronakłucia i egzosomy", tone: "#b48cd1" },
+      { name: "Trychopigmentacja", hit: "optyczne zagęszczenie pigmentem", tone: "#3b2a22" },
+    ],
+  },
+  ba: [],
+  visitLead: "Każdą serię zaczynamy od rozmowy i oceny skóry głowy. Efekty oceniamy po kilku miesiącach, bo tyle trwa odrost nowych włosów.",
+  visit: [
+    { k: "Przed", title: "Konsultacja", txt: "Rozmawiamy o przyczynach wypadania, oglądamy skórę głowy i dobieramy metodę.", img: "/media/kategorie/wlosy/konsultacja.jpg" },
+    { k: "W trakcie", title: "Zabieg", txt: "Preparat trafia prosto w skórę głowy. Zabieg trwa kilkadziesiąt minut.", img: "/media/kategorie/wlosy/klinika.jpg" },
+    { k: "Po", title: "Seria i efekt", txt: "Wracasz do swoich zajęć od razu. Kolejne zabiegi wzmacniają efekt.", img: "/media/kategorie/wlosy/efekt.jpg" },
+  ],
+  devices: [],
+  safety: {
+    no: ["Ciąża i karmienie piersią", "Stany zapalne i infekcje skóry głowy", "Zaburzenia krzepnięcia i leki przeciwzakrzepowe", "Choroby nowotworowe", "Uczulenie na składniki preparatu"],
+    prep: ["Przyjdź z czystymi włosami, bez kosmetyków do stylizacji", "Weź wyniki badań, jeśli je masz, np. morfologię i tarczycę", "Po zabiegu nie myj włosów do następnego dnia", "Efekty oceniamy po serii, w miarę odrastania włosów"],
+  },
+  beyond: {
+    title: ["Gdy zabiegi", "to za mało"],
+    txt: "Przy zaawansowanym łysieniu sprawdzi się przeszczep włosów metodą FUE lub DHI. Wykonują go lekarze w Hair Clinic Privé w Gdańsku. Po przeszczepie możesz wrócić do nas na zabiegi wzmacniające i trychopigmentację.",
+    btn: "Hair Clinic Privé",
+    href: "https://hairclinicprive.pl/",
+    img: "/media/kategorie/wlosy/trycho.jpg",
+  },
+  faq: [
+    { q: "Czy zabiegi bolą?", a: "Większość osób znosi je dobrze. Przy zabiegach z igłą czujesz krótkie ukłucia, a uczucie zależy od wrażliwości skóry głowy." },
+    { q: "Ile zabiegów potrzebuję?", a: "Zwykle serię kilku zabiegów. Ich liczbę i odstępy dobieramy na konsultacji, w zależności od przyczyny i nasilenia wypadania." },
+    { q: "Kiedy zobaczę efekty?", a: "Najpierw zwykle słabnie wypadanie. Nowe, mocniejsze włosy widać po kilku miesiącach, bo tyle potrzebują, żeby odrosnąć." },
+    { q: "Czy to pomoże przy łysieniu androgenowym?", a: "Zabiegi mogą wzmocnić włosy i spowolnić wypadanie. Przy zaawansowanym łysieniu lepszym wyjściem bywa przeszczep lub trychopigmentacja." },
+    { q: "Czy robicie przeszczepy włosów?", a: "Przeszczepy FUE i DHI wykonują lekarze w Hair Clinic Privé w Gdańsku. U nas możesz przygotować skórę głowy przed przeszczepem i wzmacniać włosy po nim." },
   ],
 };

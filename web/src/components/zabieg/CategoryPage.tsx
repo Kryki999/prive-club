@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Category } from "@/data/kategorie";
 import { TpCarousel } from "./TpCarousel";
+import { HairArt } from "./HairArt";
 
 /* Szablon strony działu (np. Laseroterapia). Kolejność: obietnica i film → wybór zabiegu po problemie
    → dlaczego jedno światło działa na różne problemy → efekty → wizyta → sprzęt → bezpieczeństwo → pytania.
@@ -17,7 +18,7 @@ export function CategoryPage({ c }: { c: Category }) {
           <div className="lc-hero__media" data-media={c.scene}></div>
           <div className="lc-hero__in">
             <nav className="tp-crumb lc-hero__crumb" aria-label="Ścieżka"><a href="/">Strona główna</a><span aria-hidden="true">/</span><a href="#zabiegi">{c.name}</a></nav>
-            <h1 className="display lc-hero__t">{c.name} <em>{c.nameEm}</em></h1>
+            <h1 className={`display lc-hero__t${(c.name + c.nameEm).length > 18 ? " lc-hero__t--long" : ""}`}>{c.name} <em>{c.nameEm}</em></h1>
             <p className="lc-hero__lead">{c.promise}</p>
             <div className="tp-hero__cta lc-hero__cta">
               <a className="btn btn-book" href="#kontakt">Umów konsultację <span className="btn__ic"><svg><use href="#i-cal" /></svg></span></a>
@@ -43,7 +44,7 @@ export function CategoryPage({ c }: { c: Category }) {
           <div className="lc-grid">
             {c.items.map((it) => (
               <a key={it.name} className="lc-card" href={it.href}>
-                <span className="lc-card__img"><Image src={it.img} alt="" fill sizes="(max-width: 760px) 40vw, 33vw" /><span className="lc-card__from">{it.from}</span></span>
+                <span className="lc-card__img"><Image src={it.img} alt="" fill sizes="(max-width: 760px) 40vw, 33vw" />{it.from && <span className="lc-card__from">{it.from}</span>}</span>
                 <span className="lc-card__body">
                   <span className="lc-card__name">{it.name}</span>
                   <span className="lc-card__tags">{it.tags.map((t) => <span key={t} className="otile__tag">{t}</span>)}</span>
@@ -62,12 +63,27 @@ export function CategoryPage({ c }: { c: Category }) {
         </div>
       </section>
 
+      {/* 2b · JAK TO DZIAŁA — animacja (opcjonalna) */}
+      {c.how && (
+        <section className="tp-sec">
+          <div className="tp-in tp-how">
+            <div className="tp-how__art">{c.how.art === "hair" && <HairArt />}</div>
+            <div className="tp-how__copy">
+              <h2 className="h2 tp-h">Jak to <em>działa</em></h2>
+              <p className="tp-intro">{c.how.intro}</p>
+              <p className="tp-sub">{c.how.lead}</p>
+              <ul className="tp-checks">{c.how.points.map((p) => <li key={p}><span className="visit__pi"><svg><use href="#i-check" /></svg></span>{p}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 3 · JEDNO ŚWIATŁO, RÓŻNE CELE */}
       <section className="tp-sec">
         <div className="tp-in">
           <div className="lc-tg">
             <div className="lc-tg__copy">
-              <h2 className="h2 tp-h">Jedno światło, <em>różne cele</em></h2>
+              <h2 className="h2 tp-h">{c.targets.title ? <>{c.targets.title[0]} <em>{c.targets.title[1]}</em></> : <>Jedno światło, <em>różne cele</em></>}</h2>
               <p className="tp-sub">{c.targets.lead}</p>
             </div>
             <ul className="lc-tg__list">
@@ -79,6 +95,8 @@ export function CategoryPage({ c }: { c: Category }) {
         </div>
       </section>
 
+      {c.ba.length > 0 && (
+        <>
       {/* 4 · EFEKTY */}
       <section className="tp-sec">
         <div className="tp-in">
@@ -98,11 +116,13 @@ export function CategoryPage({ c }: { c: Category }) {
           </TpCarousel>
         </div>
       </section>
+        </>
+      )}
 
       {/* 5 · WIZYTA */}
       <section className="tp-sec">
         <div className="tp-in">
-          <div className="tp-head"><h2 className="h2 tp-h">Jak wygląda <em>wizyta</em></h2><p className="tp-sub">Każdy zabieg zaczynamy od oceny skóry. Zwykle potrzebna jest seria, przy pakietach 3 i 5 zabiegów płacisz mniej.</p></div>
+          <div className="tp-head"><h2 className="h2 tp-h">Jak wygląda <em>wizyta</em></h2><p className="tp-sub">{c.visitLead ?? "Każdy zabieg zaczynamy od oceny skóry. Zwykle potrzebna jest seria, przy pakietach 3 i 5 zabiegów płacisz mniej."}</p></div>
           <TpCarousel className="tp-visit" label="Etapy wizyty">
             {c.visit.map((v) => (
               <div key={v.title}>
@@ -114,6 +134,8 @@ export function CategoryPage({ c }: { c: Category }) {
         </div>
       </section>
 
+      {c.devices.length > 0 && (
+        <>
       {/* 6 · SPRZĘT */}
       <section className="tp-sec">
         <div className="tp-in">
@@ -131,6 +153,8 @@ export function CategoryPage({ c }: { c: Category }) {
           </div>
         </div>
       </section>
+        </>
+      )}
 
       {/* 7 · BEZPIECZEŃSTWO */}
       <section className="tp-sec">
@@ -142,6 +166,22 @@ export function CategoryPage({ c }: { c: Category }) {
           </div>
         </div>
       </section>
+
+      {/* 7b · GDY ZABIEGI TO ZA MAŁO — przejście do innej strony (opcjonalne) */}
+      {c.beyond && (
+        <section className="tp-sec">
+          <div className="tp-in">
+            <a className="lc-beyond" href={c.beyond.href} target="_blank" rel="noopener">
+              <span className="lc-beyond__img"><Image src={c.beyond.img} alt="" fill sizes="(max-width: 900px) 100vw, 40vw" /></span>
+              <span className="lc-beyond__body">
+                <span className="h2 lc-beyond__t">{c.beyond.title[0]} <em>{c.beyond.title[1]}</em></span>
+                <span className="lc-beyond__txt">{c.beyond.txt}</span>
+                <span className="lc-beyond__btn">{c.beyond.btn} <Arrow /></span>
+              </span>
+            </a>
+          </div>
+        </section>
+      )}
 
       {/* 8 · PYTANIA */}
       <section className="tp-sec">

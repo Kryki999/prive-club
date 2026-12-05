@@ -14,7 +14,7 @@ const CATS: Cat[] = [
     tags: ["Stymulatory", "Osocze", "Mezoterapia", "Dermapen 4.0"] },
   { name: "Kosmetologia pielęgnacyjna i peelingi chemiczne", img: "/media/cards/kosmetologia.jpg", href: `${OLD}/kosmetologia-pielegnacyjna/`,
     tags: ["Peelingi", "Oxybrazja", "Oczyszczanie", "Masaż kobido"] },
-  { name: "Leczenie wypadających włosów", img: "/media/cards/skora-glowy.jpg", href: `${OLD}/leczenie-wypadajacych-wlosow/`,
+  { name: "Leczenie wypadających włosów", img: "/media/cards/skora-glowy.jpg", href: "/leczenie-wypadajacych-wlosow",
     tags: ["Mezoterapia", "Osocze i fibryna", "Dr Cyj Hair Filler", "Trychopigmentacja"] },
   { name: "Makijaż permanentny", img: "/media/cards/pmu.jpg", href: `${OLD}/makijaz-permanentny/`,
     tags: ["Brwi", "Usta"] },

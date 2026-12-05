@@ -16,6 +16,8 @@ export const MEDIA: MediaMap = {
     // leczenie wypadających włosów / Dr Cyj — 9.mp4 (16:9), spokojne ujęcie gabinetu
     say: { loop: "/media/scenes/say.mp4", poster: "/media/scenes/say.jpg", loopM: "/media/scenes/say-m.mp4", posterM: "/media/scenes/say-m.jpg" },
     // strona działu Laseroterapia: laser wide.mp4 9–19 s (głowica IPL, zbliżenia, specjalistka); telefon: pionowa pętla z rolek
+    // dział Leczenie wypadających włosów: materiały/leczenie…/dr cyj…/wideo/9.mp4 1–11 s; telefon: pionowa pętla mezoterapii skóry głowy
+    wlosy: { loop: "/media/scenes/wlosy.mp4", poster: "/media/scenes/wlosy.jpg", loopM: "/media/loops/vid-mezoterapia-glowy.mp4", posterM: "/media/stills/vid-mezoterapia-glowy.jpg" },
     laser: { loop: "/media/scenes/laser.mp4", poster: "/media/scenes/laser.jpg", loopM: "/media/reels/laser-loop.mp4", posterM: "/media/reels/laser-loop.jpg" },
     // film o salonie z lektorem (przycisk ▶ w hero) — gotowe video/Ogolna.mp4, 42 s, pionowy
     film: { full: "/media/reels/konsultacja.mp4", poster: "/media/reels/konsultacja-loop.jpg" },
