@@ -11,12 +11,17 @@ export type Ph = "hair" | "skin" | "salon" | "plum" | "studio" | "neon" | "nails
 /** Rolki 9:16 w pasku pod hero: tytuł = klucz w MEDIA.reels */
 export type ReelItem = { ph: Ph; title: string; cat: string; dur: string };
 export const REELS: ReelItem[] = [
+  { ph: "neon", title: "Depilacja laserowa", cat: "Laseroterapia", dur: "0:45" },
   { ph: "neon", title: "Laser na przebarwienia", cat: "Laseroterapia", dur: "0:32" },
-  { ph: "plum", title: "Fala uderzeniowa", cat: "Modelowanie sylwetki", dur: "0:48" },
-  { ph: "neon", title: "Laser na trądzik różowaty", cat: "Laseroterapia", dur: "0:25" },
-  { ph: "skin", title: "Trądzik i stany zapalne", cat: "Kosmetologia estetyczna", dur: "0:44" },
+  { ph: "skin", title: "Blizny i rozstępy", cat: "Kosmetologia estetyczna", dur: "0:42" },
+  { ph: "skin", title: "Kosmetologia nie tylko dla kobiet", cat: "Zabiegi dla panów", dur: "0:33" },
   { ph: "plum", title: "Endermologia LPG", cat: "Modelowanie sylwetki", dur: "0:46" },
-  { ph: "skin", title: "Blizny", cat: "Kosmetologia estetyczna", dur: "0:46" },
+  { ph: "plum", title: "Fala uderzeniowa", cat: "Modelowanie sylwetki", dur: "0:48" },
+  { ph: "skin", title: "Trądzik i stany zapalne", cat: "Kosmetologia estetyczna", dur: "0:44" },
+  { ph: "hair", title: "Koloryzacja", cat: "Fryzjer", dur: "0:29" },
+  { ph: "hair", title: "Rytuał SPA dla włosów", cat: "Fryzjer", dur: "0:52" },
+  { ph: "hair", title: "Strzyżenie i modelowanie", cat: "Fryzjer", dur: "0:27" },
+  { ph: "hair", title: "True Keratin", cat: "Fryzjer", dur: "0:31" },
 ];
 
 /** Trzy filary — karty-wejścia do oferty */
@@ -129,9 +134,9 @@ export const BEFORE_AFTER: BeforeAfter[] = [
 /** Realizacje wideo — tytuł = klucz w MEDIA.reels */
 export type VideoItem = { ph: Ph; title: string; meta: string; cat: string };
 export const VIDEOS: VideoItem[] = [
-  { ph: "skin", title: "Blizny i rozstępy", meta: "Film z zabiegu", cat: "Twarz i ciało" },
-  { ph: "neon", title: "Trądzik i stany zapalne", meta: "Film z zabiegu", cat: "Twarz" },
-  { ph: "plum", title: "Endermologia LPG", meta: "Specjalistka opowiada", cat: "Ciało" },
+  { ph: "skin", title: "Osocze i peptydy", meta: "Film z zabiegu", cat: "Skóra głowy" },
+  { ph: "skin", title: "Okolice oczu", meta: "Film z zabiegu", cat: "Twarz" },
+  { ph: "skin", title: "Mezoterapia skóry głowy", meta: "Film z zabiegu", cat: "Włosy" },
 ];
 
 /** Pasek zaufania pod rolkami. Same potwierdzone fakty (Booksy, oferta, godziny ze stopki) — kolejne liczby
@@ -208,12 +213,24 @@ const OLD = "https://prive-club.pl";
 export const FLAGSHIP: Flagship[] = [
   { name: "Laserowe zamykanie naczynek", cat: "Laseroterapia", for: "Naczynka, rumień i trądzik różowaty", img: "/media/cards/peelingi-laser.jpg", href: "/laseroterapia/zamykanie-naczynek" },
   { name: "Depilacja laserowa SHR", cat: "Laseroterapia", for: "Trwała redukcja owłosienia, także dla panów", img: "/media/cards/depilacja.jpg", href: `${OLD}/laseroterapia/` },
+  { name: "Usuwanie przebarwień", cat: "Laseroterapia", for: "Plamy słoneczne i przebarwienia na twarzy i dłoniach", img: "/media/kategorie/laser/przebarwienia.jpg", href: `${OLD}/laseroterapia/usuwanie-przebarwien/` },
+  { name: "Usuwanie blizn potrądzikowych", cat: "Kosmetologia estetyczna", for: "Wygładzenie blizn i nierównej tekstury skóry", img: "/media/cards/blizny.jpg", href: `${OLD}/kosmetologia-estetyczna/` },
+  { name: "Dermapen 4.0", cat: "Kosmetologia estetyczna", for: "Mezoterapia mikroigłowa z egzosomami: tekstura, pory, blask", img: "/media/cards/dermapen.jpg", href: `${OLD}/kosmetologia-estetyczna/mezoterapia-mikroiglowa/` },
   { name: "Radiofrekwencja mikroigłowa", cat: "Kosmetologia estetyczna", for: "Blizny, rozszerzone pory i utrata jędrności", img: "/media/cards/mikroiglowa.jpg", href: `${OLD}/kosmetologia-estetyczna/` },
   { name: "Stymulatory tkankowe", cat: "Kosmetologia estetyczna", for: "Jędrność, gęstość i nawilżenie skóry", img: "/media/cards/stymulatory.jpg", href: `${OLD}/kosmetologia-estetyczna/` },
   { name: "Fala uderzeniowa BTL X-Wave", cat: "Modelowanie sylwetki", for: "Cellulit i wiotkość skóry", img: "/media/cards/modelowanie.jpg", href: `${OLD}/modelowanie-sylwetki/` },
   { name: "Endermologia LPG Alliance", cat: "Modelowanie sylwetki", for: "Cellulit, obrzęki i modelowanie sylwetki", img: "/media/stills/vid-endermologia.jpg", href: `${OLD}/modelowanie-sylwetki/` },
   { name: "Karboksyterapia", cat: "Kosmetologia estetyczna", for: "Cienie pod oczami, rozstępy i cellulit", img: "/media/cards/karboksyterapia.jpg", href: `${OLD}/kosmetologia-estetyczna/` },
   { name: "Kuracja Dr Cyj", cat: "Włosy", for: "Wypadanie i osłabienie włosów", img: "/media/cards/skora-glowy.jpg", href: `${OLD}/leczenie-wypadajacych-wlosow/` },
+];
+
+/** Fryzjer — jedna karuzela na stronie głównej (pod kosmetologią): karta „Cała oferta fryzjerska” + 4 usługi wskazane przez salon.
+    Podstrony z obecnej strony prive-club.pl (12.2026); zdjęcia z materiałów salonu (FRYZJER). Docelowo: /fryzjer (strona działu) i podstrony usług. */
+export const HAIR_TOP: { name: string; for: string; img: string; href: string }[] = [
+  { name: "Przedłużanie włosów", for: "Długość i gęstość, które wyglądają naturalnie", img: "/media/fryzjer/przedluzanie.jpg", href: `${OLD}/przedluzanie-wlosow/` },
+  { name: "Rekonstrukcja włosów", for: "Odbudowa włosów zniszczonych rozjaśnianiem i stylizacją", img: "/media/fryzjer/rekonstrukcja.jpg", href: `${OLD}/rekonstrukcja-wlosow/` },
+  { name: "Prostowanie keratynowe", for: "Gładkie, lśniące włosy bez puszenia się", img: "/media/fryzjer/keratyna.jpg", href: `${OLD}/prostowanie-keratynowe/` },
+  { name: "Fryzjer męski", for: "Strzyżenie i stylizacja w strefie dla mężczyzn", img: "/media/fryzjer/meskie.jpg", href: `${OLD}/fryzjer/` },
 ];
 
 /** Diagnostyka — pierwszy z dwóch paneli pod ofertą. DO POTWIERDZENIA przez salon: czy kontrola efektów na analizatorze

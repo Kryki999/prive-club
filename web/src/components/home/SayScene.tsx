@@ -6,18 +6,18 @@ import Image from "next/image";
 type Cat = { name: string; img: string; tags: string[]; href: string; big?: boolean; pos?: string };
 const OLD = "https://prive-club.pl";
 const CATS: Cat[] = [
-  { name: "Laseroterapia", img: "/media/cards/peelingi-laser.jpg", big: true, pos: "50% 62%", href: "/laseroterapia",
+  { name: "Laseroterapia na twarz i ciało", img: "/media/cards/peelingi-laser.jpg", big: true, pos: "50% 62%", href: "/laseroterapia",
     tags: ["Depilacja laserowa", "Naczynka", "Przebarwienia", "Trądzik i trądzik różowaty", "Fotoodmładzanie"] },
   { name: "Modelowanie sylwetki", img: "/media/cards/modelowanie.jpg", big: true, pos: "50% 55%", href: `${OLD}/modelowanie-sylwetki/`,
     tags: ["Fala uderzeniowa", "Endermologia LPG", "Cavi Lipo", "Karboksyterapia"] },
   { name: "Kosmetologia estetyczna", img: "/media/cards/mikroiglowa.jpg", href: `${OLD}/kosmetologia-estetyczna/`,
-    tags: ["Stymulatory", "Osocze", "Mezoterapia", "Peelingi chemiczne"] },
-  { name: "Kosmetologia pielęgnacyjna", img: "/media/cards/kosmetologia.jpg", href: `${OLD}/kosmetologia-pielegnacyjna/`,
-    tags: ["Oczyszczanie", "Oxybrazja", "Geneo", "Masaż kobido"] },
+    tags: ["Stymulatory", "Osocze", "Mezoterapia", "Dermapen 4.0"] },
+  { name: "Kosmetologia pielęgnacyjna i peelingi chemiczne", img: "/media/cards/kosmetologia.jpg", href: `${OLD}/kosmetologia-pielegnacyjna/`,
+    tags: ["Peelingi", "Oxybrazja", "Oczyszczanie", "Masaż kobido"] },
+  { name: "Leczenie wypadających włosów", img: "/media/cards/skora-glowy.jpg", href: `${OLD}/leczenie-wypadajacych-wlosow/`,
+    tags: ["Mezoterapia", "Osocze i fibryna", "Dr Cyj Hair Filler", "Trychopigmentacja"] },
   { name: "Makijaż permanentny", img: "/media/cards/pmu.jpg", href: `${OLD}/makijaz-permanentny/`,
     tags: ["Brwi", "Usta"] },
-  { name: "Włosy i skóra głowy", img: "/media/cards/rekonstrukcja.jpg", href: `${OLD}/leczenie-wypadajacych-wlosow/`,
-    tags: ["Wypadanie", "Rekonstrukcja", "Keratyna", "Przedłużanie", "Fryzjer"] },
 ];
 
 const MEN = { img: "/media/cards/panowie-cialo.jpg", href: `${OLD}/zabiegi-dla-panow/`, tags: ["Depilacja laserowa", "Stymulatory", "Lipoliza", "Fryzjer męski"] };

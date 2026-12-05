@@ -9,9 +9,9 @@ import { TpCarousel } from "./TpCarousel";
    → cena i kto wykonuje → pytania → podobne zabiegi → rezerwacja. Treść: src/data/zabiegi.ts. */
 
 const TEAM_PH = [
-  { img: "/media/team/julia.jpg", pos: "50% 20%" },
-  { img: "/media/stills/anastazja.jpg", pos: "50% 20%" },
-  { img: "/media/team/specjalistka-2.jpg", pos: "50% 20%" },
+  { img: "/media/team/julia-plackowska.jpg", pos: "50% 20%" },
+  { img: "/media/team/monika-reszczynska.jpg", pos: "50% 20%" },
+  { img: "/media/team/malgorzata-kos.jpg", pos: "50% 20%" },
 ];
 
 const Arrow = () => <svg aria-hidden="true"><use href="#i-arrow" /></svg>;
@@ -179,7 +179,7 @@ export function TreatmentPage({ t }: { t: Treatment }) {
             <p className="tp-dev__k">Kto wykonuje zabieg</p>
             <b className="tp-team__t">Nasze specjalistki</b>
             <p>Zabieg wykonuje jedna ze specjalistek z naszego zespołu, zawsze po ocenie skóry.</p>
-            <ul className="tp-team__facts"><li><b>14+ lat</b>w branży</li><li><b>3 000+</b>zadowolonych klientek</li></ul>
+            <ul className="tp-team__facts"><li><b>14+ lat</b>w branży</li><li><b>48 000+</b>klientek od 2012</li></ul>
             <a className="tp-team__more" href="/#ekspertka">Poznaj zespół <Arrow /></a>
           </div>
         </div>

@@ -2655,3 +2655,35 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
   #oferta .otile__body { grid-template-rows: auto; gap: 0; }
   #oferta .omen__body { align-content: center; }
 }
+
+/* ═════ v0.6 · Fryzjer na stronie głównej: pod kosmetologią, mniejszy nagłówek, 4 kafle + karuzela usług ═════ */
+.hair { padding: clamp(36px, 4.4vw, 72px) var(--gutter) clamp(22px, 2.6vw, 40px); }
+.hair__head { max-width: 1320px; margin: 0 auto clamp(20px, 2.4vw, 32px); display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; }
+.hair__t { margin: 0; }
+.hair__lead { margin: 0; max-width: 46ch; font: var(--t-body); color: var(--ink-2); }
+.hair__grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.1vw, 16px); }
+.hair__grid .otile { aspect-ratio: 4 / 5; }
+.hair__grid .otile__body { grid-template-rows: auto; }
+@media (max-width: 900px) {
+  .hair__grid { grid-template-columns: 1fr 1fr; }
+  .hair__grid .otile { aspect-ratio: 1 / 1; }
+}
+/* v0.6b · fryzjer: jedna karuzela; pierwsza karta (cały dział) ciemna, jak karta CTA, z małym odstępem od górnej sekcji */
+.flag--hair { margin-top: clamp(14px, 1.6vw, 24px); }
+.fcard--first .fcard__name { font-size: clamp(26px, 2.2vw, 32px); }
+/* v0.6c · fryzjer jako kafle: duży „Cała oferta” + 4 usługi (zamiast drugiej karuzeli) */
+.hair__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hair__grid .otile { aspect-ratio: 1 / 1; }
+.hair__grid .hair__all { grid-column: 1 / span 2; grid-row: 1 / span 2; aspect-ratio: auto; }
+@media (max-width: 900px) {
+  .hair__grid { grid-template-columns: 1fr 1fr; }
+  .hair__grid .hair__all { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
+  .hair__grid .hair__all .otile__tags { display: none; }
+}
+/* v0.6d · fryzjer: bez własnego górnego marginesu — odstęp od panelu zabiegów taki sam jak między ofertą a zabiegami (daje go .fwrap) */
+.hair { padding-top: 0; }
+/* v0.6e · karty zespołu: podpis przy samym dole (bez zarezerwowanej drugiej linii), lżejszy gradient zamiast ciemnego pasa, wyraźniejszy tytuł */
+.team__img::after { background: linear-gradient(to top, rgba(8, 6, 10, .62) 0%, rgba(8, 6, 10, .22) 22%, rgba(8, 6, 10, 0) 38%); }
+.team__cap { grid-template-rows: auto auto; gap: 6px; left: 16px; right: 16px; bottom: 16px; }
+.team__cap span { align-self: auto; font: 600 13px/1.3 var(--font-sans); letter-spacing: .01em; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
+@media (max-width: 900px) { .team__cap { bottom: 14px; left: 14px; right: 14px; } .team__cap span { font-size: 12.5px; } }

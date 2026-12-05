@@ -6,6 +6,7 @@ import { ReelRail } from "@/components/home/ReelRail";
 // OfferStack (nachodzące panele działów) — odłożony na później, komponent zostaje w projekcie bez zmian
 import { SayScene as Offer } from "@/components/home/SayScene";
 import { Flagship } from "@/components/home/Flagship";
+import { Hair } from "@/components/home/Hair";
 import { VisitSteps } from "@/components/home/VisitSteps";
 import { BodyMapSection } from "@/components/home/BodyMapSection";
 import { Opinions } from "@/components/home/Opinions";
@@ -28,6 +29,7 @@ export default function Home() {
         <ReelRail />
         <Offer />
         <Flagship />
+        <Hair />
         <BodyMapSection />
         <VisitSteps />
         <BeforeAfter />

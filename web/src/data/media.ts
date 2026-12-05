@@ -24,8 +24,8 @@ export const MEDIA: MediaMap = {
     // ── pasek rolek pod hero (rolki 9:16 z Instagrama i gotowe filmy) ──
     "Stylizacja włosów":           { loop: "/media/reels/koloryzacja-loop.mp4",   full: "/media/reels/koloryzacja.mp4",   poster: "/media/reels/koloryzacja-loop.jpg" },   // FRYZJER/koloryzacja/IMG_3407.MOV
     "Rekonstrukcja włosów":        { loop: "/media/reels/rekonstrukcja-loop.mp4", full: "/media/reels/rekonstrukcja.mp4", poster: "/media/reels/rekonstrukcja-loop.jpg" }, // FRYZJER/rekonstrukcja/IMG_9285.MOV
-    "True Keratin":                { loop: "/media/reels/true-keratin-loop.mp4",  full: "/media/reels/true-keratin.mp4",  poster: "/media/reels/true-keratin-loop.jpg" },  // FRYZJER/true keratin/IMG_9381 (1).MOV
-    "Strzyżenie i modelowanie":    { loop: "/media/reels/strzyzenie-loop.mp4",    full: "/media/reels/strzyzenie.mp4",    poster: "/media/reels/strzyzenie-loop.jpg" },    // FRYZJER/strzyżenia_modelowanie/copy_3EA8….mov
+    "True Keratin":                { loop: "/media/reels/true-keratin-loop.mp4",  full: "/media/reels/true-keratin.mp4",  poster: "/media/reels/true-keratin-loop.jpg" },  // FRYZJER/true keratin/IMG_1431 (1).MP4
+    "Strzyżenie i modelowanie":    { loop: "/media/reels/strzyzenie-loop.mp4",    full: "/media/reels/strzyzenie.mp4",    poster: "/media/reels/strzyzenie-loop.jpg" },    // FRYZJER/strzyżenia_modelowanie/strzyzenie.MOV
     "Trwała ondulacja":            { loop: "/media/reels/trwala-loop.mp4",        full: "/media/reels/trwala.mp4",        poster: "/media/reels/trwala-loop.jpg" },        // FRYZJER/flising_trwała/IMG_8215.MOV
     "Blizny":                      { loop: "/media/reels/blizny-loop.mp4",        full: "/media/reels/blizny.mp4",        poster: "/media/reels/blizny-loop.jpg" },        // gotowe video/blizny.mp4
     "Laser na przebarwienia":      { loop: "/media/reels/laser-loop.mp4",         full: "/media/reels/laser.mp4",         poster: "/media/reels/laser-loop.jpg" },         // gotowe video/laser.mp4
@@ -35,6 +35,16 @@ export const MEDIA: MediaMap = {
     "Laser na trądzik różowaty":   { loop: "/media/reels/tradzik-rozowaty-loop.mp4", full: "/media/reels/tradzik-rozowaty.mp4", poster: "/media/reels/tradzik-rozowaty-loop.jpg" }, // LASEROTERAPIA/laser trądzik/wideo/zabieg-na-tradzik-rozowaty-gdansk.mp4 (16:9, kadr 9:16 za akcją)
     "Fala uderzeniowa":            { loop: "/media/reels/fala-loop.mp4",          full: "/media/reels/fala.mp4",          poster: "/media/reels/fala-loop.jpg" },          // MODELOWANIE SYLWETKI/BTL…/PriveMalgorzata.mp4
 
+    // ── pasek rolek (12.2026): nowe filmy z „gotowe video2” i FRYZJER ──
+    "Depilacja laserowa":          { loop: "/media/reels/depilacja-loop.mp4",   full: "/media/reels/depilacja.mp4",   poster: "/media/reels/depilacja-loop.jpg", still: "/media/cards/depilacja.jpg" },   // gotowe video2/depilacja.mp4
+    "Kosmetologia nie tylko dla kobiet": { loop: "/media/reels/panowie-loop.mp4", full: "/media/reels/panowie.mp4",   poster: "/media/reels/panowie-loop.jpg" },     // gotowe video2/tylkodlakobiet.mp4
+    "Rytuał SPA dla włosów":       { loop: "/media/reels/rytual-spa-loop.mp4",  full: "/media/reels/rytual-spa.mp4",  poster: "/media/reels/rytual-spa-loop.jpg" },  // FRYZJER/rytuał spa/IMG_6456.MP4
+    "Koloryzacja":                 { loop: "/media/reels/koloryzacja-loop.mp4", full: "/media/reels/koloryzacja.mp4", poster: "/media/reels/koloryzacja-loop.jpg" }, // FRYZJER/koloryzacja/IMG_1235.MOV
+    // ── „Zobacz, jak pracujemy” (pod przed/po) ──
+    "Osocze i peptydy":            { loop: "/media/loops/vid-osocze.mp4",            full: "/media/reels/osocze-peptydy.mp4",    still: "/media/stills/vid-osocze.jpg", poster: "/media/stills/vid-osocze.jpg" },                       // gotowe video2/osocze i peptydy.mp4
+    "Okolice oczu":                { loop: "/media/loops/vid-okolice-oka.mp4",       full: "/media/reels/okolice-oka.mp4",       still: "/media/stills/vid-okolice-oka.jpg", poster: "/media/stills/vid-okolice-oka.jpg" },             // gotowe video2/okolice oka.mp4
+    "Mezoterapia skóry głowy":     { loop: "/media/loops/vid-mezoterapia-glowy.mp4", full: "/media/reels/mezoterapia-glowy.mp4", still: "/media/stills/vid-mezoterapia-glowy.jpg", poster: "/media/stills/vid-mezoterapia-glowy.jpg" }, // gotowe video2/mezoterapia iglowa.mp4
+
     // ── rolki w panelach filarów ──
     "Koloryzacja i stylizacja":    { loop: "/media/loops/wlosy.mp4",          full: "/media/reels/wlosy.mp4",       poster: "/media/loops/wlosy.jpg" },             // FRYZJER/koloryzacja/3.mp4 (16:9, kadr 9:16 prowadzony za akcją)
     "Diagnoza skóry":              { loop: "/media/loops/diagnoza.mp4",       full: "/media/reels/diagnoza.mp4",    poster: "/media/loops/diagnoza.jpg" },          // pętla: ujecia 5/material_11_6, film: LASEROTERAPIA/FOTOODMŁADZANIE/wideo/analizator skóry.MP4
@@ -42,7 +52,6 @@ export const MEDIA: MediaMap = {
 
     // ── karty kategorii 9:16 w panelach — prawdziwe zdjęcia z materiałów (public/media/cards), same zdjęcia (wideo ma tylko rolka, czwarta karta panelu) ──
     "Laser na naczynka i przebarwienia": { still: "/media/cards/peelingi-laser.jpg" }, // zdjecia/6/post/7.jpg
-    "Depilacja laserowa":          { still: "/media/cards/depilacja.jpg" },        // zdjecia/8/post/12.jpg (do potwierdzenia przez salon, czy to depilacja)
     "Mikronakłuwanie i peelingi":  { still: "/media/cards/mikroiglowa.jpg" },      // zdjecia/9/stories/6.jpg
     "Stymulatory i osocze":        { still: "/media/cards/stymulatory.jpg" },      // zdjecia/2/post/10.jpg
     "Skóra głowy i wypadanie włosów": { still: "/media/cards/skora-glowy.jpg" },   // leczenie pypadajacych wlosow/na włosy mezoterapia/IMG_0162.jpg
@@ -65,7 +74,7 @@ export const MEDIA: MediaMap = {
     "Filar: Ciało":                { loop: "/media/loops/filar-cialo.mp4",     still: "/media/stills/filar-cialo.jpg" },     // ujecia 4/material_9_1
 
     // ── realizacje wideo (filmy z narracją; podgląd = pętla, klik = pełny film z dźwiękiem) ──
-    "Blizny i rozstępy":           { loop: "/media/loops/vid-rozstepy.mp4",     full: "/media/reels/rozstepy.mp4",     still: "/media/stills/vid-rozstepy.jpg" },     // gotowe video/Blizny i rozstepy.mp4
+    "Blizny i rozstępy":           { loop: "/media/loops/vid-rozstepy.mp4",     full: "/media/reels/rozstepy.mp4",     still: "/media/stills/vid-rozstepy.jpg", poster: "/media/stills/vid-rozstepy.jpg" },     // gotowe video/Blizny i rozstepy.mp4
     "Trądzik i stany zapalne":     { loop: "/media/loops/vid-tradzik.mp4",      full: "/media/reels/tradzik.mp4",      still: "/media/stills/vid-tradzik.jpg", poster: "/media/stills/vid-tradzik.jpg" },      // gotowe video/tradzik stany zapalne.mp4
     "Endermologia LPG":            { loop: "/media/loops/vid-endermologia.mp4", full: "/media/reels/endermologia.mp4", still: "/media/stills/vid-endermologia.jpg", poster: "/media/stills/vid-endermologia.jpg" }, // MODELOWANIE…/PriveJulianaReklame.mp4
   },

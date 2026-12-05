@@ -8,9 +8,17 @@ import { DragRow } from "./DragRow";
 
 type Member = { name: string; role: string; img: string; pos?: string };
 const TEAM: Member[] = [
-  { name: "Anastazja Brusnitsena", role: "Założycielka · trenerka makijażu permanentnego", img: "/media/stills/anastazja.jpg", pos: "50% 20%" },
-  { name: "Julia Płackowska", role: "Specjalistka kosmetologii", img: "/media/team/julia.jpg" },
-  { name: "Imię i nazwisko", role: "Tytuł do uzupełnienia", img: "/media/team/specjalistka-2.jpg" },
+  { name: "Anastazja Brusnitsena", role: "Założycielka · kosmetolog i linergistka", img: "/media/team/anastazja.jpg" },
+  { name: "Julia Płackowska", role: "mgr kosmetologii", img: "/media/team/julia-plackowska.jpg" },
+  { name: "Monika Reszczyńska", role: "mgr kosmetologii", img: "/media/team/monika-reszczynska.jpg" },
+  { name: "Małgorzata Kos", role: "mgr kosmetologii", img: "/media/team/malgorzata-kos.jpg" },
+  { name: "Anna Kiełbińska", role: "Kosmetolog", img: "/media/team/anna-kielbinska.jpg" },
+  { name: "Kasia", role: "Fryzjerka · managerka", img: "/media/team/kasia.jpg" },
+  { name: "Luda", role: "Fryzjerka", img: "/media/team/luda.jpg" },
+  { name: "Nikola", role: "Fryzjerka", img: "/media/team/nikola.jpg" },
+  { name: "Agata", role: "Fryzjerka", img: "/media/team/agata.jpg" },
+  { name: "Angelika", role: "Fryzjerka", img: "/media/team/angelika.jpg" },
+  { name: "Sofiia Zielińska", role: "Koordynatorka recepcji", img: "/media/team/sofiia-zielinska.jpg" },
 ];
 
 
@@ -25,12 +33,12 @@ export function Expert() {
           </header>
 
           <div className="eks__copy reveal">
-            <p className="eks__role">Kosmetologia · laseroterapia · modelowanie sylwetki · makijaż permanentny</p>
+            <p className="eks__role">Kosmetologia · laseroterapia · modelowanie sylwetki · makijaż permanentny · fryzjerstwo</p>
             <p className="lead eks__bio">Każda z nas specjalizuje się w innej dziedzinie, dlatego zabieg wykonuje osoba, która zna go najlepiej. Zespół prowadzi Anastazja Brusnitsena, założycielka salonu i certyfikowana trenerka makijażu permanentnego.</p>
             <ul className="eks__facts">
               <li><b>14+</b><span>lat w branży</span></li>
               <li><b>2012</b><span>rok otwarcia salonu</span></li>
-              <li><b>3&nbsp;000+</b><span>zadowolonych klientek</span></li>
+              <li><b>48&nbsp;000+</b><span>klientek od 2012</span></li>
             </ul>
           </div>
 
