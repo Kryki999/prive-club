@@ -193,8 +193,8 @@ export const REEL_INFO: Record<string, { desc?: string; poster?: string }> = {
 export const REEL_OFFER: Record<string, { label: string; href: string }> = {
   // działy ze starej strony salonu (kafle oferty) — docelowo nowe podstrony
   "Laseroterapia": { label: "Laseroterapia", href: "/laseroterapia" },
-  "Modelowanie sylwetki": { label: "Modelowanie sylwetki", href: "https://prive-club.pl/modelowanie-sylwetki/" },
-  "Kosmetologia estetyczna": { label: "Kosmetologia estetyczna", href: "https://prive-club.pl/kosmetologia-estetyczna/" },
+  "Modelowanie sylwetki": { label: "Modelowanie sylwetki", href: "/modelowanie-sylwetki" },
+  "Kosmetologia estetyczna": { label: "Kosmetologia estetyczna", href: "/kosmetologia-estetyczna" },
   "Włosy": { label: "Oferta włosy", href: "#wlosy" },
   "Twarz": { label: "Oferta kosmetologia", href: "#kosmetologia" },
   "Kosmetologia": { label: "Oferta kosmetologia", href: "#kosmetologia" },
@@ -218,8 +218,8 @@ export const FLAGSHIP: Flagship[] = [
   { name: "Dermapen 4.0", cat: "Kosmetologia estetyczna", for: "Mezoterapia mikroigłowa z egzosomami: tekstura, pory, blask", img: "/media/cards/dermapen.jpg", href: `${OLD}/kosmetologia-estetyczna/mezoterapia-mikroiglowa/` },
   { name: "Radiofrekwencja mikroigłowa", cat: "Kosmetologia estetyczna", for: "Blizny, rozszerzone pory i utrata jędrności", img: "/media/cards/mikroiglowa.jpg", href: `${OLD}/kosmetologia-estetyczna/` },
   { name: "Stymulatory tkankowe", cat: "Kosmetologia estetyczna", for: "Jędrność, gęstość i nawilżenie skóry", img: "/media/cards/stymulatory.jpg", href: `${OLD}/kosmetologia-estetyczna/` },
-  { name: "Fala uderzeniowa BTL X-Wave", cat: "Modelowanie sylwetki", for: "Cellulit i wiotkość skóry", img: "/media/cards/modelowanie.jpg", href: `${OLD}/modelowanie-sylwetki/` },
-  { name: "Endermologia LPG Alliance", cat: "Modelowanie sylwetki", for: "Cellulit, obrzęki i modelowanie sylwetki", img: "/media/stills/vid-endermologia.jpg", href: `${OLD}/modelowanie-sylwetki/` },
+  { name: "Fala uderzeniowa BTL X-Wave", cat: "Modelowanie sylwetki", for: "Cellulit i wiotkość skóry", img: "/media/cards/modelowanie.jpg", href: "/modelowanie-sylwetki" },
+  { name: "Endermologia LPG Alliance", cat: "Modelowanie sylwetki", for: "Cellulit, obrzęki i modelowanie sylwetki", img: "/media/stills/vid-endermologia.jpg", href: "/modelowanie-sylwetki" },
   { name: "Karboksyterapia", cat: "Kosmetologia estetyczna", for: "Cienie pod oczami, rozstępy i cellulit", img: "/media/cards/karboksyterapia.jpg", href: `${OLD}/kosmetologia-estetyczna/` },
   { name: "Kuracja Dr Cyj", cat: "Włosy", for: "Wypadanie i osłabienie włosów", img: "/media/cards/skora-glowy.jpg", href: `${OLD}/leczenie-wypadajacych-wlosow/` },
 ];

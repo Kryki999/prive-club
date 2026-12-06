@@ -2,6 +2,16 @@ import Image from "next/image";
 import type { Category } from "@/data/kategorie";
 import { TpCarousel } from "./TpCarousel";
 import { HairArt } from "./HairArt";
+import { BodyArt } from "./BodyArt";
+import { CollagenArt } from "./CollagenArt";
+import { PeelArt } from "./PeelArt";
+import { ItemsRail } from "./ItemsRail";
+import { DeviceLab } from "./DeviceLab";
+import { FaceMap, EffectTimeline } from "./FaceMap";
+import { PeelPicker } from "./PeelPicker";
+import { Knowledge } from "./Knowledge";
+
+const ART = { hair: HairArt, body: BodyArt, collagen: CollagenArt, peel: PeelArt };
 
 /* Szablon strony działu (np. Laseroterapia). Kolejność: obietnica i film → wybór zabiegu po problemie
    → dlaczego jedno światło działa na różne problemy → efekty → wizyta → sprzęt → bezpieczeństwo → pytania.
@@ -17,7 +27,7 @@ export function CategoryPage({ c }: { c: Category }) {
         <div className="lc-hero__frame">
           <div className="lc-hero__media" data-media={c.scene}></div>
           <div className="lc-hero__in">
-            <nav className="tp-crumb lc-hero__crumb" aria-label="Ścieżka"><a href="/">Strona główna</a><span aria-hidden="true">/</span><a href="#zabiegi">{c.name}</a></nav>
+            <nav className="tp-crumb lc-hero__crumb" aria-label="Ścieżka"><a href="/">Strona główna</a><span aria-hidden="true">/</span><a href="#zabiegi">{c.crumb ?? c.name}</a></nav>
             <h1 className={`display lc-hero__t${(c.name + c.nameEm).length > 18 ? " lc-hero__t--long" : ""}`}>{c.name} <em>{c.nameEm}</em></h1>
             <p className="lc-hero__lead">{c.promise}</p>
             <div className="tp-hero__cta lc-hero__cta">
@@ -41,7 +51,8 @@ export function CategoryPage({ c }: { c: Category }) {
       <section className="tp-sec" id="zabiegi">
         <div className="tp-in">
           <div className="tp-head"><h2 className="h2 tp-h">Z czym możemy <em>Ci pomóc</em></h2><p className="tp-sub">Wybierz problem, a pokażemy, jak wygląda zabieg, ile trwa seria i ile kosztuje.</p></div>
-          <div className="lc-grid">
+          {c.filters ? <ItemsRail items={c.items} filters={c.filters} /> : (
+          <div className={`lc-grid${c.items.length > 8 ? " lc-grid--dense" : ""}`}>
             {c.items.map((it) => (
               <a key={it.name} className="lc-card" href={it.href}>
                 <span className="lc-card__img"><Image src={it.img} alt="" fill sizes="(max-width: 760px) 40vw, 33vw" />{it.from && <span className="lc-card__from">{it.from}</span>}</span>
@@ -60,6 +71,7 @@ export function CategoryPage({ c }: { c: Category }) {
               </span>
             </a>
           </div>
+          )}
         </div>
       </section>
 
@@ -67,7 +79,7 @@ export function CategoryPage({ c }: { c: Category }) {
       {c.how && (
         <section className="tp-sec">
           <div className="tp-in tp-how">
-            <div className="tp-how__art">{c.how.art === "hair" && <HairArt />}</div>
+            <div className="tp-how__art">{(() => { const A = ART[c.how.art]; return <A />; })()}</div>
             <div className="tp-how__copy">
               <h2 className="h2 tp-h">Jak to <em>działa</em></h2>
               <p className="tp-intro">{c.how.intro}</p>
@@ -78,16 +90,54 @@ export function CategoryPage({ c }: { c: Category }) {
         </section>
       )}
 
+      {/* 3 · AUTORSKI ELEMENT DZIAŁU — urządzenia w akcji / mapa twarzy z osią efektu / dobieracz peelingu */}
+      {c.feature?.kind === "devices" && (
+        <section className="tp-sec">
+          <div className="tp-in">
+            <div className="tp-head"><h2 className="h2 tp-h">{c.feature.title[0]} <em>{c.feature.title[1]}</em></h2><p className="tp-sub">{c.feature.lead}</p></div>
+            <DeviceLab f={c.feature} />
+          </div>
+        </section>
+      )}
+      {c.feature?.kind === "face" && (
+        <>
+          <section className="tp-sec">
+            <div className="tp-in">
+              <div className="tp-head"><h2 className="h2 tp-h">{c.feature.title[0]} <em>{c.feature.title[1]}</em></h2><p className="tp-sub">{c.feature.lead}</p></div>
+              <FaceMap f={c.feature} />
+            </div>
+          </section>
+          <section className="tp-sec">
+            <div className="tp-in">
+              <div className="tp-head"><h2 className="h2 tp-h">{c.feature.timeline.title[0]} <em>{c.feature.timeline.title[1]}</em></h2><p className="tp-sub">{c.feature.timeline.lead}</p></div>
+              <EffectTimeline t={c.feature.timeline} />
+            </div>
+          </section>
+        </>
+      )}
+      {c.feature?.kind === "peels" && (
+        <>
+          <section className="tp-sec">
+            <div className="tp-in">
+              <div className="tp-head"><h2 className="h2 tp-h">{c.feature.title[0]} <em>{c.feature.title[1]}</em></h2><p className="tp-sub">{c.feature.lead}</p></div>
+              <PeelPicker f={c.feature} />
+            </div>
+          </section>
+        </>
+      )}
+
+      {c.targets && ((t) => (
+        <>
       {/* 3 · JEDNO ŚWIATŁO, RÓŻNE CELE */}
       <section className="tp-sec">
         <div className="tp-in">
           <div className="lc-tg">
             <div className="lc-tg__copy">
-              <h2 className="h2 tp-h">{c.targets.title ? <>{c.targets.title[0]} <em>{c.targets.title[1]}</em></> : <>Jedno światło, <em>różne cele</em></>}</h2>
-              <p className="tp-sub">{c.targets.lead}</p>
+              <h2 className="h2 tp-h">{t.title ? <>{t.title[0]} <em>{t.title[1]}</em></> : <>Jedno światło, <em>różne cele</em></>}</h2>
+              <p className="tp-sub">{t.lead}</p>
             </div>
             <ul className="lc-tg__list">
-              {c.targets.list.map((t) => (
+              {t.list.map((t) => (
                 <li key={t.name}><span className="lc-tg__dot" style={{ ["--tone" as string]: t.tone }} aria-hidden="true" /><b>{t.name}</b><span>{t.hit}</span></li>
               ))}
             </ul>
@@ -95,13 +145,16 @@ export function CategoryPage({ c }: { c: Category }) {
         </div>
       </section>
 
+        </>
+      ))(c.targets)}
+
       {c.ba.length > 0 && (
         <>
       {/* 4 · EFEKTY */}
       <section className="tp-sec">
         <div className="tp-in">
           <div className="tp-head"><h2 className="h2 tp-h">Efekty <em>przed i po</em></h2><p className="tp-sub">Prawdziwe efekty z naszego salonu. Po lewej przed, po prawej po serii zabiegów.</p></div>
-          <TpCarousel className="tp-ba lc-ba" label="Efekty przed i po">
+          <TpCarousel className={`tp-ba lc-ba lc-ba--${c.ba.length}`} label="Efekty przed i po">
             {c.ba.map((b) => (
               <a className="bai" key={b.img} href={b.href}>
                 <span className="ba ba--split" style={{ ["--pos" as string]: "50%" }}>
@@ -117,6 +170,13 @@ export function CategoryPage({ c }: { c: Category }) {
         </div>
       </section>
         </>
+      )}
+
+      {/* 4b · OKIEM KOSMETOLOGA — wiedza ze źródłami (opcjonalne) */}
+      {c.knowledge && (
+        <section className="tp-sec">
+          <div className="tp-in"><Knowledge k={c.knowledge} /></div>
+        </section>
       )}
 
       {/* 5 · WIZYTA */}

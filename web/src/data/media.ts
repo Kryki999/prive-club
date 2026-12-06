@@ -18,6 +18,11 @@ export const MEDIA: MediaMap = {
     // strona działu Laseroterapia: laser wide.mp4 9–19 s (głowica IPL, zbliżenia, specjalistka); telefon: pionowa pętla z rolek
     // dział Leczenie wypadających włosów: materiały/leczenie…/dr cyj…/wideo/9.mp4 1–11 s; telefon: pionowa pętla mezoterapii skóry głowy
     wlosy: { loop: "/media/scenes/wlosy.mp4", poster: "/media/scenes/wlosy.jpg", loopM: "/media/loops/vid-mezoterapia-glowy.mp4", posterM: "/media/stills/vid-mezoterapia-glowy.jpg" },
+    // działy (12.2026): Modelowanie — fala-uderzeniowa-gdansk…mp4 9–19 s; Estetyczna — Dermapen 4.0/wideo/dermapen-gdansk.mp4 7–17 s;
+    // Pielęgnacyjna i peelingi — gotowe video/peeling chemiczny wide.mp4 3,5–13,5 s; telefon: pionowe pętle z rolek
+    sylwetka: { loop: "/media/scenes/sylwetka.mp4", poster: "/media/scenes/sylwetka.jpg", loopM: "/media/reels/fala-loop.mp4", posterM: "/media/reels/fala-loop.jpg" },
+    estetyczna: { loop: "/media/scenes/estetyczna.mp4", poster: "/media/scenes/estetyczna.jpg", loopM: "/media/loops/vid-osocze.mp4", posterM: "/media/stills/vid-osocze.jpg" },
+    pielegnacja: { loop: "/media/scenes/pielegnacja.mp4", poster: "/media/scenes/pielegnacja.jpg", loopM: "/media/loops/vid-tradzik.mp4", posterM: "/media/stills/vid-tradzik.jpg" },
     laser: { loop: "/media/scenes/laser.mp4", poster: "/media/scenes/laser.jpg", loopM: "/media/reels/laser-loop.mp4", posterM: "/media/reels/laser-loop.jpg" },
     // film o salonie z lektorem (przycisk ▶ w hero) — gotowe video/Ogolna.mp4, 42 s, pionowy
     film: { full: "/media/reels/konsultacja.mp4", poster: "/media/reels/konsultacja-loop.jpg" },
@@ -32,6 +37,10 @@ export const MEDIA: MediaMap = {
     "Blizny":                      { loop: "/media/reels/blizny-loop.mp4",        full: "/media/reels/blizny.mp4",        poster: "/media/reels/blizny-loop.jpg" },        // gotowe video/blizny.mp4
     "Laser na przebarwienia":      { loop: "/media/reels/laser-loop.mp4",         full: "/media/reels/laser.mp4",         poster: "/media/reels/laser-loop.jpg" },         // gotowe video/laser.mp4
     "Konsultacja i analiza skóry": { loop: "/media/reels/konsultacja-loop.mp4",   full: "/media/reels/konsultacja.mp4",   poster: "/media/reels/konsultacja-loop.jpg" },   // gotowe video/Ogolna.mp4
+    "Leczenie wypadających włosów": { full: "/media/reels/mezoterapia-glowy.mp4", poster: "/media/stills/vid-mezoterapia-glowy.jpg" },  // przycisk filmu na stronie działu (bez pętli — inaczej skrypt wstawia w przycisk wideo)
+    "Modelowanie sylwetki":        { full: "/media/reels/fala.mp4", poster: "/media/reels/fala-loop.jpg", still: "/media/cards/modelowanie.jpg" }, // strona działu (bez pętli); still: karta zdjecia/4/post/8.jpg
+    "Kosmetologia estetyczna":     { full: "/media/reels/osocze-peptydy.mp4", poster: "/media/stills/vid-osocze.jpg" }, // strona działu
+    "Kosmetologia pielęgnacyjna":  { full: "/media/reels/tradzik.mp4", poster: "/media/stills/vid-tradzik.jpg" },     // strona działu
     "Laseroterapia":               { full: "/media/reels/laser.mp4", poster: "/media/kategorie/laser/film.jpg" },  // strona działu
     "Zamykanie naczynek":          { full: "/media/reels/laser.mp4", poster: "/media/zabiegi/naczynka/film.jpg" },  // podstrona zabiegu: film do odpalenia (bez pętli w tle)
     "Laser na trądzik różowaty":   { loop: "/media/reels/tradzik-rozowaty-loop.mp4", full: "/media/reels/tradzik-rozowaty.mp4", poster: "/media/reels/tradzik-rozowaty-loop.jpg" }, // LASEROTERAPIA/laser trądzik/wideo/zabieg-na-tradzik-rozowaty-gdansk.mp4 (16:9, kadr 9:16 za akcją)
@@ -63,7 +72,6 @@ export const MEDIA: MediaMap = {
     "Kosmetologia":                { still: "/media/cards/kosmetologia.jpg" },     // zdjecia/9/post/13.jpg
     "Peelingi i laser":            { still: "/media/cards/peelingi-laser.jpg" },   // zdjecia/6/post/7.jpg
     "Makijaż permanentny":         { still: "/media/cards/pmu.jpg" },              // tymczasowo z permanentny-anastazja.pl (image_6483441-3.jpg), do podmiany na zdjęcie od Anastazji
-    "Modelowanie sylwetki":        { still: "/media/cards/modelowanie.jpg" },      // zdjecia/4/post/8.jpg
     "Karboksyterapia i lipoliza":  { still: "/media/cards/karboksyterapia.jpg" },  // zdjecia/8/stories/15.jpg
     "Depilacja":                   { still: "/media/cards/depilacja.jpg" },        // zdjecia/8/post/12.jpg (do potwierdzenia przez salon, czy to depilacja)
     "Panowie: Kosmetolog dla panów": { still: "/media/cards/panowie-twarz.jpg" },    // zdjecia/10/post/3.jpg
