@@ -109,6 +109,12 @@ export function SheetMenu({ depts, search, base }: { depts: NavDept[]; search: N
   return (
     <div className="nsh">
       <SearchBox list={search} />
+      {/* Konfigurator wyżej (po usunięciu dolnego paska to jego główne wejście na telefonie): dla osób, które nie znają nazw zabiegów */}
+      <button type="button" className="nsh__cfg" data-mpm-open="" onClick={() => (document.querySelector('[data-burger][aria-expanded="true"]') as HTMLElement | null)?.click()}>
+        <span className="nsh__cfg-ic"><svg><use href="#i-plus" /></svg></span>
+        <span className="nsh__cfg-t"><b>Konfigurator zabiegów</b><span>Nie wiesz, co wybrać? Wskaż, co Ci przeszkadza.</span></span>
+        <Arrow />
+      </button>
       <div className="nsh__depts">
         {depts.map((d) => (
           <div className={`nsh__d${open === d.href ? " is-open" : ""}`} key={d.href}>
@@ -125,7 +131,6 @@ export function SheetMenu({ depts, search, base }: { depts: NavDept[]; search: N
         ))}
       </div>
       <div className="nsh__pages">
-        <button type="button" data-mpm-open="" onClick={() => (document.querySelector('[data-burger][aria-expanded="true"]') as HTMLElement | null)?.click()}>Konfigurator zabiegów <svg><use href="#i-plus" /></svg></button>
         <a href="/o-nas">O nas <Arrow /></a>
         <a href="/kontakt">Kontakt <Arrow /></a>
       </div>
