@@ -1,4 +1,5 @@
 /* Powtarzalne elementy strony głównej (dawniej generatory build.py / gen2.py). */
+import { baStyle } from "@/data/ba-ar";
 import type { BeforeAfter, OfferPanel, Opinion, ReelItem, VideoItem, World, Ph } from "@/data/home";
 import { HANDLE } from "@/data/home";
 import Image from "next/image";
@@ -140,7 +141,7 @@ export function OpinionCard({ o }: { o: Opinion }) {
 export function BeforeAfterItem({ slug: k, title, start, split }: BeforeAfter) {
   if (split != null) return (
     <figure className="bai">
-      <div className="ba ba--split" style={{ "--pos": `${split}%` } as CSSProperties}>
+      <div className="ba ba--split" style={baStyle(`/media/ba/${k}.jpg`, `${split}%`)}>
         <Image className="media" src={`/media/ba/${k}.jpg`} alt={`${title}: przed (po lewej) i po (po prawej)`} fill sizes="(max-width: 900px) 78vw, 30vw" />
         <span className="tag tag--glass ba__lbl ba__lbl--l">Przed</span>
         <span className="tag tag--solid ba__lbl ba__lbl--r">Po</span>

@@ -1,5 +1,5 @@
 // Typy mapy problemów
-export type GroupKey = "las" | "mik" | "ini" | "mod" | "pee" | "pie" | "dep" | "hc";
+export type GroupKey = "las" | "mik" | "ini" | "mod" | "pee" | "pie" | "dep" | "pig" | "hc";
 export type Treatment = [name: string, group: GroupKey, still: string];
 export type Problem = { key: string; name: string; t: string[] };
 export type Zone = { id: string; name: string; view: "f" | "b"; still: string; problems: Problem[] };
@@ -64,7 +64,18 @@ const T: Record<string, Treatment> = {
   manual: ["Oczyszczanie manualne", "pie", "filar-twarz"],
   mikro:  ["Mikrodermabrazja", "pie", "filar-twarz"],
   pcaoxy: ["Oxygenating Trio PCA", "pie", "filar-twarz"],
-  hc:     ["Przeszczep włosów Hair Clinic Privé", "hc", "panowie-wlosy"]
+  hc:     ["Przeszczep włosów Hair Clinic Privé", "hc", "panowie-wlosy"],
+  // 12.2026: zabiegi, które dostały podstrony, a nie miały punktu na sylwetce
+  karboC: ["Karboksyterapia ciała", "mod", "karboksyterapia"],
+  mezoOk: ["Mezoterapia pod oczy", "ini", "panowie-twarz"],
+  vital:  ["Mezoterapia z Vital Injector", "ini", "panowie-twarz"],
+  scar:   ["Usuwanie blizn ScarINK", "mik", "kosmetologia"],
+  neo:    ["NeoLift Fusion Therapy", "pie", "filar-twarz"],
+  scan:   ["Analiza skóry Dermo Detector", "pie", "filar-twarz"],
+  retin:  ["Retinol Stem Cell Frax DermaQuest", "pee", "peelingi-laser"],
+  hibi:   ["Hibiscus Mandelic Peel DermaQuest", "pee", "peelingi-laser"],
+  jess:   ["Peeling Jessnera", "pee", "peelingi-laser"],
+  smp:    ["Trychopigmentacja skóry głowy", "pig", "panowie-wlosy"]
 };
 
 const GROUPS: Record<GroupKey, string> = {
@@ -75,6 +86,7 @@ const GROUPS: Record<GroupKey, string> = {
   pee: "Peelingi medyczne",
   pie: "Pielęgnacja i masaż",
   dep: "Depilacja",
+  pig: "Mikropigmentacja",
   hc:  "Hair Clinic Privé"
 };
 
@@ -89,32 +101,32 @@ const P: Record<string, string> = {
 
 // wspólne listy
 const L = {
-  wyp: ["mezo", "prp", "prf", "cyj", "karbo", "hc", "dpex"],
+  wyp: ["mezo", "prp", "prf", "cyj", "karbo", "hc", "dpex", "smp"],
   dlOdm: ["mezo", "stym", "karbo", "prp", "prf", "ssr", "dp", "rfm", "guna", "led"],
   dlPrz: ["elight", "pca", "ssr", "dp", "prx"],
-  dek: ["dp", "karbo", "rfm", "prp", "prf", "mezo", "stym", "bio", "prx", "pqage", "fer", "mlift", "mpeel", "ssr", "guna", "peel"],
-  brzRoz: ["dpprp", "rfm", "karbo", "prp", "prf", "mezo", "bio"],
+  dek: ["dp", "karboC", "rfm", "prp", "prf", "mezo", "stym", "bio", "prx", "pqage", "fer", "mlift", "mpeel", "ssr", "guna", "peel", "retin", "jess"],
+  brzRoz: ["dpprp", "scar", "rfm", "karboC", "prp", "prf", "mezo", "bio"],
   brzJed: ["dp", "rfm", "storz", "xwave", "lpg", "cavi", "guna"],
-  szyBl: ["dp", "mezo", "prf", "prp", "karbo", "bio"],
+  szyBl: ["dp", "mezo", "prf", "prp", "karbo", "bio", "scar"],
   szyOdm: ["ssr", "prf", "stym", "rfm", "dp", "geneo", "mezo", "mlift", "mpeel", "prp", "pqage", "sky", "biop", "prx", "pca", "elift", "rf", "karbo"],
   szyWio: ["rfm", "mezo", "prp", "stym", "karbo", "dp"],
   szyZm: ["rfm", "dp", "mezo", "prf", "prp", "stym", "mlift", "mpeel", "pqage", "sky", "biop", "prx", "pca", "efoto", "karbo", "elift", "rf", "geneo"],
   tw: {
-    blizny: ["dp", "bio", "rfm", "prp", "peel"],
-    oczy: ["karbo", "mezo", "stym", "prf", "prp", "rfm", "dp"],
-    zmarszczki: ["rfm", "dp", "mezo", "prf", "prp", "stym", "mlift", "mpeel", "pqage", "sky", "biop", "prx", "pca", "fer", "ssr", "karbo", "elift", "rf", "geneo", "kobido", "masaz", "led", "storzf", "guna"],
+    blizny: ["dp", "bio", "rfm", "prp", "peel", "scar", "jess"],
+    oczy: ["mezoOk", "karbo", "mezo", "stym", "prf", "prp", "rfm", "dp"],
+    zmarszczki: ["rfm", "dp", "mezo", "prf", "prp", "stym", "mlift", "mpeel", "pqage", "sky", "biop", "prx", "pca", "fer", "ssr", "karbo", "elift", "rf", "geneo", "kobido", "masaz", "led", "storzf", "guna", "retin", "neo", "hibi"],
     podbrodek: ["lipo", "cavi", "elift", "karbo", "storzf"],
     naczynka: ["elightN"],
-    owal: ["elift", "cavi", "stym", "aqua", "prf", "guna", "kobido", "mlift"],
-    przebarwienia: ["elight", "ssr", "led", "pca", "mpeel", "mlift", "azel", "biop", "bio", "prx", "dp", "mezo"],
-    pory: ["dp", "rfm", "pca", "bio", "prx", "pump", "geneo"],
-    suchosc: ["nmf", "oxy", "dp", "mezo", "geneo", "prp", "prf", "stym", "pcaoxy", "kobido"],
+    owal: ["elift", "cavi", "stym", "aqua", "prf", "guna", "kobido", "mlift", "neo"],
+    przebarwienia: ["elight", "ssr", "led", "pca", "mpeel", "mlift", "azel", "biop", "bio", "prx", "dp", "mezo", "retin", "jess", "scan"],
+    pory: ["dp", "rfm", "pca", "bio", "prx", "pump", "geneo", "hibi", "scan"],
+    suchosc: ["nmf", "oxy", "dp", "mezo", "geneo", "prp", "prf", "stym", "pcaoxy", "kobido", "vital", "scan"],
     oczyszczanie: ["geneo", "manual", "oxy", "kaw", "mikro"],
-    tradzik: ["elightR", "elightT", "pca", "azel", "ross", "nmf", "mezo", "stym", "karbo", "dp", "led"],
-    jedrnosc: ["rfm", "dp", "mezo", "stym", "prp", "prf", "mlift", "mpeel", "kobido", "efoto", "elift", "storzf"],
+    tradzik: ["elightR", "elightT", "pca", "azel", "ross", "nmf", "mezo", "stym", "karbo", "dp", "led", "jess", "hibi"],
+    jedrnosc: ["rfm", "dp", "mezo", "stym", "prp", "prf", "mlift", "mpeel", "kobido", "efoto", "elift", "storzf", "neo", "retin"],
     objetosc: ["mezo", "stym", "prx", "prp", "prf", "dp", "rfm", "pqage"],
-    blask: ["peel", "pca", "fer", "prx", "geneo", "oxy", "dp", "rfm", "mezo", "stym", "prp", "prf", "efoto", "pqage"],
-    wiotkosc: ["dp", "rfm", "stym", "mezo", "mlift", "mpeel", "prp", "efoto", "karbo", "kobido", "masaz", "storzf", "elift", "prx", "geneo"]
+    blask: ["peel", "pca", "fer", "prx", "geneo", "oxy", "dp", "rfm", "mezo", "stym", "prp", "prf", "efoto", "pqage", "hibi", "scan"],
+    wiotkosc: ["dp", "rfm", "stym", "mezo", "mlift", "mpeel", "prp", "efoto", "karbo", "kobido", "masaz", "storzf", "elift", "prx", "geneo", "neo", "vital"]
   }
 };
 
@@ -128,21 +140,21 @@ const common: Record<string, [string, string[], string?][]> = {
   pachy: [["owlosienie", ["shr"]]],
   intymne: [["owlosienie", ["shr"]]],
   posladki: [
-    ["cellulit", ["lpg", "storz", "xwave", "cavi", "karbo", "lipo"]],
-    ["jedrnosc", ["lpg", "storz", "cavi", "karbo", "guna", "mezo"]],
-    ["wiotkosc", ["storz", "lpg", "karbo", "cavi", "rfmprp", "dpprp", "mezo"]],
-    ["rozstepy", ["dpprp", "karbo", "rfm", "stym", "bio"]],
-    ["blizny", ["dp", "bio", "rfm", "prp", "peel"]],
+    ["cellulit", ["lpg", "storz", "xwave", "cavi", "karboC", "lipo"]],
+    ["jedrnosc", ["lpg", "storz", "cavi", "karboC", "guna", "mezo"]],
+    ["wiotkosc", ["storz", "lpg", "karboC", "cavi", "rfmprp", "dpprp", "mezo"]],
+    ["rozstepy", ["dpprp", "scar", "karboC", "rfm", "stym", "bio"]],
+    ["blizny", ["scar", "dp", "bio", "rfm", "prp", "peel"]],
     ["owlosienie", ["shr"]]
   ],
   nogi: [
-    ["cellulit", ["lpg", "cavi", "karbo", "storz", "xwave", "lipo", "mezo"]],
-    ["tluszcz", ["lpg", "lipo", "storz", "cavi", "karbo"]],
+    ["cellulit", ["lpg", "cavi", "karboC", "storz", "xwave", "lipo", "mezo"]],
+    ["tluszcz", ["lpg", "lipo", "storz", "cavi", "karboC"]],
     ["obrzeki", ["storz", "lpg", "cavi"]],
-    ["jedrnosc", ["lpg", "storz", "xwave", "dp", "karbo", "cavi"]],
-    ["wiotkosc", ["rfm", "storz", "xwave", "lpg", "cavi", "karbo"]],
-    ["rozstepy", ["bio", "dpprp", "karbo", "rfmprp", "storz", "prp"]],
-    ["blizny", ["dp", "karbo", "bio", "led", "rfm"]],
+    ["jedrnosc", ["lpg", "storz", "xwave", "dp", "karboC", "cavi"]],
+    ["wiotkosc", ["rfm", "storz", "xwave", "lpg", "cavi", "karboC"]],
+    ["rozstepy", ["bio", "scar", "dpprp", "karboC", "rfmprp", "storz", "prp"]],
+    ["blizny", ["scar", "dp", "karboC", "bio", "led", "rfm"]],
     ["owlosienie", ["shr"]]
   ]
 };
@@ -170,10 +182,10 @@ const zonesK: Record<string, [string, string[], string?][]> = {
   dlonie: [["odmladzanie", L.dlOdm], ["przebarwienia", L.dlPrz], ["owlosienie", ["shr", "wosk"]]],
   pachy: common.pachy,
   brzuch: [
-    ["cellulit", ["storz", "xwave", "lpg", "cavi", "karbo", "lipo", "mezo"], "Cellulit i tkanka tłuszczowa"],
+    ["cellulit", ["storz", "xwave", "lpg", "cavi", "karboC", "lipo", "mezo"], "Cellulit i tkanka tłuszczowa"],
     ["jedrnosc", L.brzJed, "Utrata jędrności i wiotkość"],
     ["rozstepy", L.brzRoz],
-    ["cesarka", ["dp", "rfm", "karbo", "prpmik", "led", "bio", "prf"]]
+    ["cesarka", ["scar", "dp", "rfm", "karboC", "prpmik", "led", "bio", "prf"]]
   ],
   intymne: common.intymne,
   posladki: common.posladki,
@@ -187,7 +199,7 @@ const zonesM: Record<string, [string, string[], string?][]> = {
   dlonie: [["owlosienie", ["shr", "wosk"]], ["odmladzanie", L.dlOdm], ["przebarwienia", L.dlPrz]],
   pachy: common.pachy,
   brzuch: [
-    ["tluszcz", ["storz", "xwave", "lpg", "cavi", "karbo", "lipo"]],
+    ["tluszcz", ["storz", "xwave", "lpg", "cavi", "karboC", "lipo"]],
     ["jedrnosc", L.brzJed, "Utrata jędrności i wiotkość"],
     ["rozstepy", L.brzRoz],
     ["owlosienie", ["shr"]]
@@ -195,9 +207,9 @@ const zonesM: Record<string, [string, string[], string?][]> = {
   intymne: common.intymne,
   posladki: [
     ["cellulit", ["lpg", "storz", "xwave", "lipo"]],
-    ["jedrnosc", ["lpg", "storz", "cavi", "karbo", "guna", "mezo"]],
-    ["wiotkosc", ["storz", "lpg", "karbo", "cavi", "rfmprp", "dpprp", "mezo"]],
-    ["rozstepy", ["dpprp", "karbo", "rfm", "stym", "bio"]],
+    ["jedrnosc", ["lpg", "storz", "cavi", "karboC", "guna", "mezo"]],
+    ["wiotkosc", ["storz", "lpg", "karboC", "cavi", "rfmprp", "dpprp", "mezo"]],
+    ["rozstepy", ["dpprp", "scar", "karboC", "rfm", "stym", "bio"]],
     ["blizny", ["dp", "bio", "rfm", "prp"]],
     ["owlosienie", ["shr"]]
   ],

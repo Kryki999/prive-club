@@ -12,7 +12,7 @@ const CATS: Cat[] = [
     tags: ["Fala uderzeniowa", "Endermologia LPG", "Cavi Lipo", "Karboksyterapia"] },
   { name: "Kosmetologia estetyczna", img: "/media/cards/mikroiglowa.jpg", href: "/kosmetologia-estetyczna",
     tags: ["Stymulatory", "Osocze", "Mezoterapia", "Dermapen 4.0"] },
-  { name: "Kosmetologia pielęgnacyjna i peelingi chemiczne", img: "/media/cards/kosmetologia.jpg", href: "/kosmetologia-pielegnacyjna",
+  { name: "Kosmetologia pielęgnacyjna i peelingi", img: "/media/cards/kosmetologia.jpg", href: "/kosmetologia-pielegnacyjna",
     tags: ["Peelingi", "Oxybrazja", "Oczyszczanie", "Masaż kobido"] },
   { name: "Leczenie wypadających włosów", img: "/media/cards/skora-glowy.jpg", href: "/leczenie-wypadajacych-wlosow",
     tags: ["Mezoterapia", "Osocze i fibryna", "Dr Cyj Hair Filler", "Trychopigmentacja"] },
@@ -20,7 +20,7 @@ const CATS: Cat[] = [
     tags: ["Brwi", "Usta"] },
 ];
 
-const MEN = { img: "/media/cards/panowie-cialo.jpg", href: `${OLD}/zabiegi-dla-panow/`, tags: ["Depilacja laserowa", "Stymulatory", "Lipoliza", "Fryzjer męski"] };
+const MEN = { img: "/media/cards/panowie-cialo.jpg", href: "/zabiegi-dla-panow", tags: ["Depilacja laserowa", "Stymulatory", "Lipoliza", "Fryzjer męski"] };
 
 const Arrow = () => <svg aria-hidden="true"><use href="#i-arrow" /></svg>;
 
@@ -37,7 +37,7 @@ export function SayScene() {
         {CATS.map((c) => (
           <a key={c.name} className={`otile${c.big ? " otile--big" : ""}`} href={c.href}>
             <span className="otile__img">
-              <Image src={c.img} alt="" fill sizes={c.big ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 760px) 50vw, 25vw"} style={c.pos ? { objectPosition: c.pos } : undefined} />
+              <Image src={c.img} alt={c.name} fill sizes={c.big ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 760px) 50vw, 25vw"} style={c.pos ? { objectPosition: c.pos } : undefined} />
             </span>
             <span className="otile__body">
               <span className="otile__name">{c.name}</span>

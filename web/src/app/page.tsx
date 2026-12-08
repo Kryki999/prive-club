@@ -18,11 +18,19 @@ import { Final } from "@/components/home/Final";
 import { Footer } from "@/components/home/Footer";
 import { Overlays } from "@/components/home/Overlays";
 import { ConfiguratorModal } from "@/components/home/ConfiguratorModal";
+import { SalonLd } from "@/components/Ld";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta("/", {
+  title: "Privé Beauty & Hair | Kosmetologia, laseroterapia i fryzjer w Gdańsku",
+  description: "Salon kosmetologii i fryzjer w centrum Gdańska. Laseroterapia, kosmetologia estetyczna, modelowanie sylwetki i włosy. Zabiegi dobieramy po diagnozie skóry.",
+});
 
 export default function Home() {
   return (
     <>
       <IconSprite />
+      <SalonLd />
       <Nav />
       <main>
         <Hero />

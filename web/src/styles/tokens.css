@@ -73,8 +73,8 @@
 
   /* Tekst — śliwkowa czerń, nigdy czysta #000 */
   --ink: #1b1219;
-  --ink-2: #5f5059;
-  --ink-3: #8e7f88;
+  --ink-2: #43373f;      /* 12.2026: ciemniej — opisy były za blade na płótnie */
+  --ink-3: #6e6169;
   --ink-inverse: #fbf7fa;
 
   /* Akcent — fiolet marki (śliwka). Jedyny mocny kolor: akcja, aktywny stan, jedno słowo w nagłówku. */
@@ -182,14 +182,14 @@
   --t-h3: 800 clamp(26px, 2.4vw, 36px) / 0.95 var(--font-sans);
   --t-h4: 600 clamp(17px, 1.3vw, 19px) / 1.3 var(--font-sans);
   --t-num: 300 clamp(54px, 5vw, 78px) / 0.95 var(--font-sans);
-  --t-lead: 400 clamp(17px, 1.35vw, 20px) / 1.55 var(--font-sans);
-  --t-body: 400 16px / 1.62 var(--font-sans);
-  --t-small: 400 14px / 1.5 var(--font-sans);
+  --t-lead: 500 clamp(17px, 1.3vw, 20px) / 1.5 var(--font-sans);
+  --t-body: 400 17px / 1.6 var(--font-sans);
+  --t-small: 400 15px / 1.5 var(--font-sans);
   /* Etykiety (kicker, caption, tagi): Archivo zwężone (stretch 82%), wersaliki, rozstrzelone.
      v0.2: przyciski i nawigacja = zwykłe zdania (Archivo 600, 100%), jak w ploy.ai — kontrast do mega-nagłówków. */
   --t-ui: 600 15px / 1 var(--font-sans);
   --t-label: 600 14px / 1.1 var(--font-sans);
-  --t-caption: 500 12px / 1.2 var(--font-sans);
+  --t-caption: 600 12.5px / 1.2 var(--font-sans);
   --stretch-display: 66%;
   --stretch-h3: 74%;
   --stretch-label: 82%;

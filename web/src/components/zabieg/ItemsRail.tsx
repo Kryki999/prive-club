@@ -4,6 +4,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Category } from "@/data/kategorie";
+import { attachRail, type Rail } from "@/lib/rail";
 
 const Arrow = () => <svg aria-hidden="true"><use href="#i-arrow" /></svg>;
 
@@ -11,6 +12,7 @@ export function ItemsRail({ items, filters }: { items: Category["items"]; filter
   const [f, setF] = useState<string | null>(null);
   const [edge, setEdge] = useState({ l: true, r: false });
   const ref = useRef<HTMLDivElement>(null);
+  const rail = useRef<Rail | null>(null);
   const list = f ? items.filter((i) => !i.goals || i.goals.includes(f)) : items;
 
   const upd = () => {
@@ -26,41 +28,15 @@ export function ItemsRail({ items, filters }: { items: Category["items"]; filter
     t.addEventListener("scroll", upd, { passive: true });
     window.addEventListener("resize", upd);
 
-    /* przeciąganie myszką (na dotyku przewija przeglądarka); po przeciągnięciu klik nie otwiera karty */
-    let x0 = 0, s0 = 0, down = false, moved = false;
-    const pd = (e: PointerEvent) => { if (e.pointerType !== "mouse" || e.button !== 0) return; down = true; moved = false; x0 = e.clientX; s0 = t.scrollLeft; };
-    const pm = (e: PointerEvent) => {
-      if (!down) return;
-      const dx = e.clientX - x0;
-      if (!moved && Math.abs(dx) > 6) { moved = true; t.classList.add("is-drag"); t.setPointerCapture(e.pointerId); }
-      if (moved) t.scrollLeft = s0 - dx;
-    };
-    const pu = () => {
-      if (!down) return;
-      down = false;
-      if (!moved) return;
-      const first = t.children[0] as HTMLElement | undefined;
-      const st = (first?.offsetWidth ?? 300) + parseFloat(getComputedStyle(t).columnGap || "14");
-      const to = Math.round(t.scrollLeft / st) * st;
-      t.classList.remove("is-drag");
-      t.scrollTo({ left: to, behavior: "smooth" });
-    };
-    const clk = (e: MouseEvent) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } };
-    const nodrag = (e: DragEvent) => e.preventDefault();
-    t.addEventListener("pointerdown", pd); t.addEventListener("pointermove", pm);
-    t.addEventListener("pointerup", pu); t.addEventListener("pointercancel", pu);
-    t.addEventListener("click", clk, true); t.addEventListener("dragstart", nodrag);
+    const r = attachRail(t, ".lc-card");
+    rail.current = r;
     return () => {
       t.removeEventListener("scroll", upd); window.removeEventListener("resize", upd);
-      t.removeEventListener("pointerdown", pd); t.removeEventListener("pointermove", pm);
-      t.removeEventListener("pointerup", pu); t.removeEventListener("pointercancel", pu);
-      t.removeEventListener("click", clk, true); t.removeEventListener("dragstart", nodrag);
+      r.destroy();
+      rail.current = null;
     };
   }, [f]);
-  const go = (d: number) => {
-    const t = ref.current;
-    if (t) t.scrollBy({ left: d * t.clientWidth * 0.8, behavior: "smooth" });
-  };
+  const go = (d: number) => rail.current?.go(d);
 
   return (
     <div className="lc-rail">
@@ -79,7 +55,7 @@ export function ItemsRail({ items, filters }: { items: Category["items"]; filter
       <div className="lc-rail__track" ref={ref}>
         {list.map((it) => (
           <a key={it.name} className="lc-card" href={it.href}>
-            <span className="lc-card__img"><Image src={it.img} alt="" fill sizes="(max-width: 760px) 74vw, 26vw" />{it.from && <span className="lc-card__from">{it.from}</span>}</span>
+            <span className="lc-card__img"><Image src={it.img} alt={it.name} fill sizes="(max-width: 760px) 74vw, 26vw" />{it.from && <span className="lc-card__from">{it.from}</span>}</span>
             <span className="lc-card__body">
               <span className="lc-card__name">{it.name}</span>
               <span className="lc-card__tags">{it.tags.map((t) => <span key={t} className="otile__tag">{t}</span>)}</span>
@@ -87,7 +63,7 @@ export function ItemsRail({ items, filters }: { items: Category["items"]; filter
             </span>
           </a>
         ))}
-        <a className="lc-card lc-card--cta" href="#kontakt">
+        <a className="lc-card lc-card--cta" href="#kontakt" data-book="form" data-book-src="Karta: Nie wiesz, co wybrać?" data-book-what="Nie wiem jeszcze, chcę porady">
           <span className="lc-card__body">
             <span className="lc-card__name">Nie wiesz, który zabieg wybrać?</span>
             <span className="lc-card__txt">Na konsultacji ocenimy skórę i dobierzemy zabieg do Twojego problemu.</span>

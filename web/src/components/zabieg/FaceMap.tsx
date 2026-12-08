@@ -9,7 +9,7 @@ type F = Extract<Feature, { kind: "face" }>;
 const Arrow = () => <svg aria-hidden="true"><use href="#i-arrow" /></svg>;
 /* podświetlenie okolicy na zdjęciu: środek x/y i rozmiar w % */
 const GLOW: Record<string, [number, number, number, number]> = {
-  czolo: [48, 30, 44, 16], oczy: [48, 50, 52, 12], policzki: [48, 62, 58, 20], owal: [48, 82, 38, 16], szyja: [48, 96, 34, 12],
+  czolo: [48, 30, 44, 16], oczy: [48, 50, 52, 12], policzki: [48, 62, 58, 20], owal: [46, 79, 42, 14], szyja: [48, 93, 30, 12],
 };
 
 export function FaceMap({ f }: { f: F }) {
@@ -33,18 +33,26 @@ export function FaceMap({ f }: { f: F }) {
         <div className="fcm__tabs" role="group" aria-label="Okolica twarzy">
           {f.zones.map((x) => <button key={x.id} type="button" aria-pressed={x.id === cur} onClick={() => setCur(x.id)}>{x.name}</button>)}
         </div>
-        <h3 className="fcm__t">{z.name}</h3>
-        <ul className="fcm__list">
-          {z.items.map((it) => (
-            <li key={it.name}>
-              <a href={it.href}>
-                <span><b>{it.name}</b><small>{it.hit}</small></span>
-                {it.from && <em>{it.from}</em>}
-                <span className="fcm__go" aria-hidden="true"><Arrow /></span>
-              </a>
-            </li>
+        {/* wszystkie okolice w jednej komórce siatki: panel ma stałą wysokość (największej listy),
+            więc twarz obok nie skacze przy zmianie okolicy z 3 na 4 zabiegi */}
+        <div className="fcm__stack">
+          {f.zones.map((zz) => (
+            <div key={zz.id} className={`fcm__zone${zz.id === cur ? " is-on" : ""}`} aria-hidden={zz.id !== cur} inert={zz.id !== cur}>
+              <h3 className="fcm__t">{zz.name}</h3>
+              <ul className="fcm__list">
+                {zz.items.map((it) => (
+                  <li key={it.name}>
+                    <a href={it.href}>
+                      <span><b>{it.name}</b><small>{it.hit}</small></span>
+                      {it.from && <em>{it.from}</em>}
+                      <span className="fcm__go" aria-hidden="true"><Arrow /></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </div>
   );

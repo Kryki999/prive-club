@@ -8,8 +8,10 @@ import { SiteRuntime } from "@/components/SiteRuntime";
 import { Rich } from "@/components/Rich";
 import { Nav } from "@/components/home/Nav";
 import { Footer } from "@/components/home/Footer";
+import { BookingSheet } from "@/components/booking/BookingSheet";
 import { BOOKSY, PHONE } from "@/data/home";
 import { PROMOS, promoBySlug } from "@/data/promos";
+import { pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return PROMOS.map((p) => ({ slug: p.slug }));
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = promoBySlug(slug);
   if (!p) return {};
-  return { title: `${p.title.replace(/\*/g, "")}: promocja | Privé Beauty & Hair`, description: p.card };
+  return pageMeta(`/promocje/${slug}`, { title: `${p.title.replace(/\*/g, "")}: promocja | Privé Beauty & Hair`, description: p.card });
 }
 
 export default function PromoPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -33,6 +35,7 @@ export default function PromoPage({ params }: { params: Promise<{ slug: string }
         </Suspense>
       </main>
       <Footer base="/" />
+      <BookingSheet />
       <SiteRuntime />
     </>
   );
@@ -70,6 +73,7 @@ async function PromoBody({ params }: { params: Promise<{ slug: string }> }) {
             </div>
             <div className="pr__ctas">
               <a className="btn btn-primary" href={BOOKSY}>Zarezerwuj w Booksy <span className="btn__ic"><svg><use href="#i-arrow-ur" /></svg></span></a>
+              <a className="btn btn-ghost" href="#kontakt" data-book="form" data-book-src="Strona promocji" data-book-what={`Promocja: ${p.title.replace(/\*/g, "")}`}>Zapytaj o promocję <span className="btn__ic"><svg><use href="#i-chat" /></svg></span></a>
               <a className="btn btn-ghost" href={PHONE.href}>Zadzwoń <span className="btn__ic"><svg><use href="#i-phone" /></svg></span></a>
             </div>
             <p className="pr__fine">Szczegóły i warunki promocji potwierdzisz przy rezerwacji lub telefonicznie.</p>

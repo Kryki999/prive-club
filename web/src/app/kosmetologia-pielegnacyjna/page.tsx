@@ -7,18 +7,19 @@ import { Overlays } from "@/components/home/Overlays";
 import { ConfiguratorModal } from "@/components/home/ConfiguratorModal";
 import { CategoryPage } from "@/components/zabieg/CategoryPage";
 import { CARE } from "@/data/kategorie";
+import { PageLd } from "@/components/Ld";
+import { pageMeta } from "@/lib/seo";
 
-/* PROTOTYP strony działu — ukryty przed Google do czasu zatwierdzenia treści przez salon. */
-export const metadata = {
-  title: "Kosmetologia pielęgnacyjna i peelingi chemiczne w Gdańsku | Privé Beauty & Hair",
+export const metadata = pageMeta("/kosmetologia-pielegnacyjna", {
+  title: "Kosmetologia pielęgnacyjna i peelingi w Gdańsku | Privé Beauty & Hair",
   description: "Oczyszczanie, oxybrazja, masaż Kobido, Dottore, NeoLift i peelingi chemiczne: BioRePeel, PRX-T33, PQAge, DermaQuest. Centrum Gdańska.",
-  robots: { index: false, follow: false },
-};
+});
 
 export default function Page() {
   return (
     <>
       <IconSprite />
+      <PageLd path="/kosmetologia-pielegnacyjna" name="Kosmetologia pielęgnacyjna i peelingi" service={false} />
       <Nav base="/" />
       <main className="tp">
         <CategoryPage c={CARE} />

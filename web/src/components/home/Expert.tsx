@@ -1,25 +1,12 @@
 import Image from "next/image";
 import { DragRow } from "./DragRow";
+import { TEAM } from "@/data/salon";
 
 /* ═══ 09 · ZESPÓŁ PRIVÉ — ciemny panel w ramce: „Pasja do piękna / Zespół Privé”, karuzela pionowych zdjęć
    specjalistek (imię, nazwisko i tytuł na dole zdjęcia; karuzela płynie cały czas, w kółko), opis zespołu i fakty.
    ZDJĘCIA I PODPISY TYMCZASOWE: kadry z materiałów salonu. Do zebrania od salonu: pionowe portrety całego zespołu
    (to samo tło i światło), imię i nazwisko, tytuł (np. magister kosmetologii). Julia Płackowska — imię z filmu salonu. */
 
-type Member = { name: string; role: string; img: string; pos?: string };
-const TEAM: Member[] = [
-  { name: "Anastazja Brusnitsena", role: "Założycielka · kosmetolog i linergistka", img: "/media/team/anastazja.jpg" },
-  { name: "Julia Płackowska", role: "mgr kosmetologii", img: "/media/team/julia-plackowska.jpg" },
-  { name: "Monika Reszczyńska", role: "mgr kosmetologii", img: "/media/team/monika-reszczynska.jpg" },
-  { name: "Małgorzata Kos", role: "mgr kosmetologii", img: "/media/team/malgorzata-kos.jpg" },
-  { name: "Anna Kiełbińska", role: "Kosmetolog", img: "/media/team/anna-kielbinska.jpg" },
-  { name: "Kasia", role: "Fryzjerka · managerka", img: "/media/team/kasia.jpg" },
-  { name: "Luda", role: "Fryzjerka", img: "/media/team/luda.jpg" },
-  { name: "Nikola", role: "Fryzjerka", img: "/media/team/nikola.jpg" },
-  { name: "Agata", role: "Fryzjerka", img: "/media/team/agata.jpg" },
-  { name: "Angelika", role: "Fryzjerka", img: "/media/team/angelika.jpg" },
-  { name: "Sofiia Zielińska", role: "Koordynatorka recepcji", img: "/media/team/sofiia-zielinska.jpg" },
-];
 
 
 export function Expert() {

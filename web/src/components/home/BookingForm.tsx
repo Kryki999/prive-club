@@ -1,25 +1,12 @@
 "use client";
-/* Pigułka rezerwacji w finale. Na razie bez wysyłki — docelowo: server action / CRM albo przekierowanie do Booksy. */
+/* Finał każdej strony: formularz konsultacji wprost na stronie (bez dodatkowego kliknięcia).
+   Na podstronie zabiegu pole „Czego dotyczy” podpowiada nazwę zabiegu z nagłówka strony. */
+import { useEffect, useState } from "react";
+import { ConsultForm } from "@/components/booking/ConsultForm";
+import { whatOf } from "@/lib/lead";
+
 export function BookingForm() {
-  return (
-    <form className="book reveal" onSubmit={(e) => e.preventDefault()}>
-      <label className="book__f">
-        <span className="sr">Usługa</span>
-        <select defaultValue="Fryzjerstwo">
-          <option>Fryzjerstwo</option>
-          <option>Kosmetologia</option>
-          <option>Trychologia</option>
-          <option>Konsultacja</option>
-          <option>Akademia</option>
-        </select>
-      </label>
-      <label className="book__f book__f--grow">
-        <span className="sr">Telefon</span>
-        <input type="tel" placeholder="Twój numer telefonu" autoComplete="tel" />
-      </label>
-      <button className="btn btn-primary btn-sm" type="submit">
-        Umów wizytę <span className="btn__ic"><svg><use href="#i-arrow" /></svg></span>
-      </button>
-    </form>
-  );
+  const [what, setWhat] = useState("");
+  useEffect(() => { setWhat(whatOf(null)); }, []);
+  return <div className="final__form reveal"><ConsultForm inline what={what} place="Sekcja: Umów swoją wizytę (dół strony)" /></div>;
 }

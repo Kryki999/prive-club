@@ -1,3 +1,4 @@
+import { BookingSheet } from "@/components/booking/BookingSheet";
 const I = ({ id }: { id: string }) => <svg><use href={`#i-${id}`} /></svg>;
 
 export function Overlays() {
@@ -32,7 +33,7 @@ export function Overlays() {
               </div>
               <div className="rp__foot">
                 <p className="rp__t" data-rp-title=""></p>
-                <a className="btn btn-light rp__book" href="#kontakt" data-rp-link="">Umów wizytę <span className="btn__ic"><I id="cal" /></span></a>
+                <a className="btn btn-light rp__book" href="#kontakt" data-rp-link="" data-book="">Umów wizytę <span className="btn__ic"><I id="cal" /></span></a>
                 <a className="rp__more" href="#oferta" data-rp-link="" data-rp-offer=""><span data-rp-offer-l=""></span><I id="arrow" /></a>
               </div>
               <div className="rp__ctrl">
@@ -52,18 +53,16 @@ export function Overlays() {
             <h2 className="rp__h" data-rp-title=""></h2>
             <p className="rp__d" data-rp-desc=""></p>
             <div className="rp__btns">
-              <a className="btn btn-book" href="#kontakt" data-rp-link="">Umów wizytę <span className="btn__ic"><I id="cal" /></span></a>
-              <a className="btn btn-ghost" href="#oferta" data-rp-link="" data-rp-offer=""><span data-rp-offer-l=""></span></a>
+              <a className="btn btn-book" href="#kontakt" data-rp-link="" data-book="">Umów wizytę <span className="btn__ic"><I id="cal" /></span></a>
+              <a className="btn btn-ghost btn--noic" href="#oferta" data-rp-link="" data-rp-offer=""><span data-rp-offer-l=""></span></a>
             </div>
-            <div className="rp__more-sec">
-              <span className="rp__k">Więcej z tej sekcji</span>
-              <ol className="rp__list" data-rp-list=""></ol>
-            </div>
+            <ol className="rp__list" data-rp-list="" hidden></ol>
           </aside>
         </div>
       </div>
 
-      <div className="mobile-cta mobile-cta--fixed"><a className="mobile-cta__tel" href="tel:+48506815708" aria-label="Zadzwoń: +48 506 815 708"><svg><use href="#i-phone" /></svg></a><button className="btn btn-primary btn-sm mobile-cta__cfg" type="button" data-mpm-open="" aria-haspopup="dialog">Konfigurator zabiegów <span className="btn__ic"><svg><use href="#i-plus" /></svg></span></button></div>
+      <BookingSheet />
+      <div className="mobile-cta mobile-cta--fixed"><a className="mobile-cta__tel" href="tel:+48506815708" aria-label="Zadzwoń: +48 506 815 708"><svg><use href="#i-phone" /></svg></a><button className="btn btn-primary btn-sm mobile-cta__cfg" type="button" data-mpm-open="" aria-haspopup="dialog">Konfigurator <span className="btn__ic"><svg><use href="#i-plus" /></svg></span></button><a className="btn btn-book btn-sm mobile-cta__book" href="#kontakt" data-book="">Umów się</a></div>
     </>
   );
 }

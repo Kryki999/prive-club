@@ -11,9 +11,23 @@ const LOBES = [
 ];
 const BUMPS = [52, 148, 244, 340, 436, 528];
 
-export function BodyArt() {
+/* Warianty dla podstron zabiegów (ta sama tkanka, inne narzędzie i inny efekt):
+   wave — fala uderzeniowa (kręgi od głowicy), cavi — ultradźwięki i mikropęcherzyki w płatach tłuszczu,
+   lpg — głowica z rolkami zasysa i roluje fałd skóry, drenaż, co2 — igła i pęcherzyki CO₂, lepsze ukrwienie. */
+export type BodyVariant = "wave" | "cavi" | "lpg" | "co2";
+const NOTES: Record<BodyVariant, [string, string, string]> = {
+  wave: ["Fala dociera w głąb tkanki", "Lepsze krążenie i drenaż", "Skóra gładsza i jędrniejsza"],
+  cavi: ["Ultradźwięki tworzą mikropęcherzyki", "Komórki tłuszczowe oddają tłuszcz", "Masaż wspiera drenaż"],
+  lpg: ["Rolki zasysają i rolują skórę", "Krążenie i drenaż przyspieszają", "Skóra gładsza i jędrniejsza"],
+  co2: ["CO₂ podany cienką igłą", "Tkanka lepiej ukrwiona i dotleniona", "Skóra produkuje więcej kolagenu"],
+};
+const BUBBLES = [[40, 236], [62, 268], [138, 226], [160, 262], [132, 290], [236, 240], [254, 276], [330, 232], [352, 266], [326, 292], [428, 238], [446, 272], [520, 250]];
+const GAS = [[214, 168], [238, 160], [262, 172], [288, 162], [312, 174], [336, 164], [226, 186], [302, 190], [250, 196], [326, 198], [276, 204]];
+
+export function BodyArt({ variant = "wave" }: { variant?: BodyVariant }) {
+  const N = NOTES[variant];
   return (
-    <div className="ipl bda" aria-hidden="true">
+    <div className={`ipl bda bda--${variant}`} aria-hidden="true">
       <div className="ipl__stage">
         <svg className="ipl__svg" viewBox="0 0 560 380">
           <defs>
@@ -45,28 +59,59 @@ export function BodyArt() {
             <rect x="0" y="124" width="560" height="3" fill="#e5b39d" />
           </g>
 
+          {/* kawitacja: mikropęcherzyki w płatach tłuszczu */}
+          {variant === "cavi" && (
+            <g className="bda__bubs">
+              {BUBBLES.map(([x, y], k) => <circle key={k} className="bda__bub" cx={x} cy={y} r={5 + (k % 3) * 2} style={{ animationDelay: `${(k % 5) * 0.12}s` }} />)}
+              {[0, 1, 2].map((k) => <path key={k} className="bda__us" d={`M${238 - k * 18} ${150 + k * 22} Q 280 ${170 + k * 30} ${322 + k * 18} ${150 + k * 22}`} style={{ animationDelay: `${k * 0.25}s` }} />)}
+            </g>
+          )}
+          {/* karboksyterapia: pęcherzyki CO₂ rozchodzą się w skórze */}
+          {variant === "co2" && (
+            <g className="bda__gas">
+              {GAS.map(([x, y], k) => <circle key={k} className="bda__g" cx={x} cy={y} r={4 + (k % 3) * 1.6} style={{ animationDelay: `${(k % 6) * 0.1}s` }} />)}
+            </g>
+          )}
+
           {/* fala: kręgi rozchodzące się od głowicy w głąb tkanki */}
-          <g className="bda__waves">
+          {variant === "wave" && <g className="bda__waves">
             {[0, 1, 2].map((k) => (
               <circle key={k} className="bda__wave" cx="280" cy="122" r="40" style={{ animationDelay: `${k * 0.4}s` }} />
             ))}
-          </g>
+          </g>}
 
-          {/* głowica urządzenia */}
-          <g className="bda__head">
-            <rect x="262" y="-10" width="36" height="96" rx="12" fill="url(#bdaHead)" stroke="#a9b8c1" strokeWidth="1.2" />
-            <rect x="254" y="82" width="52" height="30" rx="10" fill="#dfe7eb" stroke="#a9b8c1" strokeWidth="1.2" />
-            <rect x="262" y="108" width="36" height="8" rx="4" fill="#8fa7b4" />
-          </g>
+          {/* głowica urządzenia: inna dla każdego zabiegu */}
+          {(variant === "wave" || variant === "cavi") && (
+            <g className="bda__head">
+              <rect x="262" y="-10" width="36" height="96" rx="12" fill="url(#bdaHead)" stroke="#a9b8c1" strokeWidth="1.2" />
+              <rect x={variant === "cavi" ? 246 : 254} y="82" width={variant === "cavi" ? 68 : 52} height="30" rx="14" fill="#dfe7eb" stroke="#a9b8c1" strokeWidth="1.2" />
+              <rect x={variant === "cavi" ? 254 : 262} y="108" width={variant === "cavi" ? 52 : 36} height="8" rx="4" fill={variant === "cavi" ? "#7fb8c9" : "#8fa7b4"} />
+            </g>
+          )}
+          {variant === "lpg" && (
+            <g className="bda__lpg">
+              <path className="bda__fold" d="M206 126 C 236 126, 248 96, 280 96 S 324 126, 354 126 Z" />
+              <rect x="226" y="40" width="108" height="58" rx="22" fill="url(#bdaHead)" stroke="#a9b8c1" strokeWidth="1.2" />
+              <g className="bda__roll"><circle cx="246" cy="106" r="15" fill="#e8eef1" stroke="#a9b8c1" strokeWidth="1.5" /><path d="M236 106h20M246 96v20" stroke="#a9b8c1" strokeWidth="1.5" /></g>
+              <g className="bda__roll"><circle cx="314" cy="106" r="15" fill="#e8eef1" stroke="#a9b8c1" strokeWidth="1.5" /><path d="M304 106h20M314 96v20" stroke="#a9b8c1" strokeWidth="1.5" /></g>
+              <path d="M280 40V-10" stroke="#a9b8c1" strokeWidth="10" strokeLinecap="round" />
+            </g>
+          )}
+          {variant === "co2" && (
+            <g className="bda__ndl">
+              <path d="M360 20 L 300 150" stroke="#9aa9b2" strokeWidth="3" strokeLinecap="round" />
+              <rect x="350" y="-30" width="22" height="56" rx="6" transform="rotate(25 361 -2)" fill="url(#bdaHead)" stroke="#a9b8c1" strokeWidth="1.2" />
+            </g>
+          )}
 
           <g className="ipl__lbls">
             <text x="548" y="176" textAnchor="end">skóra</text>
             <text x="548" y="372" textAnchor="end">tkanka podskórna</text>
           </g>
         </svg>
-        <span className="ipl__note bda__note--1">Fala dociera w głąb tkanki</span>
-        <span className="ipl__note bda__note--2">Lepsze krążenie i drenaż</span>
-        <span className="ipl__note bda__note--3">Skóra gładsza i jędrniejsza</span>
+        <span className="ipl__note bda__note--1">{N[0]}</span>
+        <span className="ipl__note bda__note--2">{N[1]}</span>
+        <span className="ipl__note bda__note--3">{N[2]}</span>
       </div>
     </div>
   );

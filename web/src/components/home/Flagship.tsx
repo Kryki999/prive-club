@@ -2,6 +2,7 @@
 /* Zabiegi flagowe: jeden panel pod kafelkami oferty, w nim karuzela konkretnych zabiegów.
    Kafle wyżej = działy (cała oferta). Diagnostyka jest w sekcji „Najpierw diagnoza, potem zabieg” (VisitSteps). */
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { attachRail, type Rail } from "@/lib/rail";
 import Image from "next/image";
 import { FLAGSHIP, HAIR_TOP } from "@/data/home";
 
@@ -31,7 +32,7 @@ export function HairTop() {
   return (
     <FlagCarousel id="fryzjer" tone="hair" title={<>Salon <em>fryzjerski</em></>} items={HAIR_TOP} more="Szczegóły usługi" navLabel="usługi fryzjerskie"
       lead="Fryzjer i stylizacja, przedłużanie, rekonstrukcja i keratyna. W tym samym miejscu co zabiegi."
-      first={{ name: "Cała oferta fryzjerska", for: "Strzyżenie, koloryzacja, pielęgnacja i stylizacja. Dla kobiet i mężczyzn.", btn: "Zobacz ofertę", href: "https://prive-club.pl/fryzjer/" }}
+      first={{ name: "Cała oferta fryzjerska", for: "Strzyżenie, koloryzacja, pielęgnacja i stylizacja. Dla kobiet i mężczyzn.", btn: "Zobacz ofertę", href: "/fryzjer" }}
       cta={{ text: "Masz pytanie o włosy?", b: "Zadzwoń do salonu", href: "tel:+48506815708" }} />
   );
 }
@@ -40,6 +41,7 @@ function FlagCarousel({ id, title, lead, items, more, navLabel, first, last, cta
   const total = items.length + (first ? 1 : 0) + (last ? 1 : 0);
   const names = [...(first ? [first.name] : []), ...items.map((f) => f.name), ...(last ? [last.btn] : [])];
   const track = useRef<HTMLDivElement>(null);
+  const rail = useRef<Rail | null>(null);
   const [cur, setCur] = useState(0);
   // kropki pod karuzelą: aktywna = karta przy lewej krawędzi (na końcu przewijania — ostatnia)
   useEffect(() => {
@@ -52,52 +54,17 @@ function FlagCarousel({ id, title, lead, items, more, navLabel, first, last, cta
       setCur(end ? total - 1 : Math.round(t.scrollLeft / step));
     };
     t.addEventListener("scroll", on, { passive: true });
-    // przeciąganie myszką (na dotyku przewija przeglądarka); po przeciągnięciu klik w kartę nie otwiera linku
-    let x0 = 0, s0 = 0, down = false, moved = false;
-    const pd = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse" || e.button !== 0) return;
-      down = true; moved = false; x0 = e.clientX; s0 = t.scrollLeft;
-    };
-    const pm = (e: PointerEvent) => {
-      if (!down) return;
-      const dx = e.clientX - x0;
-      if (!moved && Math.abs(dx) > 6) { moved = true; t.classList.add("is-drag"); t.setPointerCapture(e.pointerId); }
-      if (moved) t.scrollLeft = s0 - dx;
-    };
-    const pu = () => {
-      if (!down) return;
-      down = false;
-      if (moved) {
-        t.classList.remove("is-drag");
-        const card = t.querySelector<HTMLElement>(".fcard");
-        const step = (card?.offsetWidth ?? 300) + parseFloat(getComputedStyle(t).columnGap || "14");
-        t.scrollTo({ left: Math.round(t.scrollLeft / step) * step, behavior: "smooth" });
-      }
-    };
-    const clk = (e: MouseEvent) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } };
-    t.addEventListener("pointerdown", pd);
-    t.addEventListener("pointermove", pm);
-    t.addEventListener("pointerup", pu);
-    t.addEventListener("pointercancel", pu);
-    t.addEventListener("click", clk, true);
+    // przeciąganie, strzałki i dociąganie do kart: wspólny, płynny ruch (src/lib/rail.ts)
+    const r = attachRail(t, ".fcard");
+    rail.current = r;
     return () => {
       t.removeEventListener("scroll", on);
-      t.removeEventListener("pointerdown", pd); t.removeEventListener("pointermove", pm);
-      t.removeEventListener("pointerup", pu); t.removeEventListener("pointercancel", pu);
-      t.removeEventListener("click", clk, true);
+      r.destroy();
+      rail.current = null;
     };
   }, [total]);
-  const to = (k: number) => {
-    const t = track.current;
-    const card = t?.querySelectorAll<HTMLElement>(".fcard")[k];
-    if (t && card) t.scrollTo({ left: card.offsetLeft - t.offsetLeft - parseFloat(getComputedStyle(t).paddingLeft), behavior: "smooth" });
-  };
-  const go = (d: number) => {
-    const t = track.current;
-    if (!t) return;
-    const card = t.querySelector<HTMLElement>(".fcard");
-    t.scrollBy({ left: d * ((card?.offsetWidth ?? 300) + 14) * 2, behavior: "smooth" });
-  };
+  const to = (k: number) => rail.current?.to(k);
+  const go = (d: number) => rail.current?.go(d);
   return (
     <div className="fwrap">
       <section className={`panel panel--lilac flag${tone ? ` flag--${tone}` : ""}`} id={id} aria-labelledby={`${id}-t`}>
@@ -128,7 +95,7 @@ function FlagCarousel({ id, title, lead, items, more, navLabel, first, last, cta
           {items.map((f) => (
             <a key={f.name} className="fcard" href={f.href} draggable={false}>
               <span className="fcard__img">
-                <Image src={f.img} alt="" fill sizes="(max-width: 760px) 72vw, 300px" draggable={false} />
+                <Image src={f.img} alt={f.name} fill sizes="(max-width: 760px) 72vw, 300px" draggable={false} />
               </span>
               <span className="fcard__body">
                 <span className="fcard__name">{f.name}</span>
@@ -153,7 +120,7 @@ function FlagCarousel({ id, title, lead, items, more, navLabel, first, last, cta
             <button key={n} type="button" role="tab" aria-selected={cur === k} aria-label={n} onClick={() => to(k)} />
           ))}
         </div>
-        {cta && <a className="flag__cta" href={cta.href}>{cta.text} <b>{cta.b}</b> <Arrow /></a>}
+        {cta && <a className="flag__cta" href={cta.href} {...(cta.href === "#kontakt" ? { "data-book": "form", "data-book-what": "Nie wiem jeszcze, chcę porady" } : {})}>{cta.text} <b>{cta.b}</b> <Arrow /></a>}
         </div>
       </section>
     </div>

@@ -20,7 +20,7 @@ export function Hero() {
             </h1>
             <p className="hx__lead">Laseroterapia, kosmetologia i&nbsp;modelowanie sylwetki w&nbsp;centrum Gdańska.<span className="hx__lead-more"> Zabiegi dobieramy po konsultacji i&nbsp;badaniu skóry.</span></p>
             <div className="hx__ctas">
-              <a className="btn btn-book" href="#kontakt">Umów wizytę <span className="btn__ic"><svg><use href="#i-cal" /></svg></span></a>
+              <a className="btn btn-book" href="#kontakt" data-book="" data-book-src="Hero strony głównej">Umów wizytę <span className="btn__ic"><svg><use href="#i-cal" /></svg></span></a>
               {/* film o salonie z lektorem — otwiera się w pionowym odtwarzaczu; wideo w tle gra cały czas */}
               <button className="hx__watch" type="button" data-film-open="">
                 <span className="hx__watch-ic" aria-hidden="true"><svg><use href="#i-play" /></svg></span>

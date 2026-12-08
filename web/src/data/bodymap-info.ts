@@ -54,5 +54,16 @@ export const INFO: Record<string, string> = {
   manual: "Dokładne manualne oczyszczanie skóry z zaskórników.",
   mikro: "Mechaniczne złuszczanie naskórka. Wygładza i odświeża skórę.",
   pcaoxy: "Zabieg PCA Skin Oxygenating Trio. Dotlenia i rozświetla.",
-  hc: "Przeszczepy wykonuje partnerska klinika Hair Clinic Privé. Na konsultacji w salonie podpowiemy, czy to właściwa droga."
+  hc: "Przeszczepy wykonuje partnerska klinika Hair Clinic Privé. Na konsultacji w salonie podpowiemy, czy to właściwa droga.",
+  // 12.2026: zabiegi dodane do konfiguratora
+  karboC: "Medyczny CO₂ podany pod skórę ciała. Poprawia ukrwienie i ujędrnia skórę przy cellulicie, rozstępach i wiotkości.",
+  mezoOk: "Mezoterapia igłowa okolic oczu preparatami do cienkiej skóry: rozjaśnia cienie, nawilża i spłyca drobne zmarszczki.",
+  vital: "Mezoterapia igłowa wykonywana urządzeniem Vital Injector: preparat trafia w skórę równomiernie, w wielu punktach naraz.",
+  scar: "Autorska metoda Privé na blizny i rozstępy: cienkie igły pracują tylko w bliźnie, bez ciepła, i pobudzają skórę do jej przebudowy.",
+  neo: "Zabieg liftingujący, który łączy kilka technologii. Energia dociera w głąb skóry i pobudza ją do produkcji kolagenu i elastyny.",
+  scan: "Analiza skóry na urządzeniu z AI: zdjęcia w różnym świetle pokazują nawilżenie, przebarwienia, naczynka i pory.",
+  retin: "Intensywny peeling DermaQuest z retinolem i roślinnymi komórkami macierzystymi. Spłyca zmarszczki i wyrównuje koloryt.",
+  hibi: "Łagodny peeling DermaQuest z kwasem migdałowym. Wygładza i rozświetla skórę, także wrażliwą i naczyniową.",
+  jess: "Klasyczny, średnio głęboki peeling na trądzik, ślady po nim i przebarwienia. Skóra łuszczy się kilka dni.",
+  smp: "Mikropigmentacja skóry głowy: drobne punkty pigmentu imitują włosy i optycznie zagęszczają fryzurę.",
 };

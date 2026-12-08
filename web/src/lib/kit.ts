@@ -1,6 +1,6 @@
 // @ts-nocheck — zachowania strony przeniesione 1:1 z lookdevu (vanilla DOM). Do stopniowego rozbicia na hooki/komponenty.
 import { MEDIA } from "@/data/media";
-import { REEL_DESC, REEL_INFO, REEL_OFFER } from "@/data/home";
+import { REEL_DESC, REEL_INFO, REEL_OFFER, REEL_PAGE } from "@/data/home";
 declare global { interface Window { __priveKit?: boolean } }
 
 /* Privé — zachowania lookdevu. Bez bibliotek, działa z file://.
@@ -370,7 +370,7 @@ export function initKit(): void {
       const m = film ? SC.film : RL[title];
       const e = typeof m === "string" ? { loop: m } : m || {};
       const info = REEL_INFO[title] || {};
-      return { title, cat, src: e.full || e.loop || "", poster: e.poster || e.still || info.poster || "", desc: info.desc || REEL_DESC, offer: REEL_OFFER[cat] || null };
+      return { title, cat, src: e.full || e.loop || "", poster: e.poster || e.still || info.poster || "", desc: info.desc || REEL_DESC, offer: el.hasAttribute("data-here") ? null : REEL_PAGE[title] || REEL_OFFER[cat] || null };
     };
     const syncMute = () => each("[data-rp-mute]", (b) => {
       b.setAttribute("aria-label", muted ? "Włącz dźwięk" : "Wycisz");
@@ -412,8 +412,9 @@ export function initKit(): void {
       each("[data-rp-title]", (el) => (el.textContent = it.title));
       each("[data-rp-pos]", (el) => (el.textContent = pos));
       $("[data-rp-desc]", rp).textContent = it.desc;
-      each("[data-rp-offer]", (a) => { a.hidden = !it.offer; if (it.offer) a.setAttribute("href", it.offer.href); });
-      each("[data-rp-offer-l]", (el) => (el.textContent = it.offer ? it.offer.label : ""));
+      const off = it.offer && it.offer.href !== location.pathname ? it.offer : null; // link do strony, na której już jesteś, nie ma sensu
+      each("[data-rp-offer]", (a) => { a.hidden = !off; if (off) a.setAttribute("href", off.href); });
+      each("[data-rp-offer-l]", (el) => (el.textContent = off ? off.label : ""));
       const bg = $("[data-rp-bg]", rp);
       it.poster ? (bg.src = it.poster) : bg.removeAttribute("src");
       segs.innerHTML = list.map((_, k) => `<i><b style="width:${k < i ? 100 : 0}%"></b></i>`).join("");
@@ -826,7 +827,8 @@ export function initKit(): void {
     // palca w górę przesuwało przyklejony panel i dolny pasek — to dawało szarpanie. Na telefonie zostaje dolny pasek,
     // na komputerze boczna szyna 01–04. Po wyjściu z paneli nagłówek wraca jak wszędzie.
     const inOffer = document.documentElement.classList.contains("in-offer");
-    if (y < 80 || sheet?.classList.contains("is-open")) nv?.classList.remove("is-hidden");
+    // Komputer: nagłówek zawsze widoczny (telefon i „Umów wizytę” pod ręką), chowa się tylko na telefonie.
+    if (desk.matches || y < 80 || sheet?.classList.contains("is-open")) nv?.classList.remove("is-hidden");
     else if (inOffer) nv?.classList.add("is-hidden");
     else if (dy > 6) nv?.classList.add("is-hidden");
     else if (dy < -6) nv?.classList.remove("is-hidden");

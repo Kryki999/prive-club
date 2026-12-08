@@ -23,7 +23,7 @@ export function VisitSteps() {
             <li className="visit__step" key={s.title}>
               <span className="visit__n"><span>{String(i + 1).padStart(2, "0")}</span></span>
               <div className="visit__body">
-                <span className="visit__img"><Image src={s.img} alt="" fill sizes="(max-width: 900px) 80vw, 30vw" /></span>
+                <span className="visit__img"><Image src={s.img} alt={s.title} fill sizes="(max-width: 900px) 80vw, 30vw" /></span>
                 <h3 className="visit__h">{s.title}</h3>
                 <p className="visit__p">{nbsp(s.text)}</p>
                 <ul className="visit__proof">

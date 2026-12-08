@@ -7,18 +7,19 @@ import { Overlays } from "@/components/home/Overlays";
 import { ConfiguratorModal } from "@/components/home/ConfiguratorModal";
 import { TreatmentPage } from "@/components/zabieg/TreatmentPage";
 import { NACZYNKA } from "@/data/zabiegi";
+import { PageLd } from "@/components/Ld";
+import { pageMeta } from "@/lib/seo";
 
-/* PROTOTYP szablonu podstrony zabiegu — ukryty przed Google do czasu zatwierdzenia treści przez salon. */
-export const metadata = {
+export const metadata = pageMeta("/laseroterapia/zamykanie-naczynek", {
   title: "Laserowe zamykanie naczynek w Gdańsku | Privé Beauty & Hair",
   description: "Pajączki, rumień i trądzik różowaty. Zamykanie naczynek światłem IPL po diagnozie skóry, w centrum Gdańska.",
-  robots: { index: false, follow: false },
-};
+});
 
 export default function Page() {
   return (
     <>
       <IconSprite />
+      <PageLd path="/laseroterapia/zamykanie-naczynek" name="Laserowe zamykanie naczynek" />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={NACZYNKA} />

@@ -1,0 +1,98 @@
+/* Pozyskiwanie klientów: wspólne dane i logika po stronie przeglądarki.
+   - godziny otwarcia salonu (czas warszawski) → „Otwarte do 20:00” / „Otwieramy jutro o 8:00”;
+   - źródło wejścia (pierwsza strona w sesji, UTM, fbclid, gclid, referrer) → trafia do maila ze zgłoszeniem;
+   - zdarzenia do analityki (dataLayer dla Google, fbq dla Pixela Meta), jeśli są na stronie. */
+
+export const PHONE = "+48506815708";
+export const PHONE_L = "506 815 708";
+export const BOOKSY = "https://booksy.com/pl-pl/98864_prive-beauty-hair_salon-kosmetyczny_20383_gdansk";
+
+/* Oferta konsultacji: jedno miejsce na słowa. „Bezpłatna” dopiszemy, gdy salon potwierdzi. */
+export const OFFER = {
+  title: "Umów konsultację",
+  short: "Konsultacja",
+  sub: "Zostaw numer. Oddzwonimy, doradzimy zabieg i dobierzemy termin.",
+};
+
+/* pon.–pt. 8–20, sob. 8–16, niedz. zamknięte */
+const HOURS: Record<number, [number, number] | null> = { 0: null, 1: [8, 20], 2: [8, 20], 3: [8, 20], 4: [8, 20], 5: [8, 20], 6: [8, 16] };
+const DAYS = ["w niedzielę", "w poniedziałek", "we wtorek", "w środę", "w czwartek", "w piątek", "w sobotę"];
+
+export function warsawNow() {
+  const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw", weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
+  const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.find((x) => x.type === "weekday")!.value);
+  const h = Number(p.find((x) => x.type === "hour")!.value) % 24;
+  const m = Number(p.find((x) => x.type === "minute")!.value);
+  return { wd, t: h + m / 60 };
+}
+
+export type Hours = { open: boolean; label: string; callback: string };
+export function salonHours(): Hours {
+  const { wd, t } = warsawNow();
+  const today = HOURS[wd];
+  if (today && t >= today[0] && t < today[1]) return { open: true, label: `Otwarte do ${today[1]}:00`, callback: "Oddzwonimy najszybciej, jak to możliwe, zwykle tego samego dnia." };
+  if (today && t < today[0]) return { open: false, label: `Otwieramy dziś o ${today[0]}:00`, callback: `Salon jest jeszcze zamknięty. Zadzwonimy dziś od ${today[0]}:00.` };
+  for (let k = 1; k <= 7; k++) {
+    const d = (wd + k) % 7, h = HOURS[d];
+    if (h) {
+      const when = k === 1 ? "jutro" : DAYS[d];
+      return { open: false, label: `Otwieramy ${when} o ${h[0]}:00`, callback: `Salon jest teraz zamknięty. Zadzwonimy ${when} od ${h[0]}:00.` };
+    }
+  }
+  return { open: false, label: "", callback: "" };
+}
+
+/* źródło wejścia: zapisane przy pierwszej stronie w sesji, żeby zgłoszenie z trzeciej podstrony dalej wiedziało, z jakiej reklamy przyszło */
+export type Source = { landing: string; ref: string; utm: Record<string, string>; fbclid?: string; gclid?: string; ts: string };
+const KEY = "pv_src";
+export function captureSource() {
+  try {
+    if (sessionStorage.getItem(KEY)) return;
+    const q = new URLSearchParams(location.search);
+    const utm: Record<string, string> = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach((k) => { const v = q.get(k); if (v) utm[k] = v; });
+    const s: Source = { landing: location.pathname + location.search, ref: document.referrer, utm, fbclid: q.get("fbclid") ?? undefined, gclid: q.get("gclid") ?? undefined, ts: new Date().toISOString() };
+    sessionStorage.setItem(KEY, JSON.stringify(s));
+  } catch { /* prywatny tryb: bez źródła */ }
+}
+export function readSource(): Source | null {
+  try { const v = sessionStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch { return null; }
+}
+
+/* zdarzenia: Google (dataLayer) i Meta Pixel (fbq), jeśli są wczytane. Lead = wysłane zgłoszenie, Contact = telefon/Booksy. */
+type W = Window & { dataLayer?: unknown[]; fbq?: (...a: unknown[]) => void };
+export function track(event: "lead" | "phone" | "booksy" | "book_open", data: Record<string, string> = {}) {
+  const w = window as W;
+  try { (w.dataLayer ||= []).push({ event: `pv_${event}`, ...data }); } catch {}
+  try {
+    if (w.fbq) {
+      if (event === "lead") w.fbq("track", "Lead", { content_name: data.what || "Konsultacja" });
+      if (event === "phone" || event === "booksy") w.fbq("track", "Contact", { content_name: event });
+    }
+  } catch {}
+}
+
+/* gdzie na stronie kliknięto: data-book-src najbliżej przycisku, inaczej nagłówek sekcji */
+export function placeOf(el: Element | null): string {
+  if (!el) return "";
+  const own = el.closest("[data-book-src]")?.getAttribute("data-book-src");
+  if (own) return own;
+  const sec = el.closest("section, header, footer, .mobile-cta, .mpm, .rp");
+  if (!sec) return "";
+  if (sec.matches(".mobile-cta")) return "Pasek na dole ekranu";
+  if (sec.matches(".mpm")) return "Konfigurator zabiegów";
+  if (sec.matches(".rp")) return "Odtwarzacz filmów";
+  if (sec.matches("header")) return "Menu";
+  const h = sec.querySelector("h1, h2");
+  return h ? `Sekcja: ${h.textContent?.replace(/\s+/g, " ").trim()}` : "";
+}
+
+/* czego dotyczy: data-book-what, a na podstronie zabiegu nazwa z nagłówka strony */
+export function whatOf(el: Element | null): string {
+  const own = el?.closest("[data-book-what]")?.getAttribute("data-book-what");
+  if (own) return own;
+  if (el?.closest(".rp")) return document.querySelector(".rp [data-rp-title]")?.textContent?.trim() ?? "";
+  // strona główna i strony ogólne (kontakt, o nas, dokumenty, 404): temat zostaje pusty, klientka wpisze sama
+  if (location.pathname === "/" || document.querySelector("main[data-book-generic]")) return "";
+  return document.querySelector("h1")?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+}

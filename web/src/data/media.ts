@@ -20,6 +20,9 @@ export const MEDIA: MediaMap = {
     wlosy: { loop: "/media/scenes/wlosy.mp4", poster: "/media/scenes/wlosy.jpg", loopM: "/media/loops/vid-mezoterapia-glowy.mp4", posterM: "/media/stills/vid-mezoterapia-glowy.jpg" },
     // działy (12.2026): Modelowanie — fala-uderzeniowa-gdansk…mp4 9–19 s; Estetyczna — Dermapen 4.0/wideo/dermapen-gdansk.mp4 7–17 s;
     // Pielęgnacyjna i peelingi — gotowe video/peeling chemiczny wide.mp4 3,5–13,5 s; telefon: pionowe pętle z rolek
+    // Salon fryzjerski: tryptyk z pętli rolek (strzyżenie · rekonstrukcja · True Keratin); Dla panów: gotowe video2/tylkodlakobiet wide.mp4 8–18 s
+    fryzjer: { loop: "/media/scenes/fryzjer.mp4", poster: "/media/scenes/fryzjer.jpg", loopM: "/media/reels/strzyzenie-loop.mp4", posterM: "/media/reels/strzyzenie-loop.jpg" },
+    panowie: { loop: "/media/scenes/panowie.mp4", poster: "/media/scenes/panowie.jpg", loopM: "/media/reels/panowie-loop.mp4", posterM: "/media/reels/panowie-loop.jpg" },
     sylwetka: { loop: "/media/scenes/sylwetka.mp4", poster: "/media/scenes/sylwetka.jpg", loopM: "/media/reels/fala-loop.mp4", posterM: "/media/reels/fala-loop.jpg" },
     estetyczna: { loop: "/media/scenes/estetyczna.mp4", poster: "/media/scenes/estetyczna.jpg", loopM: "/media/loops/vid-osocze.mp4", posterM: "/media/stills/vid-osocze.jpg" },
     pielegnacja: { loop: "/media/scenes/pielegnacja.mp4", poster: "/media/scenes/pielegnacja.jpg", loopM: "/media/loops/vid-tradzik.mp4", posterM: "/media/stills/vid-tradzik.jpg" },
@@ -38,10 +41,44 @@ export const MEDIA: MediaMap = {
     "Laser na przebarwienia":      { loop: "/media/reels/laser-loop.mp4",         full: "/media/reels/laser.mp4",         poster: "/media/reels/laser-loop.jpg" },         // gotowe video/laser.mp4
     "Konsultacja i analiza skóry": { loop: "/media/reels/konsultacja-loop.mp4",   full: "/media/reels/konsultacja.mp4",   poster: "/media/reels/konsultacja-loop.jpg" },   // gotowe video/Ogolna.mp4
     "Leczenie wypadających włosów": { full: "/media/reels/mezoterapia-glowy.mp4", poster: "/media/stills/vid-mezoterapia-glowy.jpg" },  // przycisk filmu na stronie działu (bez pętli — inaczej skrypt wstawia w przycisk wideo)
+    "Salon fryzjerski":            { full: "/media/reels/strzyzenie.mp4", poster: "/media/reels/strzyzenie-loop.jpg" },   // strona działu (bez pętli)
+    "Zabiegi dla panów":           { full: "/media/reels/panowie.mp4", poster: "/media/reels/panowie-loop.jpg" },         // strona działu (bez pętli)
     "Modelowanie sylwetki":        { full: "/media/reels/fala.mp4", poster: "/media/reels/fala-loop.jpg", still: "/media/cards/modelowanie.jpg" }, // strona działu (bez pętli); still: karta zdjecia/4/post/8.jpg
     "Kosmetologia estetyczna":     { full: "/media/reels/osocze-peptydy.mp4", poster: "/media/stills/vid-osocze.jpg" }, // strona działu
     "Kosmetologia pielęgnacyjna":  { full: "/media/reels/tradzik.mp4", poster: "/media/stills/vid-tradzik.jpg" },     // strona działu
     "Laseroterapia":               { full: "/media/reels/laser.mp4", poster: "/media/kategorie/laser/film.jpg" },  // strona działu
+    "Depilacja laserowa SHR":      { full: "/media/reels/depilacja.mp4", poster: "/media/zabiegi/depilacja/film.jpg" },  // podstrona zabiegu: film do odpalenia (bez pętli w tle)
+    "Usuwanie przebarwień":        { full: "/media/reels/przebarwienia.mp4", poster: "/media/zabiegi/przebarwienia/film.jpg" },  // podstrona zabiegu; LASEROTERAPIA/laser przebarwienia/wideo/…gdansk.2.mp4 (16:9 → kadr 9:16)
+    "Trądzik laserem":             { full: "/media/reels/tradzik-rozowaty.mp4", poster: "/media/zabiegi/tradzik/film.jpg" },  // podstrona zabiegu (bez pętli)
+    "Fotoodmładzanie":             { full: "/media/reels/laser.mp4", poster: "/media/zabiegi/fotoodmladzanie/film.jpg" },  // podstrona zabiegu (bez pętli)
+    "Fala uderzeniowa BTL i Storz": { full: "/media/reels/fala.mp4", poster: "/media/zabiegi/fala/film.jpg" },  // podstrona zabiegu (bez pętli)
+    "Cavi Lipo DEX":               { full: "/media/reels/cavi.mp4", poster: "/media/zabiegi/cavi/film.jpg" },  // cavi lipo endermologia/endermologia-gdansk…(1).mp4, kadr 9:16
+    "Mezoterapia igłowa":          { full: "/media/reels/mezoterapia.mp4", poster: "/media/zabiegi/mezo/film.jpg" },  // ESTET…/mezoterapia igłowa/wideo/mezoterapia-igłowa-zabieg.mp4, 22–52 s, kadr 9:16
+    "Mezoterapia pod oczy":        { full: "/media/reels/okolice-oka.mp4", poster: "/media/zabiegi/oczy/film.jpg" },  // gotowe video2/okolice oka.mp4
+    "Dermapen 4.0":                { full: "/media/reels/dermapen.mp4", poster: "/media/zabiegi/dermapen/film.jpg" },  // ESTET…/Dermapen 4.0/wideo/mikro.MP4 (pionowy, z lektorem)
+    "Osocze i fibryna":            { full: "/media/reels/osocze-peptydy.mp4", poster: "/media/zabiegi/osocze/film.jpg" },  // gotowe video2/osocze i peptydy.mp4 (pionowy)
+    "Stymulatory tkankowe":        { full: "/media/reels/stymulatory.mp4", poster: "/media/zabiegi/stym/film.jpg" },  // ESTET…/stymulatory tkankowe/wideo/stymulatory-zazbieg.mp4, 46–78 s, kadr 9:16
+    "RF mikroigłowa":              { full: "/media/reels/rf-mikroiglowa.mp4", poster: "/media/zabiegi/rf/film.jpg" },  // gotowe video2/radiofrekwemcja.mp4, 6–40 s
+    "Usuwanie blizn ScarINK":      { full: "/media/reels/blizny.mp4", poster: "/media/zabiegi/scar/film.jpg" },  // gotowe video/blizny.mp4
+    "Karboksyterapia twarzy":      { full: "/media/reels/karboksyterapia-twarz.mp4", poster: "/media/zabiegi/karbof/film.jpg" },  // ESTET…/karboksyterapia/wideo/karboksytepia twarz.mp4, kadr 9:16
+    "BioRePeel":                   { full: "/media/reels/biorepeel.mp4", poster: "/media/zabiegi/biore/film.jpg" },  // PEELINGI…/BIOREPEEL…/wideo/bio repeel.mp4, 4–34 s, kadr 9:16
+    "PRX-T33":                     { full: "/media/reels/prx-t33.mp4", poster: "/media/zabiegi/prx/film.jpg" },  // PEELINGI…/prx-t33/wideo/IMG_5014.MP4 (pionowy)
+    "Peeling Jessnera":            { full: "/media/reels/jessner.mp4", poster: "/media/zabiegi/jessner/film.jpg" },  // PEELINGI…/peeling jessnera/wideo/…MOV, kadr 9:16
+    "MangoPeel":                   { full: "/media/reels/mangopeel.mp4", poster: "/media/zabiegi/mangop/film.jpg" },  // gotowe video2/peelingi chemiczne.mp4 (DermaQuest), 4–36 s
+    "AzelaicPeel":                 { full: "/media/reels/azelaic.mp4", poster: "/media/zabiegi/azel/film.jpg" },
+    "Hibiscus Mandelic":           { full: "/media/reels/hibiscus.mp4", poster: "/media/zabiegi/hibi/film.jpg" },
+    "PCA Skin":                    { full: "/media/reels/pca-skin.mp4", poster: "/media/zabiegi/pca/film.jpg" },
+    "Ferulic Xpress":              { full: "/media/reels/ferulic.mp4", poster: "/media/zabiegi/feru/film.jpg" },
+    "Retinol Stem Cell":           { full: "/media/reels/retinol.mp4", poster: "/media/zabiegi/retin/film.jpg" },        // retinol steem cell frax/wideo/video-output-450D105A….MOV
+    // kosmetologia pielęgnacyjna i włosy (12.2026) — pełne rolki 540×960 z materiałów działu
+    "Oxybrazja":                   { full: "/media/reels/oxybrazja.mp4", poster: "/media/zabiegi/oxy/film.jpg" },          // Oxybrazja/video-output-50B53BC9….MOV
+    "Peeling kawitacyjny":         { full: "/media/reels/kawitacyjny.mp4", poster: "/media/zabiegi/kaw/film.jpg" },        // peeling kawitacyjny/17.mp4
+    "Masaż Kobido":                { full: "/media/reels/kobido.mp4", poster: "/media/zabiegi/kobido/film.jpg" },          // kobido masaz/Sofia 2.mp4
+    "Masaż twarzy":                { full: "/media/reels/masaz-twarzy.mp4", poster: "/media/zabiegi/masaz/film.jpg" },     // peeling kawitacyjny/8.mp4 (masaż)
+    "Terapia światłem LED":        { full: "/media/reels/led.mp4", poster: "/media/zabiegi/led/film.jpg" },                // terapia swiatłem led/10.mp4
+    "Storz Medical na twarz":      { full: "/media/reels/storz-twarz.mp4", poster: "/media/zabiegi/storzf/film.jpg" },     // NEOLIFT FUSION TERAPY/video-output-C5AA4C26….MOV
+    "Dr Cyj Hair Filler":          { full: "/media/reels/dr-cyj.mp4", poster: "/media/zabiegi/cyj/film.jpg" },             // dr cyj…/wideo/9.mp4
+    "Endermologia LPG Alliance":   { full: "/media/reels/endermologia.mp4", poster: "/media/zabiegi/lpg/film.jpg" },  // podstrona zabiegu (bez pętli)
     "Zamykanie naczynek":          { full: "/media/reels/laser.mp4", poster: "/media/zabiegi/naczynka/film.jpg" },  // podstrona zabiegu: film do odpalenia (bez pętli w tle)
     "Laser na trądzik różowaty":   { loop: "/media/reels/tradzik-rozowaty-loop.mp4", full: "/media/reels/tradzik-rozowaty.mp4", poster: "/media/reels/tradzik-rozowaty-loop.jpg" }, // LASEROTERAPIA/laser trądzik/wideo/zabieg-na-tradzik-rozowaty-gdansk.mp4 (16:9, kadr 9:16 za akcją)
     "Fala uderzeniowa":            { loop: "/media/reels/fala-loop.mp4",          full: "/media/reels/fala.mp4",          poster: "/media/reels/fala-loop.jpg" },          // MODELOWANIE SYLWETKI/BTL…/PriveMalgorzata.mp4
@@ -50,6 +87,8 @@ export const MEDIA: MediaMap = {
     "Depilacja laserowa":          { loop: "/media/reels/depilacja-loop.mp4",   full: "/media/reels/depilacja.mp4",   poster: "/media/reels/depilacja-loop.jpg", still: "/media/cards/depilacja.jpg" },   // gotowe video2/depilacja.mp4
     "Kosmetologia nie tylko dla kobiet": { loop: "/media/reels/panowie-loop.mp4", full: "/media/reels/panowie.mp4",   poster: "/media/reels/panowie-loop.jpg" },     // gotowe video2/tylkodlakobiet.mp4
     "Rytuał SPA dla włosów":       { loop: "/media/reels/rytual-spa-loop.mp4",  full: "/media/reels/rytual-spa.mp4",  poster: "/media/reels/rytual-spa-loop.jpg" },  // FRYZJER/rytuał spa/IMG_6456.MP4
+    "Prostowanie keratynowe":      { full: "/media/reels/keratyna.mp4",     poster: "/media/reels/keratyna.jpg" },     // podstrona: FRYZJER/prostowanie keratynowe/45.mp4 (16:9, środek kadru)
+    "Przedłużanie taśmowe":        { full: "/media/reels/przedluzanie.mp4", poster: "/media/reels/przedluzanie.jpg" }, // podstrona: FRYZJER/przedłużanie włósów/IMG_2215.MOV
     "Koloryzacja":                 { loop: "/media/reels/koloryzacja-loop.mp4", full: "/media/reels/koloryzacja.mp4", poster: "/media/reels/koloryzacja-loop.jpg" }, // FRYZJER/koloryzacja/IMG_1235.MOV
     // ── „Zobacz, jak pracujemy” (pod przed/po) ──
     "Osocze i peptydy":            { loop: "/media/loops/vid-osocze.mp4",            full: "/media/reels/osocze-peptydy.mp4",    still: "/media/stills/vid-osocze.jpg", poster: "/media/stills/vid-osocze.jpg" },                       // gotowe video2/osocze i peptydy.mp4

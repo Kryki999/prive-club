@@ -3,6 +3,7 @@
 import { BODY } from "@/data/bodymap";
 import { FIG } from "@/data/bodymap-figure";
 import { INFO } from "@/data/bodymap-info";
+import { mapHref } from "@/data/katalog";
 declare global { interface Window { __priveMap?: boolean } }
 
 /* Privé — Mapa problemów v2: strefa → problem (wszystkie zabiegi od razu) → karta zabiegu w tym samym panelu/arkuszu.
@@ -216,7 +217,7 @@ function zoneV() {
       const o = p.key === open;
       return `<div class="acc2__i${o ? " is-open" : ""}" data-key="${p.key}"><button class="acc2__h" aria-expanded="${o}"><b>${p.name}</b><span>${zab(p.t.length)}</span>${ic.plus}</button><div class="acc2__b"><div><div class="acc2__in"><div class="trs">${p.t.map((c) => `<button class="tr${c === "hc" ? " tr--hc" : ""}" data-t="${c}" data-p="${p.key}"><span class="tr__n">${D.T[c][0]}</span>${c === "hc" ? ic.ext : ic.chev}</button>`).join("")}</div></div></div></div></div>`;
     }).join("")}</div></div>
-    <footer class="mp__foot"><p>Nie wiesz, co wybrać?</p><a class="btn btn-primary" href="#konsultacja">Umów konsultację<span class="btn__ic">${ic.arrow}</span></a></footer>`;
+    <footer class="mp__foot"><p>Nie wiesz, co wybrać?</p><a class="btn btn-primary" href="#konsultacja" data-book="form" data-book-src="Konfigurator: Nie wiesz, co wybrać?" data-book-what="${z.name}: chcę porady">Umów konsultację<span class="btn__ic">${ic.arrow}</span></a></footer>`;
 }
 function trV() {
   const z = zone(S.zone), p = z.problems.find((x) => x.key === S.trp), c = S.tr, [name, g, img] = D.T[c];
@@ -233,8 +234,8 @@ function trV() {
       <p class="mp__draft">Opis roboczy, do zatwierdzenia przez salon</p>
     </div>
     <footer class="mp__foot mp__foot--two">
-      <a class="btn btn-primary" href="#${hc ? "hair-clinic" : "zabieg-" + c}">${hc ? "Hair Clinic Privé" : "Poznaj zabieg"}<span class="btn__ic">${hc ? ic.ext : ic.arrow}</span></a>
-      <a class="btn btn-ghost btn--noic" href="#konsultacja">Umów</a>
+      <a class="btn btn-primary" href="${mapHref(c)}"${hc ? ' target="_blank" rel="noopener"' : ""}>${hc ? "Hair Clinic Privé" : "Poznaj zabieg"}<span class="btn__ic">${hc ? ic.ext : ic.arrow}</span></a>
+      <a class="btn btn-ghost btn--noic" href="#konsultacja" data-book="" data-book-src="Konfigurator: karta zabiegu" data-book-what="${name}">Umów się</a>
     </footer>`;
 }
 

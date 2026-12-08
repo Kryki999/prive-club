@@ -64,7 +64,7 @@ export const PANELS: OfferPanel[] = [
   {
     id: "panowie", tone: "dark", n: "03", cat: "Dla panów", h: "Strefa dla *panów*",
     lead: "Depilacja laserowa, skóra twarzy i sylwetka. Krótkie wizyty i jasny plan, bez zbędnych rytuałów.",
-    ph: "studio", reel: "Strefa dla mężczyzn", btn: "Oferta dla panów", href: "https://prive-club.pl/zabiegi-dla-panow/",
+    ph: "studio", reel: "Strefa dla mężczyzn", btn: "Oferta dla panów", href: "/zabiegi-dla-panow",
     cards: [
       ["Ciało i depilacja", "Depilacja laserowa, lipoliza, endermologia i karboksyterapia."],
       ["Kosmetolog dla panów", "Peelingi chemiczne, stymulatory tkankowe i osocze bogatopłytkowe."],
@@ -190,6 +190,21 @@ export const REEL_INFO: Record<string, { desc?: string; poster?: string }> = {
   "O mnie": { desc: "Anastazja Brusnitsena opowiada o salonie i swojej pracy.", poster: "/media/stills/anastazja.jpg" },
 };
 /** Drugi przycisk w odtwarzaczu: kategoria rolki → panel oferty na stronie */
+/** Rolki ze strony głównej → konkretna podstrona zabiegu (przycisk w odtwarzaczu). Gdy rolki tu nie ma, przycisk prowadzi do działu (REEL_OFFER). */
+export const REEL_PAGE: Record<string, { label: string; href: string }> = {
+  "Depilacja laserowa": { label: "Depilacja laserowa", href: "/laseroterapia/depilacja-laserowa" },
+  "Laser na przebarwienia": { label: "Usuwanie przebarwień", href: "/laseroterapia/usuwanie-przebarwien" },
+  "Blizny i rozstępy": { label: "Usuwanie blizn ScarINK", href: "/kosmetologia-estetyczna/usuwanie-blizn-scarink" },
+  "Kosmetologia nie tylko dla kobiet": { label: "Zabiegi dla panów", href: "/zabiegi-dla-panow" },
+  "Endermologia LPG": { label: "Endermologia LPG", href: "/modelowanie-sylwetki/endermologia-lpg" },
+  "Fala uderzeniowa": { label: "Fala uderzeniowa", href: "/modelowanie-sylwetki/fala-uderzeniowa" },
+  "Trądzik i stany zapalne": { label: "Kosmetologia pielęgnacyjna", href: "/kosmetologia-pielegnacyjna" },
+  "Koloryzacja": { label: "Koloryzacja", href: "/fryzjer/koloryzacja" },
+  "Rytuał SPA dla włosów": { label: "Rytuał SPA", href: "/fryzjer/rytual-spa" },
+  "Strzyżenie i modelowanie": { label: "Strzyżenie i modelowanie", href: "/fryzjer/strzyzenie-i-modelowanie" },
+  "True Keratin": { label: "True Keratin", href: "/fryzjer/true-keratin" },
+};
+
 export const REEL_OFFER: Record<string, { label: string; href: string }> = {
   // działy ze starej strony salonu (kafle oferty) — docelowo nowe podstrony
   "Laseroterapia": { label: "Laseroterapia", href: "/laseroterapia" },
@@ -212,32 +227,32 @@ export type Flagship = { name: string; cat: string; for: string; img: string; hr
 const OLD = "https://prive-club.pl";
 export const FLAGSHIP: Flagship[] = [
   { name: "Laserowe zamykanie naczynek", cat: "Laseroterapia", for: "Naczynka, rumień i trądzik różowaty", img: "/media/cards/peelingi-laser.jpg", href: "/laseroterapia/zamykanie-naczynek" },
-  { name: "Depilacja laserowa SHR", cat: "Laseroterapia", for: "Trwała redukcja owłosienia, także dla panów", img: "/media/cards/depilacja.jpg", href: `${OLD}/laseroterapia/` },
-  { name: "Usuwanie przebarwień", cat: "Laseroterapia", for: "Plamy słoneczne i przebarwienia na twarzy i dłoniach", img: "/media/kategorie/laser/przebarwienia.jpg", href: `${OLD}/laseroterapia/usuwanie-przebarwien/` },
-  { name: "Usuwanie blizn potrądzikowych", cat: "Kosmetologia estetyczna", for: "Wygładzenie blizn i nierównej tekstury skóry", img: "/media/cards/blizny.jpg", href: `${OLD}/kosmetologia-estetyczna/` },
-  { name: "Dermapen 4.0", cat: "Kosmetologia estetyczna", for: "Mezoterapia mikroigłowa z egzosomami: tekstura, pory, blask", img: "/media/cards/dermapen.jpg", href: `${OLD}/kosmetologia-estetyczna/mezoterapia-mikroiglowa/` },
-  { name: "Radiofrekwencja mikroigłowa", cat: "Kosmetologia estetyczna", for: "Blizny, rozszerzone pory i utrata jędrności", img: "/media/cards/mikroiglowa.jpg", href: `${OLD}/kosmetologia-estetyczna/` },
-  { name: "Stymulatory tkankowe", cat: "Kosmetologia estetyczna", for: "Jędrność, gęstość i nawilżenie skóry", img: "/media/cards/stymulatory.jpg", href: `${OLD}/kosmetologia-estetyczna/` },
-  { name: "Fala uderzeniowa BTL X-Wave", cat: "Modelowanie sylwetki", for: "Cellulit i wiotkość skóry", img: "/media/cards/modelowanie.jpg", href: "/modelowanie-sylwetki" },
-  { name: "Endermologia LPG Alliance", cat: "Modelowanie sylwetki", for: "Cellulit, obrzęki i modelowanie sylwetki", img: "/media/stills/vid-endermologia.jpg", href: "/modelowanie-sylwetki" },
-  { name: "Karboksyterapia", cat: "Kosmetologia estetyczna", for: "Cienie pod oczami, rozstępy i cellulit", img: "/media/cards/karboksyterapia.jpg", href: `${OLD}/kosmetologia-estetyczna/` },
-  { name: "Kuracja Dr Cyj", cat: "Włosy", for: "Wypadanie i osłabienie włosów", img: "/media/cards/skora-glowy.jpg", href: `${OLD}/leczenie-wypadajacych-wlosow/` },
+  { name: "Depilacja laserowa SHR", cat: "Laseroterapia", for: "Trwała redukcja owłosienia, także dla panów", img: "/media/cards/depilacja.jpg", href: "/laseroterapia/depilacja-laserowa" },
+  { name: "Usuwanie przebarwień", cat: "Laseroterapia", for: "Plamy słoneczne i przebarwienia na twarzy i dłoniach", img: "/media/kategorie/laser/przebarwienia.jpg", href: "/laseroterapia/usuwanie-przebarwien" },
+  { name: "Usuwanie blizn potrądzikowych", cat: "Kosmetologia estetyczna", for: "Wygładzenie blizn i nierównej tekstury skóry", img: "/media/cards/blizny.jpg", href: "/kosmetologia-estetyczna/usuwanie-blizn-scarink" },
+  { name: "Dermapen 4.0", cat: "Kosmetologia estetyczna", for: "Mezoterapia mikroigłowa z egzosomami: tekstura, pory, blask", img: "/media/cards/dermapen.jpg", href: "/kosmetologia-estetyczna/dermapen" },
+  { name: "Radiofrekwencja mikroigłowa", cat: "Kosmetologia estetyczna", for: "Blizny, rozszerzone pory i utrata jędrności", img: "/media/cards/mikroiglowa.jpg", href: "/kosmetologia-estetyczna/radiofrekwencja-mikroiglowa" },
+  { name: "Stymulatory tkankowe", cat: "Kosmetologia estetyczna", for: "Jędrność, gęstość i nawilżenie skóry", img: "/media/cards/stymulatory.jpg", href: "/kosmetologia-estetyczna/stymulatory-tkankowe" },
+  { name: "Fala uderzeniowa", cat: "Modelowanie sylwetki", for: "Cellulit i wiotkość skóry", img: "/media/cards/modelowanie.jpg", href: "/modelowanie-sylwetki/fala-uderzeniowa" },
+  { name: "Endermologia LPG Alliance", cat: "Modelowanie sylwetki", for: "Cellulit, obrzęki i modelowanie sylwetki", img: "/media/stills/vid-endermologia.jpg", href: "/modelowanie-sylwetki/endermologia-lpg" },
+  { name: "Karboksyterapia", cat: "Kosmetologia estetyczna", for: "Cienie pod oczami, rozstępy i cellulit", img: "/media/cards/karboksyterapia.jpg", href: "/kosmetologia-estetyczna/karboksyterapia" },
+  { name: "Kuracja Dr Cyj", cat: "Włosy", for: "Wypadanie i osłabienie włosów", img: "/media/cards/skora-glowy.jpg", href: "/leczenie-wypadajacych-wlosow/dr-cyj" },
 ];
 
 /** Fryzjer — jedna karuzela na stronie głównej (pod kosmetologią): karta „Cała oferta fryzjerska” + 4 usługi wskazane przez salon.
     Podstrony z obecnej strony prive-club.pl (12.2026); zdjęcia z materiałów salonu (FRYZJER). Docelowo: /fryzjer (strona działu) i podstrony usług. */
 export const HAIR_TOP: { name: string; for: string; img: string; href: string }[] = [
-  { name: "Przedłużanie włosów", for: "Długość i gęstość, które wyglądają naturalnie", img: "/media/fryzjer/przedluzanie.jpg", href: `${OLD}/przedluzanie-wlosow/` },
-  { name: "Rekonstrukcja włosów", for: "Odbudowa włosów zniszczonych rozjaśnianiem i stylizacją", img: "/media/fryzjer/rekonstrukcja.jpg", href: `${OLD}/rekonstrukcja-wlosow/` },
-  { name: "Prostowanie keratynowe", for: "Gładkie, lśniące włosy bez puszenia się", img: "/media/fryzjer/keratyna.jpg", href: `${OLD}/prostowanie-keratynowe/` },
-  { name: "Fryzjer męski", for: "Strzyżenie i stylizacja w strefie dla mężczyzn", img: "/media/fryzjer/meskie.jpg", href: `${OLD}/fryzjer/` },
+  { name: "Przedłużanie włosów", for: "Długość i gęstość, które wyglądają naturalnie", img: "/media/fryzjer/przedluzanie.jpg", href: "/fryzjer/przedluzanie-wlosow" },
+  { name: "Rekonstrukcja włosów", for: "Odbudowa włosów zniszczonych rozjaśnianiem i stylizacją", img: "/media/fryzjer/rekonstrukcja.jpg", href: "/fryzjer/rekonstrukcja-wlosow" },
+  { name: "Prostowanie keratynowe", for: "Gładkie, lśniące włosy bez puszenia się", img: "/media/fryzjer/keratyna.jpg", href: "/fryzjer/prostowanie-keratynowe" },
+  { name: "Fryzjer męski", for: "Strzyżenie i stylizacja w strefie dla mężczyzn", img: "/media/fryzjer/meskie.jpg", href: "/zabiegi-dla-panow" },
 ];
 
 /** Diagnostyka — pierwszy z dwóch paneli pod ofertą. DO POTWIERDZENIA przez salon: czy kontrola efektów na analizatorze
     jest standardem i czy dochodzą inne badania (np. skóry głowy). href: na razie podstrona kosmetologii pielęgnacyjnej
     (tam DermoDetector na starej stronie); docelowo podstrona diagnostyki. */
 export const DIAG: { name: string; for: string; img: string; href: string }[] = [
-  { name: "Analiza skóry DermoDetector AI Pro", for: "Mapa przebarwień, naczynek, porów i nawilżenia. Pokazuje zmiany, których nie widać w lustrze.", img: "/media/diag/analiza-skory.jpg", href: `${OLD}/kosmetologia-pielegnacyjna/` },
+  { name: "Analiza skóry DermoDetector AI Pro", for: "Mapa przebarwień, naczynek, porów i nawilżenia. Pokazuje zmiany, których nie widać w lustrze.", img: "/media/diag/analiza-skory.jpg", href: "/kosmetologia-pielegnacyjna/analiza-skory" },
   { name: "Konsultacja kosmetologiczna", for: "Wywiad, ocena skóry i plan zabiegów dopasowany do Ciebie, z liczbą wizyt i odstępami.", img: "/media/diag/konsultacja.jpg", href: "#kontakt" },
   { name: "Kontrola efektów", for: "Porównanie wyników z analizatora przed serią zabiegów i po niej. Efekt widać w liczbach.", img: "/media/diag/kontrola.jpg", href: "#kontakt" },
 ];
