@@ -94,11 +94,14 @@ export function ConsultForm({ what = "", place, inline = false, onDone }: { what
         <input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} />
         <span>Zgadzam się na kontakt telefoniczny w sprawie mojego zgłoszenia. Administratorem danych jest salon Privé Beauty &amp; Hair. Szczegóły w <a href="/polityka-prywatnosci" target="_blank" rel="noopener">polityce prywatności</a>.</span>
       </label>
-      {err && <p className="cf__err" role="alert">{err}</p>}
-      {state === "err" && <p className="cf__err" role="alert">Nie udało się wysłać. Zadzwoń do nas: <a href={`tel:${PHONE}`}>{PHONE_L}</a></p>}
-      <button className="btn btn-book cf__go" type="submit" disabled={state === "send"}>
-        {state === "send" ? "Wysyłam…" : "Poproś o kontakt"} <span className="btn__ic"><Arrow /></span>
-      </button>
+      {/* przycisk z komunikatem błędu w pasku przyklejonym do dołu okna — zawsze widoczny, bez przewijania */}
+      <div className="cf__bar">
+        {err && <p className="cf__err" role="alert">{err}</p>}
+        {state === "err" && <p className="cf__err" role="alert">Nie udało się wysłać. Zadzwoń do nas: <a href={`tel:${PHONE}`}>{PHONE_L}</a></p>}
+        <button className="btn btn-book cf__go" type="submit" disabled={state === "send"}>
+          {state === "send" ? "Wysyłam…" : "Poproś o kontakt"} <span className="btn__ic"><Arrow /></span>
+        </button>
+      </div>
       <p className="cf__trust"><b>4,9</b> na Booksy · 2000+ opinii · bez zobowiązań</p>
     </form>
   );

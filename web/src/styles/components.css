@@ -1064,7 +1064,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   background: var(--sq-bg); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
 }
 .sq::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(20, 6, 16, .42), rgba(20, 6, 16, 0) 58%); }
-.sq__t { margin: 0; font: 900 clamp(22px, 10cqi, 36px)/.92 var(--font-sans); font-stretch: var(--stretch-display); text-transform: uppercase; overflow-wrap: anywhere; }
+.sq__t { margin: 0; font: 900 clamp(22px, 10cqi, 36px)/.92 var(--font-sans); font-stretch: var(--stretch-display); text-transform: uppercase; overflow-wrap: normal; }
 .sq__d { margin: 0; font: var(--t-small); font-size: 15.5px; line-height: 1.4; color: rgba(255, 255, 255, .86); }
 .sq__k { position: absolute; top: clamp(18px, 7cqi, 26px); left: clamp(18px, 7cqi, 26px); font: var(--t-caption); font-stretch: var(--stretch-label); letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
 .sq__go { position: absolute; top: clamp(14px, 6cqi, 22px); right: clamp(14px, 6cqi, 22px); width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #1b1219; transition: transform var(--dur-ui) var(--ease-out); }
@@ -1503,7 +1503,7 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
    Rozmiar tytułu liczony od szerokości karty (cqi), żeby długie słowa (KARBOKSYTERAPIA) mieściły się w marginesach. */
 .vcard { container-type: inline-size; }
 .vcard__body { left: 18px; right: 18px; bottom: 18px; gap: 10px; }
-.vcard__t { font-size: clamp(20px, 10.6cqi, 34px); line-height: .92; min-height: 1.84em; overflow-wrap: anywhere; }
+.vcard__t { font-size: clamp(20px, 10.6cqi, 34px); line-height: .92; min-height: 1.84em; overflow-wrap: normal; }
 .vcard__d { line-height: 1.45; min-height: 4.35em; }
 
 /* ═════ Rolka w panelu (4. karta): wideo lekko przygaszone, duży play zawsze na środku, bez podpisów —
@@ -1706,7 +1706,7 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 .rp__x { width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #f3eef1; color: var(--tint-ink); cursor: pointer; }
 .rp__x svg { width: 20px; height: 20px; }
 .rp__x:hover { background: #eadfe6; }
-.rp__h { margin: 6px 0 0; font: 900 clamp(44px, 4.4vw, 64px)/.92 var(--font-sans); font-stretch: var(--stretch-display); text-transform: uppercase; overflow-wrap: anywhere; }
+.rp__h { margin: 6px 0 0; font: 900 clamp(44px, 4.4vw, 64px)/.92 var(--font-sans); font-stretch: var(--stretch-display); text-transform: uppercase; overflow-wrap: normal; }
 .rp__d { margin: 0; font-size: 16px; line-height: 1.55; color: #4a3a45; }
 .rp__btns { display: flex; flex-wrap: wrap; gap: 12px; }
 .rp__btns .btn-book { --ring-gap: #fff; margin: 5px; }
@@ -3690,12 +3690,12 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 }
 
 /* długie pojedyncze słowa (np. „Trychopigmentacja”, „Mikrodermabrazja”) nie mogą wchodzić pod strzałkę, film ani poza kartę */
-.lc-card__name { min-width: 0; overflow-wrap: break-word; }
+.lc-card__name { min-width: 0; overflow-wrap: normal; }
 .lc-card__name--long { font-size: clamp(17px, 1.45vw, 22px); }
-.tp-dev__t { min-width: 0; overflow-wrap: break-word; }
+.tp-dev__t { min-width: 0; overflow-wrap: normal; }
 .tp-dev__t--long { font-size: clamp(30px, 3.6vw, 56px); }
 .tp-dev .otile__tags { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; }
-.tp-hero__t { overflow-wrap: break-word; }
+.tp-hero__t { overflow-wrap: normal; }
 @media (min-width: 901px) {
   .tp-hero__t--long { font-size: clamp(44px, 5.4vw, 88px); }
   .tp-hero__t--xlong { font-size: clamp(40px, 4.6vw, 76px); }
@@ -3753,7 +3753,7 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 .hpr__len--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .hpr__len--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .hpr__len button { display: grid; justify-items: center; align-content: center; gap: 6px; min-height: 92px; min-width: 0; padding: 10px 4px 10px; border: 0; border-radius: 14px; background: #fff; color: var(--ink-2); font: 700 13px/1.15 var(--font-sans); text-align: center; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(27, 18, 25, .1); transition: background var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out); }
-.hpr__len button span { overflow-wrap: anywhere; }
+.hpr__len button span { overflow-wrap: normal; }
 .hpr__len button.is-on { background: var(--tint-ink); color: #fff; box-shadow: none; }
 .hpr__ico { width: 36px; height: 52px; color: #6b432b; }
 .hpr__len button.is-on .hpr__ico { color: #c98a55; }
@@ -3781,7 +3781,7 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 .hnd__out { grid-area: 1 / 1; display: grid; align-content: start; gap: 12px; visibility: hidden; opacity: 0; }
 .hnd__out.is-on { visibility: visible; opacity: 1; animation: ppkIn .35s var(--ease-out) both; }
 .hnd__k { margin: 0; font: 600 12px/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
-.hnd__t { margin: 0; font: 900 clamp(26px, 2.4vw, 36px)/1 var(--font-sans); font-stretch: var(--stretch-h3); text-transform: uppercase; overflow-wrap: break-word; }
+.hnd__t { margin: 0; font: 900 clamp(26px, 2.4vw, 36px)/1 var(--font-sans); font-stretch: var(--stretch-h3); text-transform: uppercase; overflow-wrap: normal; }
 .hnd__why { margin: 0; font: var(--t-body); color: var(--ink-2); }
 .hnd__foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 .hnd__price { font: 900 26px/1 var(--font-sans); font-stretch: var(--stretch-h3); }
@@ -3807,7 +3807,7 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 .slt__film:hover .tp-film__play { transform: scale(1.08); }
 .slt__copy { display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 3.4vw, 52px); min-width: 0; }
 .slt__n { font: 900 15px/1 var(--font-sans); letter-spacing: .06em; color: var(--ink-3); }
-.slt__t { margin: 0; font: 900 clamp(36px, 4vw, 64px)/.9 var(--font-sans); font-stretch: var(--stretch-display); text-transform: uppercase; overflow-wrap: break-word; }
+.slt__t { margin: 0; font: 900 clamp(36px, 4vw, 64px)/.9 var(--font-sans); font-stretch: var(--stretch-display); text-transform: uppercase; overflow-wrap: normal; }
 .slt__lead { margin: 0; max-width: 56ch; font: var(--t-body); font-size: 17px; color: var(--ink-2); }
 .slt__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .slt__chips li { padding: 8px 13px; border-radius: 999px; background: var(--surface-2); font: 600 14px/1.2 var(--font-sans); color: var(--ink); }
@@ -4153,7 +4153,7 @@ html.nmg-open .nv { transform: none !important; }
 .ct-ch__ic { width: 44px; height: 44px; margin-bottom: 10px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-2); }
 .ct-ch__ic svg { width: 19px; height: 19px; }
 .ct-ch b { font: 700 19px/1.2 var(--font-sans); }
-.ct-ch__h { font: 600 15px/1.3 var(--font-sans) !important; color: var(--ink) !important; overflow-wrap: anywhere; }
+.ct-ch__h { font: 600 15px/1.3 var(--font-sans) !important; color: var(--ink) !important; overflow-wrap: normal; }
 .ct-ch > span:not(.ct-ch__ic) { font: 400 15.5px/1.45 var(--font-sans); color: var(--ink-2); }
 .ct-ch .ct-go { position: absolute; top: 24px; right: 22px; }
 .ct-company { margin: 22px 0 0; font: 400 14.5px/1.5 var(--font-sans); color: var(--ink-3); }
@@ -4207,7 +4207,7 @@ html.nmg-open .nv { transform: none !important; }
 }
 @media (max-width: 760px) {
   .on-gear a { padding: 18px 16px 46px; }
-  .on-gear b { font-size: 16.5px; overflow-wrap: anywhere; }
+  .on-gear b { font-size: 16.5px; overflow-wrap: normal; }
   .on-gear .ct-go { top: auto; bottom: 18px; right: 16px; }
 }
 
@@ -4243,3 +4243,49 @@ html.nmg-open .nv { transform: none !important; }
 .ppk:not(.is-done) .ppk__resin { align-content: center; }
 .ppk__wait { height: auto; }
 @media (max-width: 900px) { .ppk__ghost { display: none; } }
+
+/* Formularz konsultacji w okienku: przycisk „Poproś o kontakt” przyklejony do dołu okna (widać go od razu, bez przewijania) */
+.cf__bar { display: grid; gap: 10px; }
+.bk__box .cf__bar { position: sticky; z-index: 2; bottom: calc(-26px); margin: 0 calc(clamp(20px, 3vw, 30px) * -1); padding: 12px clamp(20px, 3vw, 30px) 14px; background: var(--surface, #fff); box-shadow: 0 -14px 18px -14px rgba(27, 18, 25, .28); }
+@media (max-width: 760px) {
+  .bk__box .cf__bar { bottom: calc(-22px - env(safe-area-inset-bottom)); padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .bk__box .cf { gap: 12px; }
+  .bk__box .cf__t { font-size: 26px; }
+  .bk__box .cf__f input { height: 46px; }
+  .bk__box .cf__when button { height: 36px; padding: 0 13px; font-size: 13.5px; }
+  .bk__box .cf__ok-row { font-size: 13px; line-height: 1.4; }
+}
+@media (min-width: 330px) and (max-width: 420px) { .bk__box .cf__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* Moduły „lab” na telefonie: tytuł i wstęp, potem ilustracja, a ZARAZ pod nią przyciski — klikasz i od razu widzisz zmianę na obrazku.
+   Opis kroku i przypis dopiero niżej. */
+@media (max-width: 900px) {
+  .lab { display: flex; flex-direction: column; }
+  .lab__panel { display: contents; }
+  .lab__panel > * { order: 5; margin-left: 20px; margin-right: 20px; }
+  .lab__panel > .tp-h { order: 1; margin: 24px 20px 0; }
+  .lab__panel > .lab__lead { order: 2; margin-top: 10px; margin-bottom: 18px; }
+  .lab__media { order: 3; }
+  .lab__panel > .lab__tabs, .lab__panel > .lab__sw { order: 4; margin-top: 12px; }
+  .lab__panel > :last-child { margin-bottom: 24px; }
+}
+
+/* Bez łamania słów w środku na całej stronie: nagłówki i nazwy łamią się tylko na spacjach.
+   Za długie słowo na wąskiej karcie zmniejsza czcionkę (src/lib/fit-text.ts), zamiast przenosić końcówkę do nowej linii. */
+h1, h2, h3, .tp-h, .lc-card__name, .otile__t, .otile__name, .sq__t, .vcard__t, .rp__h, .tp-hero__t, .tp-dev__t, .hnd__t, .slt__t, .ct-ch__h, .on-gear b, .fcm__t, .lc-guide__k, .bk__t, .cf__t, .ppk__qt {
+  overflow-wrap: normal; word-break: normal; hyphens: manual; min-width: 0;
+}
+/* Karty zabiegów na telefonie: bez badży (zajmują miejsce, jak na stronie głównej) */
+@media (max-width: 900px) {
+  .lc-card__tags { display: none; }
+  .lc-card:not(.lc-card--cta) .lc-card__body { grid-template-areas: "name go"; align-items: center; }
+}
+
+/* Hero działu na telefonie: „Umów się” i „Zobacz zabieg” w jednym rzędzie (bez osobnego „Zadzwoń”) */
+@media (max-width: 900px) {
+  .lc-hero__cta { flex-wrap: wrap; }
+  .lc-hero__cta .btn-book { width: auto; flex: 1 1 auto; padding-left: 20px; gap: 10px; }
+  .lc-hero__cta .lc-hero__film-m { flex: 0 0 auto; height: 54px; padding-right: 18px; }
+}
+/* Badże w ciemnych kartach „Na czym pracujemy” (zabieg i dział): bez limitu wysokości — wszystkie widoczne, karta rośnie */
+.tp-dev .otile__tags, .lc-dev .otile__tags { max-height: none; overflow: visible; flex-wrap: wrap; }

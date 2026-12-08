@@ -40,9 +40,9 @@ export function CategoryPage({ c }: { c: Category }) {
             <p className="lc-hero__lead">{c.promise}</p>
             <div className="tp-hero__cta lc-hero__cta">
               <a className="btn btn-book" href="#kontakt" data-book="" data-book-src="Hero działu">Umów się <span className="btn__ic"><svg><use href="#i-cal" /></svg></span></a>
-              <a className="tp-call lc-hero__call" href="tel:+48506815708"><span className="tp-call__ic"><svg><use href="#i-phone" /></svg></span>Zadzwoń</a>
-              {/* telefon: film w rzędzie z „Zadzwoń” (na desktopie osobny przycisk w prawym dolnym rogu) */}
-              <a className="reel tp-call lc-hero__call lc-hero__film-m" href="#" data-reel="" data-title={c.video.title} data-cat={c.name}><span className="tp-call__ic"><svg><use href="#i-play" /></svg></span>{c.words?.film ?? "Zobacz zabieg"}</a>
+              {/* bez „Zadzwoń”: telefon jest w panelu „Umów się” i w górnym pasku. Telefon: film w jednym rzędzie z „Umów się”
+                  (na komputerze osobny przycisk filmu w prawym dolnym rogu) */}
+              <a className="reel tp-call lc-hero__call lc-hero__film-m" href="#" data-reel="" data-title={c.video.title} data-cat={c.name} aria-label={`${c.words?.film ?? "Zobacz zabieg"}: film`}><span className="tp-call__ic"><svg><use href="#i-play" /></svg></span>Film</a>
             </div>
             <ul className="lc-hero__facts">{c.facts.map((f) => <li key={f.k}><span>{f.k}</span><b>{f.v}</b></li>)}</ul>
           </div>
