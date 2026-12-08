@@ -25,7 +25,7 @@ export function Faq() {
       <div className="container acad__in">
         <div className="acad__side">
           <h2 className="h2">Zanim <em>przyjdziesz</em></h2>
-          <p className="lead">Najczęstsze pytania klientek o konsultacje, zabiegi i dojazd do salonu.</p>
+          <p className="lead">Najczęstsze pytania klientów o konsultacje, zabiegi i dojazd do salonu.</p>
           <FaqHelp className="faq__help--side" />
         </div>
         <div className="acc acc--faq" data-acc="click">

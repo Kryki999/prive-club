@@ -55,9 +55,9 @@ export const TEAM: Member[] = [
 /* Liczby salonu: te same co w sekcji zespołu i na podstronach zabiegów. */
 export const SALON_FACTS: { v: string; k: string }[] = [
   { v: "2012", k: "rok otwarcia salonu" },
-  { v: "48 000+", k: "klientek od 2012" },
+  { v: "48 000+", k: "klientów od 2012" },
   { v: "4,9", k: "średnia ocen w Booksy" },
-  { v: "2 100+", k: "opinii klientek" },
+  { v: "2 100+", k: "opinii klientów" },
 ];
 
 /* Sprzęt (nazwy z prive-club.pl) z linkiem do zabiegu, w którym pracuje. */

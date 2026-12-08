@@ -17,7 +17,7 @@ export function Knowledge({ k }: { k: NonNullable<Category["knowledge"]> }) {
         </div>
         <div className="kno__team">
           <span className="kno__ava">{(k.team?.photos ?? TEAM).map((t) => <span key={t}><Image src={t} alt="" fill sizes="48px" /></span>)}</span>
-          <span><b>{k.team?.name ?? "Zespół kosmetologów Privé"}</b><small>{k.team?.sub ?? "magistrowie kosmetologii, 48 000+ klientek od 2012"}</small></span>
+          <span><b>{k.team?.name ?? "Zespół kosmetologów Privé"}</b><small>{k.team?.sub ?? "magistrowie kosmetologii, 48 000+ klientów od 2012"}</small></span>
         </div>
       </div>
       <TpCarousel className={`kno__grid kno__grid--${k.list.length}`} label="Okiem kosmetologa">

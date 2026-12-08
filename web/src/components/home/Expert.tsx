@@ -25,7 +25,7 @@ export function Expert() {
             <ul className="eks__facts">
               <li><b>14+</b><span>lat w branży</span></li>
               <li><b>2012</b><span>rok otwarcia salonu</span></li>
-              <li><b>48&nbsp;000+</b><span>klientek od 2012</span></li>
+              <li><b>48&nbsp;000+</b><span>klientów od 2012</span></li>
             </ul>
           </div>
 

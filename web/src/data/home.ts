@@ -96,11 +96,11 @@ export type Opinion = Review | Milestone;
 export const OPINIONS: Opinion[] = [
   { who: "Emilia", svc: "Koloryzacja 1 kolor", by: "Agata", txt: "Bardzo miła wizyta, wszystko przebiegło sprawnie w przyjemnej atmosferze. Kolor wyszedł dokładnie tak, jak oczekiwałam. Polecam" },
   { who: "Karolina", svc: "Makijaż permanentny brwi", by: "Anastazja", txt: "Brwi wyszły cudowne! Jestem bardzo zadowolona z pracy Pani Anastazji, mogę serdecznie polecić!" },
-  { kind: "ms", p: "Booksy", big: "4,9", unit: "/ 5", line: "średnia ocen klientek na Booksy", fade: "sunset" },
+  { kind: "ms", p: "Booksy", big: "4,9", unit: "/ 5", line: "średnia ocen klientów na Booksy", fade: "sunset" },
   { who: "Magdalena", svc: "Depilacja laserowa", by: "Julia", txt: "Super miejsce, Pani Julia najlepsza!! Spokojnie i jasno tłumaczy, wprowadza bezpieczną atmosferę, polecam każdemu!!" },
   { who: "Paula", svc: "Koloryzacja sombre/ombre", by: "Nikola", txt: "Jestem bardzo zadowolona z koloryzacji u Pani Nikoli. Zależało mi na naturalnych i nie za jasnych pasemkach i wyszło obłędnie. Dziękuję" },
   { who: "Natalia", svc: "Fotoodmładzanie laserowe", by: "Anastazja", txt: "Wizyty w Prive to zawsze świetnie wykonana usługa. Wracam i będę wracać. Polecam :)" },
-  { kind: "ms", p: "Booksy", big: "2 100+", line: "opinii klientek salonu na Booksy", fade: "night" },
+  { kind: "ms", p: "Booksy", big: "2 100+", line: "opinii klientów salonu na Booksy", fade: "night" },
   { who: "Anna", svc: "Laserowe zamykanie naczynek", by: "Julia", txt: "Czułam się zaopiekowana na każdym etapie, profesjonalizm i opieka, super" },
   { who: "Kasia", svc: "Tonowanie włosów", by: "Nikola", txt: "W lepsze ręce nie mogłam trafić, Pani Nikola perfekcyjnie dobrała kolor i zrobiła idealne cięcie. Jestem zachwycona!" },
   { who: "Emilia", svc: "Korekta brwi", by: "Anastazja", txt: "Pani Anastazja, przemiła osoba, robi cudne i bardzo naturalne brwi. Polecam gorąco i serdecznie pozdrawiam" },
@@ -108,13 +108,13 @@ export const OPINIONS: Opinion[] = [
   { who: "Kamila", svc: "Strzyżenie damskie", by: "Luda", txt: "Super! Obcinam włosy u Pani Ludy już 3 raz. Wszystko jest wykonane perfekcyjnie!" },
   { who: "Monika", svc: "Makijaż permanentny ust", by: "Anastazja", txt: "Profesjonalnie i z ogromną uwagą na moje potrzeby i oczekiwania. Polecam." },
   { who: "Kaja", svc: "Koloryzacja balejaż", by: "Agata", txt: "Kolejna bardzo udana wizyta, przepiękny blond, świetne cięcie a to wszystko w bardzo przyjemnej atmosferze" },
-  { kind: "ms", p: "Booksy", big: "4,9", unit: "/ 5", line: "średnia ocen klientek na Booksy", fade: "sunset" },
+  { kind: "ms", p: "Booksy", big: "4,9", unit: "/ 5", line: "średnia ocen klientów na Booksy", fade: "sunset" },
   { who: "Dominika", svc: "Depilacja laserowa", by: "Monika", txt: "U Pani Moniki jak zawsze super profesjonalnie, dokładnie, a przy tym miło i sympatycznie :)" },
   { who: "Wiktoria", svc: "Stylizacja rzęs i brwi", by: "Julia", txt: "Bardzo polecam Panią Julię. Profesjonalnie wykonana usługa i bardzo miła atmosfera :)" },
   { who: "Marianna", svc: "Koloryzacja balejaż", by: "Luda", txt: "Pani Luda jest perfekcjonistką i za każdym razem kolor wychodzi przepięknie. Serdecznie dziękuję i polecam z całego serca!" },
   { who: "Ewa", svc: "Peeling azelainowy", by: "Monika", txt: "Zabieg dobrany do moich potrzeb, jak zawsze w miłej atmosferze" },
   { who: "Małgorzata", svc: "Odświeżenie brwi", by: "Anastazja", txt: "To moja kolejna wizyta w PRIVE, tym razem odświeżenie brwi. Kształt i wykonanie świetne, polecam bardzo" },
-  { kind: "ms", p: "Booksy", big: "2 100+", line: "opinii klientek salonu na Booksy", fade: "night" },
+  { kind: "ms", p: "Booksy", big: "2 100+", line: "opinii klientów salonu na Booksy", fade: "night" },
   { who: "Kasia", svc: "Endermologia LPG Alliance", by: "Julia", txt: "Polecam Panią Julię. Duża wiedza i świetny kontakt z klientem." },
   { who: "Jolanta", svc: "Strzyżenie damskie", by: "Kasia", txt: "Jestem bardzo zadowolona z usługi fryzjerskiej. Polecam. Jestem już umówiona na następną wizytę" },
   { who: "Alla", svc: "Zamykanie naczynek", by: "Julia", txt: "Bardzo profesjonalna oraz miła obsługa. Zabieg wykonany perfekcyjnie. Polecam" },
@@ -144,7 +144,7 @@ export const VIDEOS: VideoItem[] = [
     (np. obserwujący na Instagramie, lata działalności) dopisz tutaj, gdy salon je poda. */
 export const TRUST: { value: string; label: string }[] = [
   { value: "4,9", label: "średnia ocen w Booksy" },
-  { value: "2 100+", label: "opinii klientek" },
+  { value: "2 100+", label: "opinii klientów" },
   { value: "4", label: "specjalizacje: laser, kosmetologia, panowie i włosy" },
   { value: "6 dni", label: "w tygodniu, w centrum Gdańska" },
 ];

@@ -1081,8 +1081,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .eks__reel { width: 40%; }
   .eks__name em { font-size: clamp(40px, 12vw, 56px); }
   /* fakty na telefonie: liczba i podpis w jednym wierszu */
-  .eks__facts { grid-template-columns: 1fr; gap: 12px; }
-  .eks__facts li { grid-template-columns: 118px 1fr; align-items: baseline; gap: 12px; }
+  /* liczby w jednej kolumnie o szerokości najszerszej („48 000+”), opisy równo w drugiej — „+” nie wchodzi na opis */
+  .eks__facts { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 12px 22px; }
+  .eks__facts li { display: contents; }
   .eks__facts b { font-size: 38px; }
   .eks__cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 76%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 4px; scrollbar-width: none; }
   .eks__cards::-webkit-scrollbar { display: none; }

@@ -36,7 +36,7 @@ export function Hero() {
                   <span>2000+ opinii w&nbsp;Booksy</span>
                 </a>
               </li>
-              <li><b>48&nbsp;000+</b><span>klientek od 2012&nbsp;roku</span></li>
+              <li><b>48&nbsp;000+</b><span>klientów od 2012&nbsp;roku</span></li>
               <li><b>15</b><span><span className="hx__proof-l">ekspertów z&nbsp;wieloletnim doświadczeniem</span><span className="hx__proof-s">ekspertów w&nbsp;zespole</span></span></li>
             </ul>
           </div>

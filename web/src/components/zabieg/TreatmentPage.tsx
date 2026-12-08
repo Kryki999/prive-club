@@ -313,7 +313,7 @@ export function TreatmentPage({ t }: { t: Treatment }) {
             <p className="tp-dev__k">Kto wykonuje zabieg</p>
             <b className="tp-team__t">Nasze specjalistki</b>
             <p>Zabieg wykonuje jedna ze specjalistek z naszego zespołu, zawsze po ocenie skóry.</p>
-            <ul className="tp-team__facts"><li><b>14+ lat</b>w branży</li><li><b>48 000+</b>klientek od 2012</li></ul>
+            <ul className="tp-team__facts"><li><b>14+ lat</b>w branży</li><li><b>48 000+</b>klientów od 2012</li></ul>
             <a className="tp-team__more" href="/o-nas#zespol">Poznaj zespół <Arrow /></a>
           </div>
         </div>
