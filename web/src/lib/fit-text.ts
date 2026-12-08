@@ -13,6 +13,14 @@ function fit(el: HTMLElement) {
   const w = el.clientWidth;
   if (!w || el.scrollWidth <= w + 3) return;
   const base = parseFloat(getComputedStyle(el).fontSize);
+  // Kursywa (różowe <em>) wystaje kilka px poza pole tekstu. To nie jest za długie słowo: jeśli nadmiar jest mały
+  // i mieści się w rodzicu, zostawiamy pełny rozmiar (inaczej „Salon fryzjerski” spadał do 55%).
+  const par = el.parentElement;
+  if (par) {
+    const ps = getComputedStyle(par);
+    const room = par.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight);
+    if (el.scrollWidth - w <= base * 0.2 && el.scrollWidth <= room + 1) return;
+  }
   const step = Math.max(0.5, base * 0.04);
   let f = base;
   while (f > base * 0.55 && el.scrollWidth > el.clientWidth + 3) {

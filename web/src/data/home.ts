@@ -126,9 +126,10 @@ export const OPINIONS: Opinion[] = [
     mocniejsze „przed” (np. naczynka) zostają na podstronach zabiegów. */
 export type BeforeAfter = { slug: string; title: string; cat: string; start: number; split?: number };
 export const BEFORE_AFTER: BeforeAfter[] = [
-  { slug: "przebarwienia", title: "Laserowe usuwanie przebarwień", cat: "Laseroterapia", start: 50, split: 50 },
-  { slug: "fibryna", title: "Fibryna bogatopłytkowa", cat: "Kosmetologia estetyczna", start: 50, split: 50 },
-  { slug: "karboksyterapia-twarz", title: "Karboksyterapia twarzy", cat: "Kosmetologia estetyczna", start: 50, split: 50 },
+  // trzy najbardziej widoczne efekty z podstron (te same proporcje 9:8, układ obok siebie): twarz, twarz, ciało
+  { slug: "tradzik", title: "Laser na zmiany trądzikowe", cat: "Laseroterapia", start: 50, split: 50 },
+  { slug: "rossatore-rumien", title: "Dottore Rossatore: rumień i naczynka", cat: "Kosmetologia pielęgnacyjna", start: 50, split: 50 },
+  { slug: "cellulit", title: "Fala uderzeniowa: cellulit", cat: "Modelowanie sylwetki", start: 50, split: 50 },
 ];
 
 /** Realizacje wideo — tytuł = klucz w MEDIA.reels */

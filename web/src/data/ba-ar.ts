@@ -1,5 +1,8 @@
 /** Proporcje zdjęć przed/po (szerokość / wysokość) — generowane z plików, żeby karta pokazywała całe zdjęcie bez przycinania. */
 export const BA_AR: Record<string, string> = {
+  "/media/ba/cellulit.jpg": "900 / 800",
+  "/media/ba/tradzik.jpg": "900 / 800",
+  "/media/ba/rossatore-rumien.jpg": "900 / 800",
   "/media/ba/fibryna.jpg": "900 / 787",
   "/media/ba/karboksyterapia.jpg": "900 / 800",
   "/media/ba/przebarwienia.jpg": "1080 / 1080",
