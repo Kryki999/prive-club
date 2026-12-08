@@ -781,7 +781,6 @@ export function initKit(): void {
   document.documentElement.classList.toggle("sda", sda);
   const mapSec = $("#mapa");
   const heroMedia = $("[data-hero-media]");
-  const finSec = $("#kontakt");
   const sayBrand = $(".say__brand");
   // Wydajność: wartości z CSS czytamy raz (i przy zmianie rozmiaru), a w pętli scrolla najpierw WSZYSTKIE odczyty
   // położenia, potem zapisy — i tylko tych wartości, które się zmieniły. Zapisujemy transform/opacity bezpośrednio
@@ -801,7 +800,6 @@ export function initKit(): void {
   };
   sayVars();
   onLayoutResize(() => { SI = sayInset(); sayVars(); });
-  let lastY = scrollY;
   let ticking = false;
   const update = () => {
     ticking = false;
@@ -811,7 +809,6 @@ export function initKit(): void {
     const mapR = mapSec && !desk.matches ? mapSec.getBoundingClientRect() : null;
     const mapZoom = mapR ? !!mapSec.querySelector(".mp.is-zoom") : false;
     const railBottom = note && railSec && desk.matches ? railSec.getBoundingClientRect().bottom : Infinity;
-    const finTop = !desk.matches && finSec ? finSec.getBoundingClientRect().top : Infinity;
     const heroH = hero ? hero.offsetHeight || vh : vh;
     const sayR = say && !still ? say.getBoundingClientRect() : null;
     const sayOn = sayR && sayR.top < vh && sayR.bottom > 0;
@@ -821,22 +818,10 @@ export function initKit(): void {
 
     // ── 2. zapisy ──
     nv?.classList.toggle("is-scrolled", y > 12);
-    // Nagłówek: chowa się przy przewijaniu w dół, wraca przy lekkim ruchu w górę
-    const dy = y - lastY;
-    // W stosie paneli oferty (html.in-offer) nagłówek zostaje schowany w obie strony: pokazywanie go przy każdym drgnięciu
-    // palca w górę przesuwało przyklejony panel i dolny pasek — to dawało szarpanie. Na telefonie zostaje dolny pasek,
-    // na komputerze boczna szyna 01–04. Po wyjściu z paneli nagłówek wraca jak wszędzie.
-    const inOffer = document.documentElement.classList.contains("in-offer");
-    // Komputer: nagłówek zawsze widoczny (telefon i „Umów wizytę” pod ręką), chowa się tylko na telefonie.
-    if (desk.matches || y < 80 || sheet?.classList.contains("is-open")) nv?.classList.remove("is-hidden");
-    else if (inOffer) nv?.classList.add("is-hidden");
-    else if (dy > 6) nv?.classList.add("is-hidden");
-    else if (dy < -6) nv?.classList.remove("is-hidden");
-    if (Math.abs(dy) > 6 || y < 80) lastY = y;
-    // Telefon — tylko jeden pasek naraz: przy przewijaniu w dół widać dolny pasek (telefon + konfigurator),
-    // przy ruchu w górę wraca nagłówek, a dolny pasek się chowa. Na starcie (hero ma własne przyciski) i przy
-    // sekcji kontaktu ze stopką (formularz i telefon są na ekranie) dolnego paska nie ma wcale.
-    if (!desk.matches) document.documentElement.classList.toggle("cta-on", y > heroH * 0.75 && !!nv?.classList.contains("is-hidden") && finTop > vh * 0.9);
+    // Nagłówek (logo, „Umów się”, menu) jest zawsze widoczny — na komputerze i na telefonie. Dolnego paska już nie ma:
+    // przełączanie dwóch pasków było mylące, a dolny pasek po zamknięciu panelu „Umów się” potrafił przestać reagować.
+    // Wyjątek: mapa na stronie głównej po wyborze strefy (html.mp-focus w CSS) — tam mapa dostaje cały ekran.
+    nv?.classList.remove("is-hidden");
     // Mapa na stronie (telefon): po wybraniu strefy chowamy nagłówek i dolny pasek, żeby nie zasłaniały karty
     if (mapSec) document.documentElement.classList.toggle("mp-focus", !!mapR && mapZoom && mapR.top < vh * 0.5 && mapR.bottom > vh * 0.5);
     if (note) note.classList.toggle("is-away", railBottom < vh * 0.55);
