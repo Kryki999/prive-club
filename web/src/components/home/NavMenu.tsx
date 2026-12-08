@@ -62,7 +62,7 @@ export function OfferMenu({ depts, search }: { depts: NavDept[]; search: NavItem
   useEffect(() => { setMounted(true); }, []);
   useEffect(() => {
     if (!open) return;
-    const out = (e: MouseEvent) => { const t = e.target as Node; if (!wrap.current?.contains(t) && !panel.current?.contains(t)) setOpen(false); };
+    const out = (e: MouseEvent) => { const t = e.target as Node; if (t.isConnected && !wrap.current?.contains(t) && !panel.current?.contains(t)) setOpen(false); };
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
     const shut = () => setOpen(false);
     document.addEventListener("click", out); addEventListener("keydown", esc); addEventListener("pv:book", shut);

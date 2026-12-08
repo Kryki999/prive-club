@@ -221,7 +221,8 @@ function zoneV() {
 }
 function trV() {
   const z = zone(S.zone), p = z.problems.find((x) => x.key === S.trp), c = S.tr, [name, g, img] = D.T[c];
-  const helps = [...new Set(D[S.sex].flatMap((zz) => zz.problems.filter((pp) => pp.t.includes(c)).map((pp) => D.P[pp.key])))];
+  // „Pomaga przy”: najwyżej 3 problemy (ten wybrany jako pierwszy) — pełna lista jest na podstronie zabiegu
+  const helps = [...new Set([D.P[p.key], ...D[S.sex].flatMap((zz) => zz.problems.filter((pp) => pp.t.includes(c)).map((pp) => D.P[pp.key]))])].slice(0, 3);
   const hc = c === "hc";
   return `
     <div class="mp__crumb"><button type="button" data-crumb>${ic.back}<span>${p.name}</span></button>
@@ -231,7 +232,6 @@ function trV() {
       <h3 class="mp__title mp__title--t">${name}</h3>
       <p class="mp__desc">${INFO[c] || ""}</p>
       <div class="mp__help"><span class="caption">Pomaga przy</span><div>${helps.map((h) => `<span class="t">${h}</span>`).join("")}</div></div>
-      <p class="mp__draft">Opis roboczy, do zatwierdzenia przez salon</p>
     </div>
     <footer class="mp__foot mp__foot--two">
       <a class="btn btn-primary" href="${mapHref(c)}"${hc ? ' target="_blank" rel="noopener"' : ""}>${hc ? "Hair Clinic Privé" : "Poznaj zabieg"}<span class="btn__ic">${hc ? ic.ext : ic.arrow}</span></a>

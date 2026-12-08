@@ -279,7 +279,9 @@ export function initKit(): void {
   };
   burger?.addEventListener("click", (e) => { e.stopPropagation(); setMenu(!sheet.classList.contains("is-open")); });
   sheet?.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-  document.addEventListener("click", (e) => { if (sheet?.classList.contains("is-open") && !e.target.closest("[data-sheet], [data-nv]")) setMenu(false); });
+  // e.target.isConnected: klik w „Często szukane” podmienia przyciski na wyniki (React usuwa kliknięty element),
+  // więc closest() na odłączonym elemencie nic nie znajdował i menu zamykało się po wybraniu podpowiedzi
+  document.addEventListener("click", (e) => { if (sheet?.classList.contains("is-open") && e.target.isConnected && !e.target.closest("[data-sheet], [data-nv]")) setMenu(false); });
   addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
   /* 10. Hero: wjazd nagłówka po wczytaniu fontów; pauza tła; zamknięcie ogłoszenia */

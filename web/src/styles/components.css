@@ -4003,10 +4003,19 @@ html.nmg-open .nv { transform: none !important; }
 .nsr__x { flex: none; width: 30px; height: 30px; border: 0; border-radius: 50%; display: grid; place-items: center; background: #fff; cursor: pointer; }
 .nsr__x svg { width: 13px; height: 13px; }
 .nsr__res { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.nsr__res a { display: grid; grid-template-columns: minmax(0, 1fr) auto 14px; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; color: var(--ink); text-decoration: none; }
+.nsr__res a { display: grid; grid-template-columns: minmax(0, 1fr) 14px; align-items: center; gap: 3px 12px; padding: 10px 12px; border-radius: 12px; color: var(--ink); text-decoration: none; }
+/* nazwa w pierwszej linii, dział pod spodem — długie nazwy („Dottore Rossatore Xpress”) nie wchodzą na nazwę działu */
+.nsr__res a > b { grid-column: 1; grid-row: 1; }
+.nsr__res a > span { grid-column: 1; grid-row: 2; }
+.nsr__res a > svg { grid-column: 2; grid-row: 1 / span 2; }
 .nsr__res a:hover { background: var(--surface-2); }
 .nsr__res b { font: 600 15.5px/1.25 var(--font-sans); }
-.nsr__res span { font: 400 13px/1.2 var(--font-sans); color: var(--ink-3); text-align: right; }
+.nsr__res span { font: 400 13px/1.2 var(--font-sans); color: var(--ink-3); }
+/* telefon (menu ☰): podpowiedzi w jednym przewijanym rzędzie zamiast trzech linii chipów */
+.nsh .nsr__pop { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px; padding: 0 14px 2px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.nsh .nsr__pop::-webkit-scrollbar { display: none; }
+.nsh .nsr__pop span { display: none; }
+.nsh .nsr__pop button { flex: none; height: 34px; }
 .nsr__res svg { width: 13px; height: 13px; color: var(--ink-3); }
 .nsr__none { margin: 0; padding: 6px 4px; font: 400 15px/1.4 var(--font-sans); color: var(--ink-2); }
 .nsr__none a { color: var(--ink); font-weight: 600; }
