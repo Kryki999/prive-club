@@ -5,8 +5,8 @@ import { Final } from "@/components/home/Final";
 import { Footer } from "@/components/home/Footer";
 import { Overlays } from "@/components/home/Overlays";
 import { ConfiguratorModal } from "@/components/home/ConfiguratorModal";
-import { HoursLive, OpenNow } from "@/components/contact/HoursLive";
-import { MapLoad } from "@/components/contact/MapLoad";
+import { OpenNow } from "@/components/contact/HoursLive";
+import { SalonWhere } from "@/components/contact/SalonWhere";
 import { PageLd, SalonLd } from "@/components/Ld";
 import { SALON } from "@/data/salon";
 import { COMPANY } from "@/data/legal";
@@ -79,23 +79,7 @@ export default function Page() {
         <section className="tp-sec" id="dojazd">
           <div className="tp-in">
             <div className="tp-head"><h2 className="h2 tp-h">Jak do nas <em>trafić</em></h2><p className="tp-sub">Salon ma 300 m² w centrum Gdańska. Kosmetologia, laseroterapia, modelowanie sylwetki i fryzjer są pod jednym dachem.</p></div>
-            <div className="ct-where">
-              <div className="ct-card">
-                <div className="ct-addr">
-                  <span className="ct-label">Adres</span>
-                  <b>{SALON.street}<br />{SALON.city}</b>
-                  <a href={SALON.map} target="_blank" rel="noopener">Wyznacz trasę <Arrow /></a>
-                </div>
-                <div>
-                  <span className="ct-label">Godziny otwarcia</span>
-                  <HoursLive />
-                </div>
-                <dl className="ct-get">
-                  {SALON.getThere.map((g) => <div key={g.k}><dt>{g.k}</dt><dd>{g.v}</dd></div>)}
-                </dl>
-              </div>
-              <MapLoad />
-            </div>
+            <SalonWhere />
           </div>
         </section>
 

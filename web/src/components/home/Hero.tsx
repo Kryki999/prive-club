@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { HERO_PROMO } from "@/data/promos";
+import { SALON } from "@/data/salon";
 
 export function Hero() {
   const promo = HERO_PROMO;
@@ -27,10 +28,17 @@ export function Hero() {
                 <span className="hx__watch-t"><b>Poznaj nasz salon</b><small>Obejrzyj wideo</small></span>
               </button>
             </div>
-            {/* dowód od klientek przy przyciskach: ocena z Booksy (dane od salonu, 12.2026) */}
-            <a className="hx__rate" href="https://booksy.com/pl-pl/98864_prive-beauty-hair_salon-kosmetyczny_20383_gdansk" target="_blank" rel="noopener">
-              <span className="hx__stars" aria-hidden="true">★★★★★</span><b>4,9</b><span>2000+ opinii na Booksy</span>
-            </a>
+            {/* autorytet od pierwszego ekranu: trzy liczby salonu (dane od salonu, 12.2026: ocena Booksy, klientki od 2012, zespół) */}
+            <ul className="hx__proof" aria-label="Privé w liczbach">
+              <li>
+                <a href={SALON.booksy} target="_blank" rel="noopener">
+                  <b>4,9<svg className="hx__star" aria-hidden="true"><use href="#i-star" /></svg></b>
+                  <span>2000+ opinii w&nbsp;Booksy</span>
+                </a>
+              </li>
+              <li><b>48&nbsp;000+</b><span>klientek od 2012&nbsp;roku</span></li>
+              <li><b>15</b><span><span className="hx__proof-l">ekspertów z&nbsp;wieloletnim doświadczeniem</span><span className="hx__proof-s">ekspertów w&nbsp;zespole</span></span></li>
+            </ul>
           </div>
         </div>
         {/* Kafelek promocji (jak „Announcement” w ploy) — treść w src/data/promos.ts */}

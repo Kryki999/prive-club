@@ -14,6 +14,7 @@ import { BeforeAfter } from "@/components/home/BeforeAfter";
 import { Videos } from "@/components/home/Videos";
 import { Expert } from "@/components/home/Expert";
 import { Faq } from "@/components/home/Faq";
+import { Location } from "@/components/home/Location";
 import { Final } from "@/components/home/Final";
 import { Footer } from "@/components/home/Footer";
 import { Overlays } from "@/components/home/Overlays";
@@ -44,6 +45,7 @@ export default function Home() {
         <Videos />
         <Opinions />
         <Expert />
+        <Location />
         <Faq />
         <Final />
       </main>
