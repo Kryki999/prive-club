@@ -49,8 +49,17 @@ export function BookingSheet() {
     if (!view) return;
     document.documentElement.classList.add("bk-open");
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setView(null); };
+    // telefon: tło nie przewija się pod panelem — przesuwanie palcem działa tylko w treści panelu, gdy ta się przewija
+    const onMove = (e: TouchEvent) => {
+      const box = (e.target as Element | null)?.closest?.(".bk__box") as HTMLElement | null;
+      if (!box || box.scrollHeight <= box.clientHeight + 1) e.preventDefault();
+    };
     addEventListener("keydown", onKey);
-    return () => { document.documentElement.classList.remove("bk-open"); removeEventListener("keydown", onKey); };
+    document.addEventListener("touchmove", onMove, { passive: false });
+    return () => {
+      document.documentElement.classList.remove("bk-open"); removeEventListener("keydown", onKey);
+      document.removeEventListener("touchmove", onMove);
+    };
   }, [view]);
 
   if (!mounted || !view) return null;

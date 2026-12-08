@@ -3871,7 +3871,13 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 @media (max-width: 760px) { .stm { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .stm__score { font-size: 52px; } }
 
 /* ── Pozyskiwanie klientów: panel „Umów się”, formularz konsultacji, przyciski w cenie ── */
-html.bk-open { overflow: hidden; }
+/* Blokada przewijania strony pod panelem „Umów się”: na komputerze overflow:hidden. Na telefonie NIE ruszamy overflow
+   na <html> — w Chrome/Samsung Internet na Androidzie przełączanie go przy schowanym pasku adresu rozjeżdżało
+   miejsca kliknięć elementów position:fixed i dolny pasek (telefon / konfigurator / umów się) przestawał reagować.
+   Tam przewijanie tła blokuje BookingSheet (touchmove poza przewijalną treścią panelu). */
+@media (min-width: 901px) { html.bk-open { overflow: hidden; } }
+.bk { overscroll-behavior: contain; }
+.bk__box { overscroll-behavior: contain; }
 .bk { position: fixed; inset: 0; z-index: 98; display: grid; place-items: center; padding: 20px; }
 .bk__scrim { position: absolute; inset: 0; border: 0; background: rgba(18, 10, 16, .55); backdrop-filter: blur(3px); cursor: pointer; animation: bkFade .25s ease both; }
 .bk__box { position: relative; width: min(100%, 520px); max-height: calc(100svh - 40px); overflow: auto; padding: 22px clamp(20px, 3vw, 30px) 26px; border-radius: 28px; background: var(--surface, #fff); color: var(--ink); box-shadow: 0 40px 80px -30px rgba(15, 10, 14, .55); animation: bkUp .35s var(--ease-out) both; overscroll-behavior: contain; }
