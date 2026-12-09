@@ -69,6 +69,11 @@ export const NACZYNKA: Treatment = {
   ],
   ba: [
     { img: "/media/zabiegi/naczynka/ba-pajaczki.jpg", title: "Pajączki naczyniowe" },
+    { img: "/media/zabiegi/naczynka/ba-oko-policzek.jpg", title: "Naczynka przy oku i na policzku" },
+    { img: "/media/zabiegi/naczynka/ba-nos-policzki.jpg", title: "Naczynka na nosie i policzkach" },
+    { img: "/media/zabiegi/naczynka/ba-rumien-policzki.jpg", title: "Rumień na policzkach" },
+    { img: "/media/zabiegi/naczynka/ba-nos-usta.jpg", title: "Naczynka wokół nosa i ust" },
+    { img: "/media/zabiegi/naczynka/ba-twarz-mezczyzna.jpg", title: "Zaczerwienienie na nosie i policzkach" },
   ],
   how: {
     art: "ipl", target: "vessel",
@@ -1882,7 +1887,7 @@ const PEEL_REL = {
   pca: { name: "Peelingi PCA Skin", for: "Trądzik, przebarwienia, blizny", img: "/media/zabiegi/pca/v-peeling.jpg", href: `${PL}/pca-skin` },
   feru: { name: "Ferulic Xpress", for: "Szara cera, fotostarzenie", img: "/media/zabiegi/feru/v-peeling.jpg", href: `${PL}/ferulic-xpress` },
 };
-const DQ_PRICE = { from: "od 350 zł", note: "Cena zależy od partii. Serię dobieramy na konsultacji.", list: [["Twarz", "350 zł"], ["Twarz + szyja", "380 zł"], ["Twarz, szyja i dekolt", "450 zł"]] as [string, string][] };
+const DQ_PRICE = { from: "od 370 zł", note: "Cena zależy od partii. Serię dobieramy na konsultacji.", list: [["Twarz", "370 zł"], ["Twarz + szyja", "400 zł"], ["Twarz, szyja i dekolt", "450 zł"]] as [string, string][] };
 const DQ_DEVICE = (txt: string, chips: string[], img: string) => ({ name: "DermaQuest", img, txt, chips });
 const DQ_SERIES = (swatch: "tone" | "lines", steps: [string, string][]): Treatment["series"] => ({
   swatch, note: "Efekt widać już po pierwszym zabiegu, a seria dobrana na konsultacji go utrwala.", title: "Efekt buduje seria",
@@ -1910,7 +1915,7 @@ export const BIOREPEEL: Treatment = {
     { k: "Odczucia", v: "lekkie mrowienie" },
     { k: "Łuszczenie", v: "zwykle niewidoczne" },
     { k: "Seria", v: "4–6 zabiegów" },
-    { k: "Cena", v: "od 320 zł" },
+    { k: "Cena", v: "od 370 zł" },
   ],
   problemsLead: "BioRePeel to peeling, po którym nie trzeba się chować. Pracuje na najczęstsze problemy cery naraz.",
   problems: [
@@ -1958,10 +1963,10 @@ export const BIOREPEEL: Treatment = {
   },
   safety: { no: PEEL_NO, prep: ["Kilka dni przed zabiegiem odstaw retinoidy i kwasy", "Przyjdź bez makijażu", "Przez pierwszą dobę skóra może być bardziej sucha: nawilżaj ją", "Codziennie stosuj filtr SPF"] },
   price: {
-    from: "od 320 zł", note: "Cena zależy od partii i od tego, czy łączymy peeling z mikronakłuwaniem.",
-    list: [["Twarz", "320 zł"], ["Twarz + szyja", "360 zł"], ["Twarz, szyja i dekolt", "420 zł"]],
+    from: "od 370 zł", note: "Cena zależy od partii i od tego, czy łączymy peeling z mikronakłuwaniem.",
+    list: [["Twarz", "370 zł"], ["Twarz + szyja", "400 zł"], ["Twarz, szyja i dekolt", "450 zł"]],
     packs: { options: [
-      { label: "BioRePeel", rows: [{ label: "Twarz", price: "320 zł" }, { label: "Twarz + szyja", price: "360 zł" }, { label: "Twarz, szyja i dekolt", price: "420 zł" }] },
+      { label: "BioRePeel", rows: [{ label: "Twarz", price: "370 zł" }, { label: "Twarz + szyja", price: "400 zł" }, { label: "Twarz, szyja i dekolt", price: "450 zł" }] },
       { label: "Z mikronakłuwaniem", sub: "Ze znieczuleniem miejscowym.", rows: [{ label: "Twarz", price: "370 zł" }, { label: "Twarz + szyja", price: "450 zł" }, { label: "Twarz, szyja i dekolt", price: "500 zł" }] },
     ] },
   },
@@ -2002,7 +2007,7 @@ export const PRXT33: Treatment = {
     { k: "Igły", v: "bez igieł" },
     { k: "Łuszczenie", v: "bez łuszczenia" },
     { k: "Rekonwalescencja", v: "bez przerwy" },
-    { k: "Cena", v: "od 350 zł" },
+    { k: "Cena", v: "od 370 zł" },
   ],
   problemsLead: "PRX-T33 działa w głębszych warstwach skóry, a powierzchnia zostaje nienaruszona. Nadaje się także do skóry wrażliwej.",
   problems: [
@@ -2041,8 +2046,8 @@ export const PRXT33: Treatment = {
   },
   safety: { no: [...PEEL_NO.slice(0, 4), "Uczulenie na kwas kojowy"], prep: ["Przyjdź bez makijażu", "Kilka dni przed zabiegiem odstaw retinoidy i kwasy", "Codziennie stosuj filtr SPF"] },
   price: {
-    from: "od 350 zł", note: "Za 4 zabiegi płacisz 10% mniej, za 5 zabiegów 15% mniej.",
-    list: [["Twarz", "350 zł"], ["Twarz + szyja", "450 zł"], ["Twarz, szyja i dekolt", "500 zł"]],
+    from: "od 370 zł", note: "Za 4 zabiegi płacisz 10% mniej, za 5 zabiegów 15% mniej.",
+    list: [["Twarz", "370 zł"], ["Twarz + szyja", "400 zł"], ["Twarz, szyja i dekolt", "450 zł"]],
   },
   knowledge: {
     lead: "Fakty z badań nad preparatem PRX-T33.",
@@ -2078,7 +2083,7 @@ export const PQAGE: Treatment = {
     { k: "Łuszczenie", v: "bez intensywnego" },
     { k: "Rekonwalescencja", v: "bez przerwy" },
     { k: "Pakiety", v: "4 i 5 zabiegów" },
-    { k: "Cena", v: "od 350 zł" },
+    { k: "Cena", v: "od 370 zł" },
   ],
   problemsLead: "PQAge sprawdza się, gdy skóra zaczyna tracić jędrność i blask, a zmarszczki dopiero się pojawiają.",
   problems: [
@@ -2117,8 +2122,8 @@ export const PQAGE: Treatment = {
   },
   safety: { no: PEEL_NO, prep: ["Przyjdź bez makijażu", "Kilka dni przed zabiegiem odstaw retinoidy i kwasy", "Codziennie stosuj filtr SPF"] },
   price: {
-    from: "od 350 zł", note: "Za 4 zabiegi płacisz 10% mniej, za 5 zabiegów 15% mniej.",
-    list: [["Twarz", "350 zł"], ["Twarz + szyja", "399 zł"], ["Twarz, szyja i dekolt", "450 zł"]],
+    from: "od 370 zł", note: "Za 4 zabiegi płacisz 10% mniej, za 5 zabiegów 15% mniej.",
+    list: [["Twarz", "370 zł"], ["Twarz + szyja", "400 zł"], ["Twarz, szyja i dekolt", "450 zł"]],
   },
   knowledge: {
     lead: "Fakty z badań nad nowymi peelingami z kwasem TCA.",
@@ -2153,7 +2158,7 @@ export const JESSNER: Treatment = {
     { k: "Łuszczenie", v: "kilka dni" },
     { k: "Pora roku", v: "jesień i zima" },
     { k: "Partie", v: "twarz, dekolt, plecy" },
-    { k: "Cena", v: "od 400 zł" },
+    { k: "Cena", v: "od 370 zł" },
   ],
   problemsLead: "Jessner mocno złuszcza i odnawia skórę, dlatego dobrze działa na problemy, które siedzą w naskórku.",
   problems: [
@@ -2195,10 +2200,10 @@ export const JESSNER: Treatment = {
     prep: ["Kilka dni przed zabiegiem odstaw retinoidy i kwasy", "Przez kilka dni po zabiegu nie zdrapuj łuszczącej się skóry", "Nawilżaj skórę i codziennie stosuj filtr SPF", "Unikaj słońca przez kilka tygodni"],
   },
   price: {
-    from: "od 400 zł", note: "Cena zależy od partii i mocy peelingu.",
-    list: [["Twarz", "400 zł"], ["Twarz + szyja", "500 zł"], ["Twarz, szyja i dekolt", "600 zł"]],
+    from: "od 370 zł", note: "Cena zależy od partii i mocy peelingu.",
+    list: [["Twarz", "370 zł"], ["Twarz + szyja", "400 zł"], ["Twarz, szyja i dekolt", "450 zł"]],
     packs: { options: [
-      { label: "Twarz i dekolt", rows: [{ label: "Twarz", price: "400 zł" }, { label: "Twarz + szyja", price: "500 zł" }, { label: "Twarz, szyja i dekolt", price: "600 zł" }, { label: "Szyja + dekolt", price: "500 zł" }] },
+      { label: "Twarz i dekolt", rows: [{ label: "Twarz", price: "370 zł" }, { label: "Twarz + szyja", price: "400 zł" }, { label: "Twarz, szyja i dekolt", price: "450 zł" }] },
       { label: "Plecy", rows: [{ label: "Górna część pleców", price: "500 zł" }, { label: "Całe plecy", price: "600 zł" }] },
     ] },
   },
@@ -2232,7 +2237,7 @@ export const MANGOPEEL: Treatment = {
   name: "Peeling", nameEm: "MangoPeel",
   promise: "Rozświetlający peeling DermaQuest z mango, kwasami owocowymi i witaminami. Delikatnie złuszcza, rozjaśnia przebarwienia i wyrównuje koloryt.",
   video: { title: "MangoPeel", poster: "/media/zabiegi/mangop/film.jpg", dur: "0:32" },
-  facts: [{ k: "Odczucia", v: "przyjemny, łagodny" }, { k: "Łuszczenie", v: "delikatne" }, { k: "Efekt", v: "po pierwszym zabiegu" }, { k: "Cena", v: "od 350 zł" }],
+  facts: [{ k: "Odczucia", v: "przyjemny, łagodny" }, { k: "Łuszczenie", v: "delikatne" }, { k: "Efekt", v: "po pierwszym zabiegu" }, { k: "Cena", v: "od 370 zł" }],
   problemsLead: "MangoPeel to peeling na blask. Łagodny, więc nadaje się także do cery wrażliwej.",
   problems: [
     { name: "Szara cera", img: "/media/zabiegi/mangop/p-szara.jpg", txt: "Matowa, zmęczona skóra, która straciła blask." },
@@ -2277,7 +2282,7 @@ export const MANGOLIFT: Treatment = {
   name: "MangoLift", nameEm: "Collagen Therapy",
   promise: "Rozświetlająco-ujędrniający zabieg DermaQuest z mango i witaminą C. Poprawia gęstość i napięcie skóry, rozświetla koloryt i spłyca drobne zmarszczki.",
   video: { title: "", poster: "/media/zabiegi/mangol/film.jpg", dur: "" },
-  facts: [{ k: "Odczucia", v: "przyjemny" }, { k: "Efekt", v: "blask od razu" }, { k: "Ujędrnienie", v: "po serii" }, { k: "Cena", v: "od 350 zł" }],
+  facts: [{ k: "Odczucia", v: "przyjemny" }, { k: "Efekt", v: "blask od razu" }, { k: "Ujędrnienie", v: "po serii" }, { k: "Cena", v: "od 370 zł" }],
   problemsLead: "MangoLift jest dla skóry, która traci jędrność i blask, zwłaszcza dojrzałej i zmęczonej.",
   problems: [
     { name: "Utrata jędrności", img: "/media/zabiegi/mangol/p-jedrnosc.jpg", txt: "Skóra traci gęstość, a owal twarzy jest mniej wyraźny." },
@@ -2319,7 +2324,7 @@ export const DYNIA: Treatment = {
   name: "Zabieg dyniowy", nameEm: "DermaQuest",
   promise: "Enzymatyczny peeling z dyni. Delikatnie złuszcza naskórek i jednocześnie odżywia, nawilża i rozświetla skórę.",
   video: { title: "", poster: "/media/zabiegi/dynia/film.jpg", dur: "" },
-  facts: [{ k: "Odczucia", v: "łagodny i przyjemny" }, { k: "Łuszczenie", v: "bez intensywnego" }, { k: "Regeneracja", v: "krótka" }, { k: "Cena", v: "od 350 zł" }],
+  facts: [{ k: "Odczucia", v: "łagodny i przyjemny" }, { k: "Łuszczenie", v: "bez intensywnego" }, { k: "Regeneracja", v: "krótka" }, { k: "Cena", v: "od 370 zł" }],
   problemsLead: "Enzymy z dyni działają łagodnie, dlatego zabieg sprawdza się także przy cerze wrażliwej.",
   problems: [
     { name: "Zmęczona skóra", img: "/media/zabiegi/dynia/p-zmeczona.jpg", txt: "Skóra bez energii i blasku, szczególnie po zimie." },
@@ -2361,7 +2366,7 @@ export const AZELAIC: Treatment = {
   name: "Azelaic", nameEm: "Peel",
   promise: "Peeling DermaQuest z kwasem azelainowym dla cery trądzikowej, tłustej i naczyniowej. Wycisza zapalenie, ogranicza bakterie i reguluje wydzielanie sebum.",
   video: { title: "AzelaicPeel", poster: "/media/zabiegi/azel/film.jpg", dur: "0:30" },
-  facts: [{ k: "Dla kogo", v: "cera trądzikowa i naczyniowa" }, { k: "Łuszczenie", v: "delikatne" }, { k: "Wrażliwość", v: "kilka dni" }, { k: "Cena", v: "od 350 zł" }],
+  facts: [{ k: "Dla kogo", v: "cera trądzikowa i naczyniowa" }, { k: "Łuszczenie", v: "delikatne" }, { k: "Wrażliwość", v: "kilka dni" }, { k: "Cena", v: "od 370 zł" }],
   problemsLead: "Kwas azelainowy jest łagodny, więc pracuje na trądzik także wtedy, gdy skóra jest wrażliwa i naczyniowa.",
   problems: [
     { name: "Trądzik", img: "/media/zabiegi/azel/p-tradzik.jpg", txt: "Zmiany zapalne, zaskórniki i nowe wypryski." },
@@ -2403,7 +2408,7 @@ export const HIBISCUS: Treatment = {
   name: "Hibiscus", nameEm: "Mandelic Peel",
   promise: "Łagodny peeling DermaQuest z kwasem migdałowym i kwasami z kwiatu hibiskusa. Wygładza i rozświetla skórę bez mocnego złuszczania, także cerę wrażliwą.",
   video: { title: "Hibiscus Mandelic", poster: "/media/zabiegi/hibi/film.jpg", dur: "0:20" },
-  facts: [{ k: "Dla kogo", v: "cera wrażliwa i naczyniowa" }, { k: "Łuszczenie", v: "bez intensywnego" }, { k: "Regeneracja", v: "krótka" }, { k: "Cena", v: "od 350 zł" }],
+  facts: [{ k: "Dla kogo", v: "cera wrażliwa i naczyniowa" }, { k: "Łuszczenie", v: "bez intensywnego" }, { k: "Regeneracja", v: "krótka" }, { k: "Cena", v: "od 370 zł" }],
   problemsLead: "Hibiscus to naturalna alternatywa dla retinolu: odmładza delikatnie, bez podrażnień.",
   problems: [
     { name: "Cera wrażliwa", img: "/media/zabiegi/hibi/p-wrazliwa.jpg", txt: "Skóra, która piecze i czerwienieje po mocnych kwasach." },
@@ -2445,7 +2450,7 @@ export const RETINOL: Treatment = {
   name: "Retinol", nameEm: "Stem Cell Frax",
   promise: "Intensywny peeling odmładzający DermaQuest z retinolem i roślinnymi komórkami macierzystymi. Spłyca zmarszczki, poprawia napięcie i wyrównuje koloryt.",
   video: { title: "Retinol Stem Cell", poster: "/media/zabiegi/retin/film.jpg", dur: "0:47" },
-  facts: [{ k: "Łuszczenie", v: "kilka dni" }, { k: "Pora roku", v: "jesień i zima" }, { k: "Partie", v: "twarz i ciało" }, { k: "Cena", v: "od 500 zł" }],
+  facts: [{ k: "Łuszczenie", v: "kilka dni" }, { k: "Pora roku", v: "jesień i zima" }, { k: "Partie", v: "twarz i ciało" }, { k: "Cena", v: "od 370 zł" }],
   problemsLead: "Retinol to jeden z najlepiej zbadanych składników na starzenie się skóry.",
   problems: [
     { name: "Zmarszczki", img: "/media/zabiegi/retin/p-zmarszczki.jpg", txt: "Linie na czole, wokół oczu i ust." },
@@ -2465,9 +2470,9 @@ export const RETINOL: Treatment = {
     packs: [["Sezon", "jesień i zima"]] },
   device: DQ_DEVICE("Intensywny peeling marki DermaQuest z retinolem (witaminą A), roślinnymi komórkami macierzystymi i antyoksydantami.", ["Retinol", "Komórki macierzyste", "Antyoksydanty"], "/media/zabiegi/retin/sprzet.jpg"),
   safety: { no: [...PEEL_NO, "Leczenie retinoidami doustnymi"], prep: ["Tydzień przed zabiegiem odstaw retinoidy i kwasy", "Nie zdrapuj łuszczącej się skóry", "Nawilżaj skórę i codziennie stosuj filtr SPF", "Unikaj słońca przez kilka tygodni"] },
-  price: { from: "od 500 zł", note: "Cena zależy od partii. Serię dobieramy na konsultacji.", list: [["Twarz", "500 zł"], ["Szyja + dekolt", "600 zł"], ["Brzuch", "500 zł"]],
+  price: { from: "od 370 zł", note: "Cena zależy od partii. Serię dobieramy na konsultacji.", list: [["Twarz", "370 zł"], ["Twarz + szyja", "400 zł"], ["Twarz, szyja i dekolt", "450 zł"]],
     packs: { options: [
-      { label: "Twarz i dekolt", rows: [{ label: "Twarz", price: "500 zł" }, { label: "Szyja + dekolt", price: "600 zł" }] },
+      { label: "Twarz i dekolt", rows: [{ label: "Twarz", price: "370 zł" }, { label: "Twarz + szyja", price: "400 zł" }, { label: "Twarz, szyja i dekolt", price: "450 zł" }] },
       { label: "Ciało", rows: [{ label: "Plecy", price: "600 zł" }, { label: "Brzuch", price: "500 zł" }, { label: "Pośladki", price: "600 zł" }] },
     ] } },
   knowledge: { lead: "Fakty z badań nad retinolem.", list: [
@@ -2492,7 +2497,7 @@ export const PCASKIN: Treatment = {
   name: "Peelingi", nameEm: "PCA Skin",
   promise: "Profesjonalne peelingi PCA Skin dobierane do skóry. Łączą kwasy migdałowy, mlekowy, salicylowy i TCA ze składnikami łagodzącymi.",
   video: { title: "PCA Skin", poster: "/media/zabiegi/pca/film.jpg", dur: "0:30" },
-  facts: [{ k: "Dobór", v: "do problemu skóry" }, { k: "Łuszczenie", v: "delikatne, krótkie" }, { k: "Pakiety", v: "4 i 5 zabiegów" }, { k: "Cena", v: "od 350 zł" }],
+  facts: [{ k: "Dobór", v: "do problemu skóry" }, { k: "Łuszczenie", v: "delikatne, krótkie" }, { k: "Pakiety", v: "4 i 5 zabiegów" }, { k: "Cena", v: "od 370 zł" }],
   problemsLead: "PCA Skin to cała rodzina peelingów. Rodzaj i moc dobieramy do problemu, który chcesz rozwiązać.",
   problems: [
     { name: "Trądzik", img: "/media/zabiegi/pca/p-tradzik.jpg", txt: "Zmiany zapalne, zaskórniki i nowe wypryski." },
@@ -2512,8 +2517,8 @@ export const PCASKIN: Treatment = {
     packs: [["Pakiet 4", "−10%"], ["Pakiet 5", "−15%"]] },
   device: { name: "PCA Skin", img: "/media/zabiegi/pca/sprzet.jpg", txt: "Amerykańska marka profesjonalnych peelingów. Formuły łączą kilka kwasów ze składnikami łagodzącymi, dlatego działają skutecznie i dobrze się goją.", chips: ["Migdałowy i mlekowy", "Salicylowy i TCA", "Składniki łagodzące"] },
   safety: { no: [...PEEL_NO.slice(0, 4), "Uczulenie na kwas salicylowy (aspirynę)"], prep: ["Tydzień przed zabiegiem odstaw retinoidy i kwasy", "Dwa tygodnie przed zabiegiem nie opalaj się", "Przez kilka dni po zabiegu nawilżaj skórę i nie zdrapuj suchych skórek", "Codziennie stosuj filtr SPF"] },
-  price: { from: "od 350 zł", note: "Cena zależy od peelingu i partii. Za 4 zabiegi płacisz 10% mniej, za 5 zabiegów 15% mniej.",
-    list: [["Trądzik", "od 350 zł"], ["Trądzik różowaty", "od 350 zł"], ["Przebarwienia", "od 350 zł"], ["Anti-aging", "od 350 zł"], ["Blizny", "od 350 zł"]] },
+  price: { from: "od 370 zł", note: "Cena zależy od peelingu i partii. Za 4 zabiegi płacisz 10% mniej, za 5 zabiegów 15% mniej.",
+    list: [["Twarz", "370 zł"], ["Twarz + szyja", "400 zł"], ["Twarz, szyja i dekolt", "450 zł"]] },
   knowledge: { lead: "Fakty o peelingach przy trądziku.", list: [
     { stat: { v: "73%", l: "mniej zmian zapalnych po 6 peelingach salicylowych" }, q: "Ile daje seria peelingów przy trądziku?", a: ["W randomizowanym badaniu 6 peelingów z 20% kwasem salicylowym co 15 dni zmniejszyło liczbę zmian zapalnych średnio o 73%, a z 30% kwasem migdałowym o 65%. Oba kwasy znajdziesz w formułach PCA Skin."], src: [{ label: "Salicylic vs mandelic acid peel in acne, Clinical Dermatology Review 2017", href: "https://doaj.org/article/f6fc0f92e96c47b5bdebc70003cc55fa" }] },
     { stat: { v: "Podobna skuteczność", l: "popularnych peelingów przy łagodnym i umiarkowanym trądziku" }, q: "Który kwas jest najlepszy?", a: ["Przegląd badań pokazuje, że popularne peelingi działają na trądzik podobnie skutecznie i są dobrze tolerowane. Dlatego dobieramy je do skóry, a nie odwrotnie."], src: [{ label: "Chemical peels for acne vulgaris: systematic review, BMJ Open 2018", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5931279/" }] },
@@ -2537,7 +2542,7 @@ export const FERULIC: Treatment = {
   name: "Ferulic", nameEm: "Xpress",
   promise: "Szybki, antyoksydacyjny peeling z kwasem ferulowym. Neutralizuje wolne rodniki, rozświetla skórę, wyrównuje koloryt i spłyca drobne zmarszczki.",
   video: { title: "Ferulic Xpress", poster: "/media/zabiegi/feru/film.jpg", dur: "0:27" },
-  facts: [{ k: "Czas", v: "szybki zabieg" }, { k: "Rekonwalescencja", v: "bez przerwy" }, { k: "Pora roku", v: "cały rok" }, { k: "Cena", v: "od 350 zł" }],
+  facts: [{ k: "Czas", v: "szybki zabieg" }, { k: "Rekonwalescencja", v: "bez przerwy" }, { k: "Pora roku", v: "cały rok" }, { k: "Cena", v: "od 370 zł" }],
   problemsLead: "Ferulic Xpress to zabieg na blask, który można zrobić nawet przed ważnym wyjściem.",
   problems: [
     { name: "Szara cera", img: "/media/zabiegi/feru/p-cera.jpg", txt: "Zmęczona, matowa skóra bez blasku." },
@@ -2555,7 +2560,7 @@ export const FERULIC: Treatment = {
   series: PEEL_SER("tone", "Skóra od razu promienna, bez łuszczenia.", "Koloryt równiejszy, skóra lepiej chroniona.", "Rozświetlona, chroniona skóra."),
   device: { name: "Ferulic Xpress", img: "/media/zabiegi/feru/sprzet.jpg", txt: "Antyoksydacyjny peeling złuszczający. Zabieg jest szybki i delikatny, nadaje się do większości typów skóry.", chips: ["Kwas ferulowy", "Kwas fitowy", "Kwas laktobionowy"] },
   safety: { no: PEEL_NO, prep: ["Kilka dni przed zabiegiem odstaw retinoidy i mocne kwasy", "Przyjdź bez makijażu", "Po zabiegu codziennie stosuj filtr SPF, także latem"] },
-  price: { from: "od 350 zł", note: "Cena zależy od partii.", list: [["Twarz", "350 zł"], ["Twarz + szyja", "450 zł"], ["Twarz, szyja i dekolt", "500 zł"]] },
+  price: { from: "od 370 zł", note: "Cena zależy od partii.", list: [["Twarz", "370 zł"], ["Twarz + szyja", "400 zł"], ["Twarz, szyja i dekolt", "450 zł"]] },
   knowledge: { lead: "Fakty o kwasie ferulowym.", list: [
     { stat: { v: "2× silniej", l: "chronił skórę przed UV, gdy dodano kwas ferulowy do witamin C i E" }, q: "Dlaczego kwas ferulowy?", a: ["Kwas ferulowy to silny roślinny antyoksydant. Dodany do witamin C i E stabilizował je i podwoił ochronę skóry przed promieniowaniem UV."], src: [{ label: "Ferulic acid stabilizes vitamins C and E, J Invest Dermatol 2005", href: "https://pubmed.ncbi.nlm.nih.gov/16185284/" }] },
     { stat: { v: "Ochrona", l: "przed uszkodzeniami UV potwierdzona na skórze ludzi" }, q: "Czy to działa u ludzi?", a: ["W badaniu na skórze ludzi połączenie witamin C, E i kwasu ferulowego wyraźnie chroniło przed uszkodzeniami wywołanymi przez UV."], src: [{ label: "Vitamins C and E with ferulic acid protect human skin, J Am Acad Dermatol 2008", href: "https://pubmed.ncbi.nlm.nih.gov/18603326/" }] },

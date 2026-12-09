@@ -2621,6 +2621,13 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 .tp-team__ph { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
 .tp-team__img { position: relative; aspect-ratio: 3 / 4; border-radius: var(--r-md, 18px); overflow: hidden; background: var(--surface-3); }
 .tp-team__img img { object-fit: cover; }
+/* cały zespół działu: tyle kolumn, ile osób (5 kosmetolożek z założycielką / 5 fryzjerek), pod zdjęciem imię */
+.tp-team__ph--all { grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; }
+.tp-team__ph--all li { display: grid; min-width: 0; }
+.tp-team__ph--all .tp-team__img { border-radius: 12px; }
+/* 3 + 2 wyśrodkowane: większe zdjęcia i pełne imiona (np. „Małgorzata”), na komputerze i telefonie */
+.tp-team__ph--all { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 6px; }
+.tp-team__ph--all li { width: calc((100% - 12px) / 3); }
 .tp-team__t { font: 900 clamp(22px, 2vw, 28px)/1.05 var(--font-sans); font-stretch: var(--stretch-h3); text-transform: uppercase; }
 .tp-team p { margin: 0; color: var(--ink-2); }
 .tp-team__facts { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }

@@ -1,5 +1,6 @@
 import { baStyle } from "@/data/ba-ar";
 import Image from "next/image";
+import { TeamPhotos } from "./TeamPhotos";
 import type { Treatment } from "@/data/zabiegi";
 import { FLAGSHIP } from "@/data/home";
 import { IplArt } from "./IplArt";
@@ -24,11 +25,6 @@ import { TpCarousel } from "./TpCarousel";
    czy to dla mnie → jak to działa → jak wygląda cały proces → na co pomaga → efekty → na czym → bezpieczeństwo
    → cena i kto wykonuje → pytania → podobne zabiegi → rezerwacja. Treść: src/data/zabiegi.ts. */
 
-const TEAM_PH = [
-  { img: "/media/team/julia-plackowska.jpg", pos: "50% 20%" },
-  { img: "/media/team/monika-reszczynska.jpg", pos: "50% 20%" },
-  { img: "/media/team/malgorzata-kos.jpg", pos: "50% 20%" },
-];
 
 const Arrow = () => <svg aria-hidden="true"><use href="#i-arrow" /></svg>;
 
@@ -307,9 +303,7 @@ export function TreatmentPage({ t }: { t: Treatment }) {
           </div>
           {/* zabiegi wykonuje kilka specjalistek — zamiast jednego nazwiska: zespół, doświadczenie salonu, link do zespołu */}
           <div className="tp-team">
-            <div className="tp-team__ph">
-              {TEAM_PH.map((m) => <span key={m.img} className="tp-team__img"><Image src={m.img} alt="Specjalistka salonu Privé Beauty & Hair" fill sizes="(max-width: 900px) 30vw, 12vw" style={{ objectPosition: m.pos }} /></span>)}
-            </div>
+            <TeamPhotos team="kosmetologia" />
             <p className="tp-dev__k">Kto wykonuje zabieg</p>
             <b className="tp-team__t">Nasze specjalistki</b>
             <p>Zabieg wykonuje jedna ze specjalistek z naszego zespołu, zawsze po ocenie skóry.</p>

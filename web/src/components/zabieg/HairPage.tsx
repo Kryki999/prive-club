@@ -1,5 +1,6 @@
 import { baStyle } from "@/data/ba-ar";
 import Image from "next/image";
+import { TeamPhotos } from "./TeamPhotos";
 import type { HairService } from "@/data/fryzjer";
 import { Knowledge } from "./Knowledge";
 import { TpCarousel } from "./TpCarousel";
@@ -14,11 +15,6 @@ import { HairPrice } from "./HairPrice";
    → zanim usiądziesz na fotelu → cena według długości i kto robi → pytania → podobne usługi.
    Bez sekcji sprzętu i bez przeciwwskazań w stylu kosmetologii. Treść: src/data/fryzjer.ts. */
 
-const TEAM_PH = [
-  { img: "/media/team/kasia.jpg", pos: "50% 20%" },
-  { img: "/media/team/luda.jpg", pos: "50% 20%" },
-  { img: "/media/team/nikola.jpg", pos: "50% 20%" },
-];
 
 const Arrow = () => <svg aria-hidden="true"><use href="#i-arrow" /></svg>;
 const Check = () => <span className="visit__pi"><svg><use href="#i-check" /></svg></span>;
@@ -209,9 +205,7 @@ export function HairPage({ t }: { t: HairService }) {
             </div>
           </div>
           <div className="tp-team">
-            <div className="tp-team__ph">
-              {TEAM_PH.map((m) => <span key={m.img} className="tp-team__img"><Image src={m.img} alt="Stylistka salonu Privé Beauty & Hair" fill sizes="(max-width: 900px) 30vw, 12vw" style={{ objectPosition: m.pos }} /></span>)}
-            </div>
+            <TeamPhotos team="fryzjer" />
             <p className="tp-dev__k">Kto Cię obsłuży</p>
             <b className="tp-team__t">Nasze stylistki</b>
             <p>{t.who ?? "Usługę wykonuje jedna ze stylistek z naszego zespołu. Każda wizyta zaczyna się od rozmowy o efekcie."}</p>
