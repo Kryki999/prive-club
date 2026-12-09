@@ -3419,10 +3419,13 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 
 /* cennik z wariantami i pakietami (fala, Cavi, LPG, karboksyterapia) */
 .pkt { width: 100%; display: grid; gap: 12px; min-width: 0; }
-.pkt__sw { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding: 4px; border-radius: 14px; background: rgba(255, 255, 255, .6); }
-.pkt__ind { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--n)); border-radius: 10px; background: var(--tint-ink); transform: translateX(calc(100% * var(--i))); transition: transform .4s var(--ease-out); }
-.pkt__sw button { position: relative; z-index: 1; height: 40px; padding: 0 6px; border: 0; background: none; color: var(--ink-2); font: 700 14px/1.1 var(--font-sans); cursor: pointer; transition: color .3s var(--ease-out); }
+.pkt__sw { position: relative; display: flex; padding: 4px; border-radius: 14px; background: rgba(255, 255, 255, .6); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.pkt__sw::-webkit-scrollbar { display: none; }
+/* tło aktywnego wariantu: pozycja i szerokość z PackTable (--x, --w), bo przyciski mają różne szerokości */
+.pkt__ind { position: absolute; top: 4px; bottom: 4px; left: 0; width: var(--w, 0); border-radius: 10px; background: var(--tint-ink); transform: translateX(var(--x, 0)); transition: transform .4s var(--ease-out), width .4s var(--ease-out); }
+.pkt__sw button { position: relative; z-index: 1; flex: 1 0 auto; height: 40px; padding: 0 12px; border: 0; background: none; color: var(--ink-2); font: 700 14px/1.1 var(--font-sans); white-space: nowrap; cursor: pointer; transition: color .3s var(--ease-out); }
 .pkt__sw button.is-on { color: #fff; }
+.pkt__sw.is-wrap button { flex: 1 1 0; min-width: min-content; height: auto; min-height: 40px; padding: 6px 8px; font-size: 12px; white-space: normal; text-wrap: balance; }
 .pkt__sub { margin: 0; font: 500 15px/1.4 var(--font-sans); color: var(--ink-3); }
 .pkt__rows { list-style: none; margin: 0; padding: 0; animation: labIn .4s var(--ease-out); }
 .pkt__rows li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 2px; border-top: 1px solid rgba(27, 18, 25, .1); }
