@@ -1325,10 +1325,10 @@ html.mp-focus .mobile-cta--fixed { transform: translateY(calc(100% + 24px)); opa
 
 /* Hero (desktop): tytuł dopasowany też do wysokości ekranu, żeby wideo nie było „przygniecione” tekstem */
 @media (min-width: 901px) {
-  .hx__title { font-size: clamp(56px, min(7.4vw, 13svh), 150px); }
-  /* treść na środku WIDOCZNEJ części kadru: kadr wychodzi 64px pod ekran, więc tyle samo dodajemy od dołu —
-     równy odstęp nad tytułem i pod liczbami, zamiast tekstu przyklejonego do dołu z pustką nad nim lub pod nim */
-  .hx__in { align-self: center; padding-top: 0; padding-bottom: 64px; }
+  .hx__title { font-size: clamp(56px, min(7vw, 12svh), 150px); }
+  /* Kadr zostaje duży (wychodzi 64px pod ekran — specjalnie), treść przy dole: od dołu tylko te 64px schowane pod
+     ekranem + mały oddech, więc nad tytułem jest więcej miejsca, a tekst nie zaczyna się pod samym menu. */
+  .hx__in { padding-bottom: calc(64px + clamp(28px, 4.5svh, 56px)); gap: clamp(14px, 2.7svh, 24px); }
   /* kafelek promocji „płynie” w lewym dolnym rogu ekranu, znika poniżej rolek i wraca przy przewijaniu w górę */
   .note { position: fixed; z-index: 58; left: 18px; bottom: 18px; }
   .is-loaded .note.is-away { opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity .35s, transform .45s var(--ease-out); }
