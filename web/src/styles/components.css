@@ -2867,7 +2867,8 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 .lc-rail__track > .lc-card--cta { aspect-ratio: 4 / 5; min-height: 0; }
 @media (max-width: 900px) {
   .lc-rail__bar { margin: 0 calc(-1 * var(--gutter, 16px)) 14px; }
-  .lc-rail__chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 0 var(--gutter, 16px); }
+  /* telefon: filtry zawijają się do kolejnych linii zamiast chować się w przewijanym pasku */
+  .lc-rail__chips { padding: 0 var(--gutter, 16px); }
   .lc-rail__chips::-webkit-scrollbar { display: none; }
   .lc-rail__chips button { height: 38px; padding: 0 14px; font-size: 13.5px; }
   .lc-rail__nav { display: none; }
@@ -3023,11 +3024,15 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 .dvl__gas { fill: #dff0f5; stroke: #8fd0e0; stroke-width: 1.2; animation: dvlGas 1.8s ease-out infinite; }
 @keyframes dvlGas { 0% { transform: translate(0, 0) scale(.4); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.3); opacity: 0; } }
 @media (max-width: 900px) {
-  .dvl__tabs { display: flex; overflow-x: auto; scrollbar-width: none; }
-  .dvl__tabs::-webkit-scrollbar { display: none; }
-  .dvl__tabs button { flex: none; padding: 12px 14px; gap: 10px; }
+  /* telefon: wszystkie metody widoczne naraz (siatka 2 kolumny) — przewijany w bok pasek wyglądał jak ucięty tekst */
+  .dvl__tabs { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dvl__tabs button { min-width: 0; padding: 12px; gap: 10px; border-bottom: 1px solid var(--line); }
+  .dvl__tabs button:nth-child(2n) { border-right: 0; }
+  .dvl__tabs button:nth-last-child(-n + 2):nth-child(odd), .dvl__tabs button:last-child { border-bottom: 0; }
+  .dvl__tabs button[aria-selected="true"]::after { left: 12px; right: 12px; }
   .dvl__thumb { width: 36px; height: 36px; border-radius: 10px; }
-  .dvl__tabs b { font-size: 14px; white-space: nowrap; }
+  .dvl__tabs b { font-size: 14px; }
+  .dvl__tabs button > span:last-child { min-width: 0; }
   .dvl__body { grid-template-columns: 1fr; }
   .dvl__stage { padding: 16px; }
   .dvl__info { padding: 20px 16px; gap: 14px; }
@@ -3125,7 +3130,7 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 @media (max-width: 900px) {
   .clb { grid-template-columns: 1fr; }
   .clb__svg { width: min(62%, 240px); }
-  .clb__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+  .clb__tabs { margin: 0; padding: 0; }
   .clb__tabs::-webkit-scrollbar { display: none; }
   .clb__tabs button { height: 38px; padding: 0 14px; font-size: 13.5px; }
   .clb__panel { padding: 18px 16px 20px; gap: 16px; }
@@ -3156,6 +3161,8 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 /* panele z zakładkami: overflow: clip, żeby przewinięcie zakładki do widoku nie przesuwało całej karty w bok */
 .clb, .dvl, .fcm, .ppk { overflow: clip; }
 @media (max-width: 900px) { .clb__tabs { margin: 0; padding: 0; } }
+/* bardzo wąski telefon: bez miniatur w kafelkach metod, żeby długie nazwy („Karboksyterapia”) mieściły się w całości */
+@media (max-width: 400px) { .dvl__thumb { display: none; } }
 @media (max-width: 900px) { .clb { grid-template-columns: minmax(0, 1fr); } .clb__panel, .clb__tabs { min-width: 0; } }
 
 /* ── v1.1 · podstrona zabiegu: moduły depilacji (SHR, cykl włosa, cennik do wyboru), przed/po góra-dół ── */

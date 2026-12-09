@@ -517,6 +517,18 @@ export const CARE: Category = {
     { name: "Storz Medical na twarz", img: "/media/kategorie/pielegnacja/storz.jpg", tags: ["Fala akustyczna", "Kolagen"], from: "250 zł", goals: ["Jędrność"], href: "/kosmetologia-pielegnacyjna/storz-medical-twarz" },
     { name: "NeoLift Fusion Therapy", img: "/media/kategorie/pielegnacja/neolift.jpg", tags: ["Owal twarzy", "Bez igieł"], from: "450 zł", goals: ["Jędrność"], href: "/kosmetologia-pielegnacyjna/neolift" },
     { name: "BioRePeel", img: "/media/kategorie/pielegnacja/biorepeel.jpg", tags: ["Bez złuszczania", "Trądzik"], from: "od 320 zł", goals: ["Peelingi", "Oczyszczanie"], href: "/peelingi-chemiczne/biorepeel" },
+    // peelingi chemiczne na końcu listy: widać je we „Wszystkie” i po kliknięciu filtra „Peelingi”
+    { name: "PRX-T33", img: "/media/zabiegi/prx/p-koloryt.jpg", tags: ["Bez złuszczania", "Jędrność"], from: "od 350 zł", goals: ["Peelingi", "Jędrność"], href: "/peelingi-chemiczne/prx-t33" },
+    { name: "PQAge", img: "/media/zabiegi/pqage/film.jpg", tags: ["Biostymulacja", "Zmarszczki"], from: "od 350 zł", goals: ["Peelingi", "Jędrność"], href: "/peelingi-chemiczne/pqage" },
+    { name: "PCA Skin", img: "/media/zabiegi/pca/film.jpg", tags: ["Trądzik", "Przebarwienia"], from: "od 350 zł", goals: ["Peelingi", "Oczyszczanie"], href: "/peelingi-chemiczne/pca-skin" },
+    { name: "Ferulic Xpress", img: "/media/zabiegi/feru/film.jpg", tags: ["Blask", "Antyoksydanty"], from: "od 350 zł", goals: ["Peelingi", "Nawilżenie"], href: "/peelingi-chemiczne/ferulic-xpress" },
+    { name: "AzelaicPeel DermaQuest", img: "/media/zabiegi/azel/film.jpg", tags: ["Trądzik", "Zaczerwienienia"], from: "od 350 zł", goals: ["Peelingi", "Oczyszczanie"], href: "/peelingi-chemiczne/azelaicpeel" },
+    { name: "Zabieg dyniowy DermaQuest", img: "/media/zabiegi/dynia/film.jpg", tags: ["Enzymy", "Szara cera"], from: "od 350 zł", goals: ["Peelingi", "Oczyszczanie"], href: "/peelingi-chemiczne/zabieg-dyniowy" },
+    { name: "Hibiscus Mandelic DermaQuest", img: "/media/zabiegi/hibi/film.jpg", tags: ["Cera wrażliwa", "Koloryt"], from: "od 350 zł", goals: ["Peelingi"], href: "/peelingi-chemiczne/hibiscus-mandelic" },
+    { name: "MangoLift DermaQuest", img: "/media/zabiegi/mangol/v-serum.jpg", tags: ["Jędrność", "Blask"], from: "od 350 zł", goals: ["Peelingi", "Jędrność"], href: "/peelingi-chemiczne/mangolift" },
+    { name: "MangoPeel DermaQuest", img: "/media/zabiegi/mangop/film.jpg", tags: ["Przebarwienia", "Szara cera"], from: "od 350 zł", goals: ["Peelingi"], href: "/peelingi-chemiczne/mangopeel" },
+    { name: "Retinol Stem Cell Frax", img: "/media/zabiegi/retin/film.jpg", tags: ["Retinol", "Zmarszczki"], from: "od 500 zł", goals: ["Peelingi", "Jędrność"], href: "/peelingi-chemiczne/retinol-stem-cell" },
+    { name: "Peeling Jessnera", img: "/media/zabiegi/jessner/v-peeling.jpg", tags: ["Trądzik", "Blizny"], from: "od 400 zł", goals: ["Peelingi", "Oczyszczanie"], href: "/peelingi-chemiczne/peeling-jessnera" },
   ],
   how: {
     art: "peel",
