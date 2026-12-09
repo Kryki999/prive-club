@@ -4243,9 +4243,17 @@ html.nmg-open .nv { transform: none !important; }
 /* Przed/po: karta ma proporcje zdjęcia (inline aspect-ratio), więc nic nie jest przycinane; w rzędzie wyrównanie do góry */
 .tp-ba, .bas { align-items: start; }
 .ba--split .media { object-fit: cover; }
-/* Odtwarzacz (komputer): bez listy innych rolek — tytuł, opis i przyciski wyśrodkowane w pionie panelu */
+/* Odtwarzacz (komputer): przyciski zawsze na tej samej wysokości panelu (stały odstęp od dołu, miejsce na dwa
+   przyciski zarezerwowane), a tytuł i opis rosną w górę — dłuższa nazwa zabiegu nie przesuwa przycisków.
+   Przyciski jeden pod drugim, na całą szerokość: „Umów wizytę” i wyraźny link do zabiegu lub działu. */
 .rp__side .rp__h { margin-top: auto; }
-.rp__side .rp__btns { margin-bottom: auto; padding-bottom: 48px; }
+.rp__side .rp__btns { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 10px; min-height: 128px; margin-bottom: clamp(40px, 20vh, 200px); padding-bottom: 0; }
+.rp__side .rp__btns .btn { justify-content: space-between; }
+.rp__side .rp__btns .btn-book { margin: 5px 5px 0; }
+.rp__offer { margin: 0 5px; padding: 0 8px 0 26px; background: #f3ecf0; color: var(--tint-ink); font-weight: 600; }
+.rp__offer .btn__ic { background: var(--tint-ink); color: #fff; }
+.rp__offer:hover { background: var(--tint-ink); color: #fff; }
+.rp__offer:hover .btn__ic { background: #fff; color: var(--tint-ink); transform: none; }
 
 /* Dobieracz peelingu: pytania ułożone w jednej komórce — stała wysokość podczas wypełniania */
 .ppk__stack { display: grid; }

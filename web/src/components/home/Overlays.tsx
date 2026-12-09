@@ -54,7 +54,7 @@ export function Overlays() {
             <p className="rp__d" data-rp-desc=""></p>
             <div className="rp__btns">
               <a className="btn btn-book" href="#kontakt" data-rp-link="" data-book="">Umów wizytę <span className="btn__ic"><I id="cal" /></span></a>
-              <a className="btn btn-ghost btn--noic" href="#oferta" data-rp-link="" data-rp-offer=""><span data-rp-offer-l=""></span></a>
+              <a className="btn rp__offer" href="#oferta" data-rp-link="" data-rp-offer=""><span data-rp-offer-l=""></span><span className="btn__ic"><I id="arrow" /></span></a>
             </div>
             <ol className="rp__list" data-rp-list="" hidden></ol>
           </aside>
