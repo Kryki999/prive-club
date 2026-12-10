@@ -1,6 +1,7 @@
 "use client";
 /* Zabiegi działu w poziomej karuzeli z filtrem „co chcesz poprawić” — dla działów z wieloma zabiegami
    (zamiast ściany kart). Pozycje bez goals (np. analiza skóry) widać przy każdym filtrze. */
+import { CONSULT } from "@/data/consult";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Category } from "@/data/kategorie";
@@ -63,11 +64,11 @@ export function ItemsRail({ items, filters }: { items: Category["items"]; filter
             </span>
           </a>
         ))}
-        <a className="lc-card lc-card--cta" href="#kontakt" data-book="form" data-book-src="Karta: Nie wiesz, co wybrać?" data-book-what="Nie wiem jeszcze, chcę porady">
+        <a className="lc-card lc-card--cta" href="#kontakt" data-book="form" data-book-src="Karta: Plan dopasowany do Ciebie" data-book-what={CONSULT.what}>
           <span className="lc-card__body">
-            <span className="lc-card__name">Nie wiesz, który zabieg wybrać?</span>
-            <span className="lc-card__txt">Na konsultacji ocenimy skórę i dobierzemy zabieg do Twojego problemu.</span>
-            <span className="fcard__btn">Umów konsultację <Arrow /></span>
+            <span className="lc-card__name">{CONSULT.t} <em>{CONSULT.em}</em></span>
+            <span className="lc-card__txt">{CONSULT.short}</span>
+            <span className="fcard__btn">{CONSULT.btn} <Arrow /></span>
           </span>
         </a>
       </div>

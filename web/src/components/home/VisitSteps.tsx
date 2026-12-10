@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { VISIT_GEAR_BADGES, VISIT_LEAD, VISIT_STEPS } from "@/data/home";
 import { Lead, nbsp } from "@/lib/typo";
+import { ConsultCard } from "@/components/zabieg/ConsultCard";
 
 /** Jak wygląda wizyta — 3 kroki budujące zaufanie: diagnoza na analizatorze, plan od specjalistki, zabieg na sprzęcie wiodących marek.
     Każdy krok ma własne zdjęcie (wcześniej osobna karuzela „Jak diagnozujemy” powtarzała treść kroków).
@@ -35,6 +36,7 @@ export function VisitSteps() {
             </li>
           ))}
         </ol>
+        <ConsultCard src="Strona główna: Jak wygląda wizyta" />
       </div>
     </section>
   );

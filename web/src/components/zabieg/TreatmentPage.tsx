@@ -1,5 +1,6 @@
 import { baStyle } from "@/data/ba-ar";
 import Image from "next/image";
+import { ConsultCard } from "./ConsultCard";
 import { TeamPhotos } from "./TeamPhotos";
 import type { Treatment } from "@/data/zabiegi";
 import { FLAGSHIP } from "@/data/home";
@@ -211,6 +212,11 @@ export function TreatmentPage({ t }: { t: Treatment }) {
             </div>
           )}
         </div>
+      </section>
+
+      {/* 4a · PLAN DOPASOWANY DO CIEBIE — domknięcie procesu: konsultacja (wspólna karta, src/data/consult.ts) */}
+      <section className="tp-sec">
+        <div className="tp-in"><ConsultCard src="Podstrona: Plan dopasowany do Ciebie" /></div>
       </section>
 
       {/* 4b · MODUŁ AUTORSKI w układzie „lab” (ilustracja + przyciski/fakty) — pod całym procesem, nie pod animacją „Jak to działa” */}

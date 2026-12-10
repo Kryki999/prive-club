@@ -4362,3 +4362,21 @@ h1, h2, h3, .tp-h, .lc-card__name, .otile__t, .otile__name, .sq__t, .vcard__t, .
   .hx__proof-l { display: none; }
   .hx__proof-s { display: inline; }
 }
+
+/* ═════ Karta „Plan dopasowany do Ciebie” (ConsultCard + kafelek lc-card--cta) — treść: src/data/consult.ts ═════ */
+.cpl { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); align-items: center; padding: clamp(28px, 4.2vw, 64px); border-radius: var(--r-xl); background: var(--tint-ink); color: #fff; }
+.cpl__t { margin: 0; color: #fff; }
+.cpl__p { margin: 16px 0 0; max-width: 46ch; color: rgba(255, 255, 255, .74); font: var(--t-body); font-size: 17px; line-height: 1.55; }
+.cpl__list { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 14px; }
+.cpl__list li { display: flex; align-items: center; gap: 14px; font: 600 17px/1.35 var(--font-sans); color: #fff; }
+.cpl__pi { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #E2A5D1; color: #1B1219; }
+.cpl__pi svg { width: 14px; height: 14px; }
+.visit__in > .cpl { margin-top: clamp(4px, 1vw, 16px); }
+.lc-card--cta .lc-card__name em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-stretch: 100%; text-transform: none; color: #E2A5D1; font-size: 1.1em; }
+.mpw .mp__foot p b { color: var(--ink); font-weight: 600; }
+@media (max-width: 860px) {
+  .cpl { grid-template-columns: 1fr; padding: 28px 22px; }
+  .cpl__p { font-size: 16px; }
+  .cpl__list li { font-size: 16px; }
+  .cpl__btn { width: 100%; justify-content: space-between; }
+}

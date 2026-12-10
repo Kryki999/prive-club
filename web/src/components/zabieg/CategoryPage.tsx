@@ -1,3 +1,4 @@
+import { CONSULT } from "@/data/consult";
 import { baStyle } from "@/data/ba-ar";
 import Image from "next/image";
 import type { Category } from "@/data/kategorie";
@@ -71,11 +72,11 @@ export function CategoryPage({ c }: { c: Category }) {
                 </span>
               </a>
             ))}
-            <a className="lc-card lc-card--cta" href="#kontakt" data-book="form" data-book-src="Karta: Nie wiesz, co wybrać?" data-book-what="Nie wiem jeszcze, chcę porady">
+            <a className="lc-card lc-card--cta" href="#kontakt" data-book="form" data-book-src="Karta: Plan dopasowany do Ciebie" data-book-what={c.words?.helpT ? "Nie wiem jeszcze, chcę porady" : CONSULT.what}>
               <span className="lc-card__body">
-                <span className="lc-card__name">{c.words?.helpT ?? "Nie wiesz, który zabieg wybrać?"}</span>
-                <span className="lc-card__txt">{c.words?.helpTxt ?? "Na konsultacji ocenimy skórę i dobierzemy zabieg do Twojego problemu."}</span>
-                <span className="fcard__btn">Umów konsultację <Arrow /></span>
+                <span className="lc-card__name">{c.words?.helpT ?? <>{CONSULT.t} <em>{CONSULT.em}</em></>}</span>
+                <span className="lc-card__txt">{c.words?.helpTxt ?? CONSULT.short}</span>
+                <span className="fcard__btn">{CONSULT.btn} <Arrow /></span>
               </span>
             </a>
           </div>

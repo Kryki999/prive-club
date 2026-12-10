@@ -217,7 +217,7 @@ function zoneV() {
       const o = p.key === open;
       return `<div class="acc2__i${o ? " is-open" : ""}" data-key="${p.key}"><button class="acc2__h" aria-expanded="${o}"><b>${p.name}</b><span>${zab(p.t.length)}</span>${ic.plus}</button><div class="acc2__b"><div><div class="acc2__in"><div class="trs">${p.t.map((c) => `<button class="tr${c === "hc" ? " tr--hc" : ""}" data-t="${c}" data-p="${p.key}"><span class="tr__n">${D.T[c][0]}</span>${c === "hc" ? ic.ext : ic.chev}</button>`).join("")}</div></div></div></div></div>`;
     }).join("")}</div></div>
-    <footer class="mp__foot"><p>Nie wiesz, co wybrać?</p><a class="btn btn-primary" href="#konsultacja" data-book="form" data-book-src="Konfigurator: Nie wiesz, co wybrać?" data-book-what="${z.name}: chcę porady">Umów konsultację<span class="btn__ic">${ic.arrow}</span></a></footer>`;
+    <footer class="mp__foot"><p><b>Plan dopasowany do Ciebie.</b> Specjalistka zbada skórę i dobierze zabiegi.</p><a class="btn btn-primary" href="#konsultacja" data-book="form" data-book-src="Konfigurator: Plan dopasowany do Ciebie" data-book-what="${z.name}: konsultacja i plan zabiegów">Umów konsultację<span class="btn__ic">${ic.arrow}</span></a></footer>`;
 }
 function trV() {
   const z = zone(S.zone), p = z.problems.find((x) => x.key === S.trp), c = S.tr, [name, g, img] = D.T[c];
