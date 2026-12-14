@@ -4,6 +4,7 @@ import { BODY } from "@/data/bodymap";
 import { FIG } from "@/data/bodymap-figure";
 import { INFO } from "@/data/bodymap-info";
 import { mapHref } from "@/data/katalog";
+import { treatmentPic, picPos } from "@/data/bodymap-pics";
 declare global { interface Window { __priveMap?: boolean } }
 
 /* Privé — Mapa problemów v2: strefa → problem (wszystkie zabiegi od razu) → karta zabiegu w tym samym panelu/arkuszu.
@@ -11,7 +12,6 @@ declare global { interface Window { __priveMap?: boolean } }
 const D = BODY, F = FIG;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-const IMG = (k) => `/media/stills/${k}.jpg`;
 const svgI = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ic = {
   arrow: svgI('<path d="M5 12h14M13 6l6 6-6 6"/>'), back: svgI('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
@@ -220,7 +220,7 @@ function zoneV() {
     <footer class="mp__foot"><p><b>Plan dopasowany do Ciebie.</b> Specjalistka zbada skórę i dobierze zabiegi.</p><a class="btn btn-primary" href="#konsultacja" data-book="form" data-book-src="Konfigurator: Plan dopasowany do Ciebie" data-book-what="${z.name}: konsultacja i plan zabiegów">Umów konsultację<span class="btn__ic">${ic.arrow}</span></a></footer>`;
 }
 function trV() {
-  const z = zone(S.zone), p = z.problems.find((x) => x.key === S.trp), c = S.tr, [name, g, img] = D.T[c];
+  const z = zone(S.zone), p = z.problems.find((x) => x.key === S.trp), c = S.tr, [name, g] = D.T[c], pic = treatmentPic(c, S.sex, S.zone, S.trp);
   // „Pomaga przy”: najwyżej 3 problemy (ten wybrany jako pierwszy) — pełna lista jest na podstronie zabiegu
   const helps = [...new Set([D.P[p.key], ...D[S.sex].flatMap((zz) => zz.problems.filter((pp) => pp.t.includes(c)).map((pp) => D.P[pp.key]))])].slice(0, 3);
   const hc = c === "hc";
@@ -228,7 +228,7 @@ function trV() {
     <div class="mp__crumb"><button type="button" data-crumb>${ic.back}<span>${p.name}</span></button>
     </div>
     <div class="mp__scroll">
-      <figure class="mp__img"><img src="${IMG(img)}" alt=""></figure>
+      <figure class="mp__img"><img src="${pic}" alt="" style="object-position:${picPos(pic)}"></figure>
       <h3 class="mp__title mp__title--t">${name}</h3>
       <p class="mp__desc">${INFO[c] || ""}</p>
       <div class="mp__help"><span class="caption">Pomaga przy</span><div>${helps.map((h) => `<span class="t">${h}</span>`).join("")}</div></div>
