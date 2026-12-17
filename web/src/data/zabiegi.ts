@@ -167,6 +167,8 @@ export const DEPILACJA: Treatment = {
     { img: "/media/zabiegi/depilacja/ba-bikini.jpg", title: "Bikini", tb: true },
     { img: "/media/zabiegi/depilacja/ba-nogi.jpg", title: "Nogi" },
     { img: "/media/zabiegi/depilacja/ba-lydki.jpg", title: "Łydki", tb: true },
+    { img: "/media/zabiegi/depilacja/ba-pacha.jpg", title: "Pacha" },
+    { img: "/media/zabiegi/depilacja/ba-brzuch.jpg", title: "Linia brzucha", tb: true },
   ],
   how: {
     art: "shr",
@@ -285,6 +287,9 @@ export const PRZEBARWIENIA: Treatment = {
     { img: "/media/zabiegi/przebarwienia/ba-twarz.jpg", title: "Plamy na twarzy" },
     { img: "/media/zabiegi/przebarwienia/ba-dlonie.jpg", title: "Dłonie" },
     { img: "/media/zabiegi/przebarwienia/ba-czolo.jpg", title: "Czoło", tb: true },
+    { img: "/media/zabiegi/dermapen/ba-blizny.jpg", title: "Skóra po trądziku" },
+    { img: "/media/zabiegi/przebarwienia/ba-dlon.jpg", title: "Plamy na dłoniach" },
+    { img: "/media/zabiegi/przebarwienia/ba-blizna.jpg", title: "Przebarwienie na bliźnie", tb: true },
   ],
   how: {
     art: "ipl", target: "pigment",
@@ -376,6 +381,9 @@ export const TRADZIK: Treatment = {
     { img: "/media/zabiegi/tradzik/ba-zapalny.jpg", title: "Trądzik zapalny" },
     { img: "/media/zabiegi/tradzik/ba-krosty.jpg", title: "Krosty na policzku", tb: true },
     { img: "/media/zabiegi/tradzik/ba-dekolt.jpg", title: "Dekolt", tb: true },
+    { img: "/media/zabiegi/fotoodmladzanie/ba-koloryt.jpg", title: "Koloryt i przebarwienia" },
+    { img: "/media/zabiegi/ross/ba-twarz.jpg", title: "Cała twarz" },
+    { img: "/media/zabiegi/biore/ba-policzek.jpg", title: "Policzek", tb: true },
   ],
   how: {
     art: "ipl", target: "acne",
@@ -468,6 +476,8 @@ export const FOTOODMLADZANIE: Treatment = {
   ba: [
     { img: "/media/zabiegi/fotoodmladzanie/ba-koloryt.jpg", title: "Koloryt i przebarwienia" },
     { img: "/media/zabiegi/fotoodmladzanie/ba-plamy.jpg", title: "Plamy na policzku", tb: true },
+    { img: "/media/zabiegi/mangol/ba-twarz.jpg", title: "Skóra twarzy" },
+    { img: "/media/zabiegi/ross/ba-policzki.jpg", title: "Rumień na policzkach" },
   ],
   how: {
     art: "ipl", target: "rejuv",
@@ -569,6 +579,8 @@ export const FALA: Treatment = {
     { img: "/media/zabiegi/fala/ba-bok.jpg", title: "Pośladki z boku" },
     { img: "/media/zabiegi/fala/ba-uda.jpg", title: "Tył ud", tb: true },
     { img: "/media/zabiegi/fala/ba-tyl.jpg", title: "Uda i pośladki" },
+    { img: "/media/zabiegi/fala/ba-brzuch.jpg", title: "Brzuch", tb: true },
+    { img: "/media/zabiegi/fala/ba-uda-tyl.jpg", title: "Tył ud i pośladki", tb: true },
   ],
   how: {
     art: "body", variant: "wave",
@@ -669,6 +681,8 @@ export const CAVI: Treatment = {
     { img: "/media/zabiegi/cavi/ba-boczki.jpg", title: "Brzuch i boczki z boku" },
     { img: "/media/zabiegi/cavi/ba-brzuch.jpg", title: "Brzuch z boku" },
     { img: "/media/zabiegi/cavi/ba-brzuch2.jpg", title: "Talia" },
+    { img: "/media/zabiegi/cavi/ba-boczki2.jpg", title: "Boczki", tb: true },
+    { img: "/media/zabiegi/lipo/ba-posladki.jpg", title: "Pośladki", tb: true },
   ],
   how: {
     art: "body", variant: "cavi",
@@ -760,6 +774,9 @@ export const LPG: Treatment = {
     { img: "/media/zabiegi/lpg/ba-posladki.jpg", title: "Pośladki i uda" },
     { img: "/media/zabiegi/lpg/ba-uda.jpg", title: "Tył ud" },
     { img: "/media/zabiegi/lpg/ba-posladki2.jpg", title: "Pośladki" },
+    { img: "/media/zabiegi/lpg/ba-cellulit.jpg", title: "Cellulit na pośladku" },
+    { img: "/media/zabiegi/lpg/ba-profil.jpg", title: "Brzuch z profilu" },
+    { img: "/media/zabiegi/lpg/ba-kark.jpg", title: "Kark i ramiona" },
   ],
   how: {
     art: "body", variant: "lpg",
@@ -851,6 +868,8 @@ export const KARBO: Treatment = {
   ba: [
     { img: "/media/kategorie/sylwetka/ba-karbo.jpg", title: "Uda" },
     { img: "/media/zabiegi/karbo/ba-posladki.jpg", title: "Pośladki z boku" },
+    { img: "/media/zabiegi/karbo/ba-rozstepy.jpg", title: "Rozstępy na pośladku" },
+    { img: "/media/zabiegi/dermapen/ba-rozstepy.jpg", title: "Rozstępy na brzuchu", tb: true },
   ],
   how: {
     art: "body", variant: "co2",
@@ -957,6 +976,11 @@ export const MEZO: Treatment = {
   ],
   ba: [
     { img: "/media/zabiegi/mezo/ba-twarz2.jpg", title: "Twarz po serii" },
+    { img: "/media/zabiegi/cyj/ba-glowa.jpg", title: "Linia włosów", tb: true },
+    { img: "/media/zabiegi/tropo/ba-czolo.jpg", title: "Czoło" },
+    { img: "/media/zabiegi/oczy/ba-oko.jpg", title: "Skóra pod okiem", tb: true },
+    { img: "/media/zabiegi/oczy/ba-zmarszczki.jpg", title: "Kurze łapki", tb: true },
+    { img: "/media/zabiegi/tropo/ba-twarz.jpg", title: "Skóra twarzy" },
   ],
   how: {
     art: "needle", variant: "meso",
@@ -1060,6 +1084,7 @@ export const OCZY: Treatment = {
     { img: "/media/zabiegi/oczy/ba-cienie.jpg", title: "Cienie pod oczami", tb: true },
     { img: "/media/zabiegi/oczy/ba-zmarszczki.jpg", title: "Kurze łapki", tb: true },
     { img: "/media/zabiegi/oczy/ba-oko.jpg", title: "Skóra pod okiem", tb: true },
+    { img: "/media/zabiegi/oczy/ba-spojrzenie.jpg", title: "Spojrzenie" },
   ],
   how: {
     art: "needle", variant: "eyes",
@@ -1148,6 +1173,8 @@ export const DERMAPEN: Treatment = {
     { img: "/media/zabiegi/dermapen/ba-twarz.jpg", title: "Struktura skóry", tb: true },
     { img: "/media/zabiegi/dermapen/ba-koloryt.jpg", title: "Zmarszczki przy oku", tb: true },
     { img: "/media/zabiegi/dermapen/ba-rozstepy.jpg", title: "Rozstępy na brzuchu", tb: true },
+    { img: "/media/zabiegi/karbo/ba-rozstepy.jpg", title: "Rozstępy na pośladku" },
+    { img: "/media/zabiegi/tradzik/ba-zapalny.jpg", title: "Trądzik zapalny" },
   ],
   how: {
     art: "needle", variant: "pen",
@@ -1242,6 +1269,10 @@ export const OSOCZE: Treatment = {
   ba: [
     { img: "/media/zabiegi/osocze/ba-twarz.jpg", title: "Twarz po serii" },
     { img: "/media/zabiegi/osocze/ba-bruzdy.jpg", title: "Okolice ust", tb: true },
+    { img: "/media/zabiegi/mezo/ba-twarz2.jpg", title: "Koloryt twarzy" },
+    { img: "/media/zabiegi/stym/ba-owal.jpg", title: "Usta i owal", tb: true },
+    { img: "/media/zabiegi/oczy/ba-spojrzenie.jpg", title: "Spojrzenie" },
+    { img: "/media/zabiegi/oczy/ba-cienie.jpg", title: "Cienie pod oczami", tb: true },
   ],
   how: {
     art: "needle", variant: "prp",
@@ -1344,6 +1375,10 @@ export const STYMULATORY: Treatment = {
   ba: [
     { img: "/media/zabiegi/stym/ba-czolo.jpg", title: "Czoło i koloryt" },
     { img: "/media/zabiegi/stym/ba-owal.jpg", title: "Okolice ust", tb: true },
+    { img: "/media/zabiegi/oczy/ba-cienie.jpg", title: "Cienie pod oczami", tb: true },
+    { img: "/media/zabiegi/osocze/ba-bruzdy.jpg", title: "Policzek i bruzdy", tb: true },
+    { img: "/media/zabiegi/osocze/ba-twarz.jpg", title: "Twarz po serii" },
+    { img: "/media/zabiegi/oczy/ba-zmarszczki.jpg", title: "Kurze łapki", tb: true },
   ],
   how: {
     art: "needle", variant: "stim",
@@ -1441,6 +1476,8 @@ export const TROPOKOLAGEN: Treatment = {
   ba: [
     { img: "/media/zabiegi/tropo/ba-twarz.jpg", title: "Skóra twarzy" },
     { img: "/media/zabiegi/tropo/ba-czolo.jpg", title: "Czoło" },
+    { img: "/media/zabiegi/karbo/ba-rozstepy.jpg", title: "Rozstępy na pośladku" },
+    { img: "/media/zabiegi/oczy/ba-oko.jpg", title: "Skóra pod okiem", tb: true },
   ],
   how: {
     art: "needle", variant: "coll",
@@ -1516,7 +1553,12 @@ export const RF: Treatment = {
     { name: "Pory i blizny", img: "/media/zabiegi/rf/p-pory.jpg", txt: "Rozszerzone pory i ślady po trądziku." },
     { name: "Szyja i dekolt", img: "/media/zabiegi/rf/p-szyja.jpg", txt: "Cienka skóra, która szybko wiotczeje." },
   ],
-  ba: [{ img: "/media/zabiegi/rf/ba-twarz.jpg", title: "Skóra twarzy" }],
+  ba: [
+    { img: "/media/zabiegi/rf/ba-twarz.jpg", title: "Skóra twarzy" },
+    { img: "/media/zabiegi/rf/ba-czolo.jpg", title: "Czoło", tb: true },
+    { img: "/media/zabiegi/dermapen/ba-twarz.jpg", title: "Struktura skóry", tb: true },
+    { img: "/media/zabiegi/tropo/ba-twarz.jpg", title: "Cała twarz" },
+  ],
   how: {
     art: "needle", variant: "rf",
     intro: "Głowica wprowadza w skórę cienkie mikroigły, a na ich końcach uwalnia energię fal radiowych.",
@@ -1619,7 +1661,14 @@ export const SCARINK: Treatment = {
     { name: "Blizny na twarzy", img: "/media/zabiegi/scar/p-twarz.jpg", txt: "Potrądzikowe i po ospie." },
     { name: "Stare blizny", img: "/media/zabiegi/scar/p-skora.jpg", txt: "Także wieloletnie, po tatuażu i makijażu permanentnym." },
   ],
-  ba: [],
+  ba: [
+    { img: "/media/zabiegi/scarink/ba-czolo.jpg", title: "Blizna na czole", tb: true },
+    { img: "/media/zabiegi/scarink/ba-nos.jpg", title: "Czoło i okolice oczu", tb: true },
+    { img: "/media/zabiegi/scarink/ba-policzek.jpg", title: "Policzek i skroń" },
+    { img: "/media/zabiegi/scarink/ba-oko.jpg", title: "Blizny przy oku", tb: true },
+    { img: "/media/zabiegi/scarink/ba-potradzikowe.jpg", title: "Blizny potrądzikowe", tb: true },
+    { img: "/media/zabiegi/scarink/ba-policzek2.jpg", title: "Blizny na policzku", tb: true },
+  ],
   how: {
     art: "needle", variant: "scar",
     intro: "Kosmetolog nakłuwa cienkimi igłami tylko bliznę albo rozstęp. Zdrowa skóra wokół zostaje nietknięta.",
@@ -1716,7 +1765,14 @@ export const LIPOLIZA: Treatment = {
     { name: "Uda", img: "/media/zabiegi/lipo/p-uda.jpg", txt: "Tłuszcz po wewnętrznej i zewnętrznej stronie ud." },
     { name: "Pośladki", img: "/media/zabiegi/lipo/p-posladki.jpg", txt: "Fałdy pod pośladkami." },
   ],
-  ba: [],
+  ba: [
+    { img: "/media/zabiegi/lipo/ba-posladki.jpg", title: "Pośladki", tb: true },
+    { img: "/media/zabiegi/lipo/ba-uda.jpg", title: "Uda", tb: true },
+    { img: "/media/zabiegi/lipo/ba-brzuch-uda.jpg", title: "Brzuch i uda" },
+    { img: "/media/zabiegi/lipo/ba-posladki-uda.jpg", title: "Pośladki i uda" },
+    { img: "/media/zabiegi/fala/ba-tyl.jpg", title: "Uda i pośladki" },
+    { img: "/media/zabiegi/cavi/ba-brzuch2.jpg", title: "Talia" },
+  ],
   how: {
     art: "needle", variant: "lipo",
     intro: "Kosmetolog podaje preparat lipolityczny cienką igłą prosto w tkankę tłuszczową.",
@@ -1804,7 +1860,11 @@ export const KARBO_TWARZ: Treatment = {
     { name: "Wiotka skóra", img: "/media/zabiegi/karbof/p-wiotkosc.jpg", txt: "Twarz, szyja i dekolt tracą jędrność." },
     { name: "Wypadające włosy", img: "/media/zabiegi/karbof/p-glowa.jpg", txt: "Słabe ukrwienie skóry głowy." },
   ],
-  ba: [{ img: "/media/zabiegi/karbof/ba-twarz.jpg", title: "Twarz po serii" }],
+  ba: [
+    { img: "/media/zabiegi/karbof/ba-twarz.jpg", title: "Twarz po serii" },
+    { img: "/media/zabiegi/oczy/ba-zmarszczki.jpg", title: "Kurze łapki", tb: true },
+    { img: "/media/zabiegi/cyj/ba-glowa.jpg", title: "Linia włosów", tb: true },
+  ],
   how: {
     art: "needle", variant: "co2",
     intro: "Cienką igłą podajemy pod skórę niewielką ilość medycznego dwutlenku węgla.",
@@ -1929,6 +1989,8 @@ export const BIOREPEEL: Treatment = {
     { img: "/media/zabiegi/biore/ba-policzek.jpg", title: "Policzek", tb: true },
     { img: "/media/zabiegi/biore/ba-skora.jpg", title: "Struktura skóry" },
     { img: "/media/zabiegi/biore/ba-slady.jpg", title: "Ślady po trądziku" },
+    { img: "/media/zabiegi/dermapen/ba-blizny.jpg", title: "Skóra po trądziku" },
+    { img: "/media/zabiegi/tradzik/ba-zapalny.jpg", title: "Trądzik zapalny" },
   ],
   how: {
     art: "acid", variant: "bio",
@@ -2092,7 +2154,11 @@ export const PQAGE: Treatment = {
     { name: "Drobne zmarszczki", img: "/media/zabiegi/pqage/p-zmarszczki.jpg", txt: "Pierwsze linie mimiczne." },
     { name: "Utrata jędrności", img: "/media/zabiegi/pqage/p-jedrnosc.jpg", txt: "Skóra mniej sprężysta niż kiedyś." },
   ],
-  ba: [{ img: "/media/zabiegi/pqage/ba-twarz.jpg", title: "Skóra twarzy", tb: true }],
+  ba: [
+    { img: "/media/zabiegi/pqage/ba-twarz.jpg", title: "Skóra twarzy", tb: true },
+    { img: "/media/zabiegi/tropo/ba-twarz.jpg", title: "Cała twarz" },
+    { img: "/media/zabiegi/ross/ba-policzki.jpg", title: "Rumień na policzkach" },
+  ],
   how: {
     art: "acid", variant: "pq",
     intro: "Kosmetolog nakłada preparat, który jednocześnie delikatnie złuszcza naskórek i pobudza głębsze warstwy skóry.",
@@ -2167,7 +2233,12 @@ export const JESSNER: Treatment = {
     { name: "Przebarwienia", img: "/media/zabiegi/jessner/p-przebarwienia.jpg", txt: "Plamy po trądziku i po słońcu." },
     { name: "Oznaki starzenia", img: "/media/zabiegi/jessner/p-starzenie.jpg", txt: "Szorstka skóra i drobne zmarszczki." },
   ],
-  ba: [{ img: "/media/zabiegi/jessner/ba-policzki.jpg", title: "Skóra trądzikowa" }],
+  ba: [
+    { img: "/media/zabiegi/jessner/ba-policzki.jpg", title: "Skóra trądzikowa" },
+    { img: "/media/zabiegi/tradzik/ba-zapalny.jpg", title: "Trądzik zapalny" },
+    { img: "/media/zabiegi/fotoodmladzanie/ba-koloryt.jpg", title: "Koloryt i przebarwienia" },
+    { img: "/media/zabiegi/dermapen/ba-blizny.jpg", title: "Skóra po trądziku" },
+  ],
   how: {
     art: "acid", variant: "jess",
     intro: "Kosmetolog nakłada roztwór warstwami i obserwuje reakcję skóry. Liczba warstw decyduje o mocy peelingu.",
@@ -2248,6 +2319,8 @@ export const MANGOPEEL: Treatment = {
   ba: [
     { img: "/media/zabiegi/mangop/ba-koloryt.jpg", title: "Blask skóry" },
     { img: "/media/zabiegi/mangop/ba-policzek.jpg", title: "Policzek", tb: true },
+    { img: "/media/zabiegi/nmf/ba-twarz.jpg", title: "Cała twarz" },
+    { img: "/media/zabiegi/geneo/ba-twarz.jpg", title: "Twarz" },
   ],
   how: { art: "acid", variant: "mango", intro: "Kosmetolog nakłada peeling z wyciągiem z mango, kwasami owocowymi i witaminami.", lead: "Kwasy owocowe delikatnie złuszczają martwy naskórek, a witaminy i antyoksydanty odżywiają skórę. Przebarwienia jaśnieją, a koloryt się wyrównuje.", points: ["Łagodny, także do cery wrażliwej", "Delikatne złuszczanie", "Krótka regeneracja"] },
   visit: [
@@ -2290,7 +2363,12 @@ export const MANGOLIFT: Treatment = {
     { name: "Zmęczona cera", img: "/media/zabiegi/mangol/p-zmeczona.jpg", txt: "Skóra bez blasku, która wygląda na niewyspaną." },
     { name: "Pierwsze zmarszczki", img: "/media/zabiegi/mangol/p-zmarszczki.jpg", txt: "Drobne linie na czole i wokół oczu." },
   ],
-  ba: [{ img: "/media/zabiegi/mangol/ba-twarz.jpg", title: "Skóra twarzy" }],
+  ba: [
+    { img: "/media/zabiegi/mangol/ba-twarz.jpg", title: "Skóra twarzy" },
+    { img: "/media/zabiegi/elift/ba-policzek.jpg", title: "Policzek i owal" },
+    { img: "/media/zabiegi/retin/ba-twarz.jpg", title: "Koloryt twarzy" },
+    { img: "/media/zabiegi/tradzik/ba-dekolt.jpg", title: "Dekolt", tb: true },
+  ],
   how: { art: "acid", variant: "mlift", intro: "Na oczyszczoną skórę kosmetolog nakłada preparaty MangoLift, a zabieg uzupełnia masaż i praca urządzeniem.", lead: "Wyciąg z mango i witamina C rozświetlają skórę, a składniki stymulujące kolagen pobudzają ją do odbudowy. Skóra staje się gęstsza i jędrniejsza.", points: ["Mango i witamina C", "Pobudza produkcję kolagenu", "Łagodny dla większości typów skóry"] },
   visit: [
     { k: "Przed", title: "Analiza skóry", txt: "Oceniamy skórę i dobieramy protokół zabiegu.", img: "/media/zabiegi/mangol/v-analiza.jpg" },
@@ -2332,7 +2410,14 @@ export const DYNIA: Treatment = {
     { name: "Szara cera", img: "/media/zabiegi/dynia/p-szara.jpg", txt: "Nierówny, matowy koloryt bez świeżości." },
     { name: "Cera problematyczna", img: "/media/zabiegi/dynia/p-problematyczna.jpg", txt: "Zaskórniki i drobne niedoskonałości." },
   ],
-  ba: [],
+  ba: [
+    { img: "/media/zabiegi/biore/ba-skora.jpg", title: "Struktura skóry" },
+    { img: "/media/zabiegi/pca/ba-tradzik.jpg", title: "Cera trądzikowa", tb: true },
+    { img: "/media/zabiegi/biore/ba-slady.jpg", title: "Ślady po trądziku" },
+    { img: "/media/zabiegi/dermapen/ba-blizny.jpg", title: "Skóra po trądziku" },
+    { img: "/media/zabiegi/tradzik/ba-krosty.jpg", title: "Krosty na policzku", tb: true },
+    { img: "/media/zabiegi/tradzik/ba-zapalny.jpg", title: "Trądzik zapalny" },
+  ],
   how: { art: "acid", variant: "pump", intro: "Kosmetolog nakłada peeling z dyni na oczyszczoną skórę.", lead: "Enzymy z dyni rozpuszczają martwe komórki naskórka bez mocnego złuszczania. Witaminy A i C oraz przeciwutleniacze odżywiają skórę i poprawiają jej koloryt.", points: ["Enzymy z dyni, witaminy A i C", "Bez intensywnego łuszczenia", "Także do cery wrażliwej"] },
   visit: [
     { k: "Przed", title: "Analiza skóry", txt: "Oceniamy skórę i dobieramy zabieg.", img: "/media/zabiegi/dynia/v-analiza.jpg" },
@@ -2374,7 +2459,14 @@ export const AZELAIC: Treatment = {
     { name: "Rozszerzone pory", img: "/media/zabiegi/azel/p-pory.jpg", txt: "Widoczne pory i nierówna powierzchnia skóry." },
     { name: "Cera tłusta", img: "/media/zabiegi/azel/p-tlusta.jpg", txt: "Nadmiar sebum i świecenie w strefie T." },
   ],
-  ba: [{ img: "/media/zabiegi/azel/ba-skora.jpg", title: "Cera trądzikowa" }],
+  ba: [
+    { img: "/media/zabiegi/azel/ba-skora.jpg", title: "Cera trądzikowa" },
+    { img: "/media/zabiegi/pca/ba-tradzik.jpg", title: "Krosty na żuchwie", tb: true },
+    { img: "/media/zabiegi/tradzik/ba-dekolt.jpg", title: "Dekolt", tb: true },
+    { img: "/media/zabiegi/tradzik/ba-krosty.jpg", title: "Krosty na policzku", tb: true },
+    { img: "/media/zabiegi/biore/ba-tradzik.jpg", title: "Skóra trądzikowa" },
+    { img: "/media/zabiegi/tradzik/ba-zapalny.jpg", title: "Trądzik zapalny" },
+  ],
   how: { art: "acid", variant: "azel", intro: "Kosmetolog nakłada peeling z kwasem azelainowym i kontroluje reakcję skóry.", lead: "Kwas azelainowy działa przeciwzapalnie i przeciwbakteryjnie, reguluje wydzielanie sebum i rozjaśnia przebarwienia. Poprawa narasta w kolejnych dniach i pogłębia się z każdym zabiegiem.", points: ["Trądzik pospolity i różowaty", "Łagodny dla cery naczyniowej", "Po zabiegu ochrona SPF"] },
   visit: [
     { k: "Przed", title: "Oczyszczanie", txt: "Dokładnie oczyszczamy skórę i oceniamy jej stan.", img: "/media/zabiegi/azel/v-oczyszczanie.jpg" },
@@ -2416,7 +2508,12 @@ export const HIBISCUS: Treatment = {
     { name: "Szorstka struktura", img: "/media/zabiegi/hibi/p-struktura.jpg", txt: "Nierówna, matowa powierzchnia skóry." },
     { name: "Drobne zmarszczki", img: "/media/zabiegi/hibi/p-zmarszczki.jpg", txt: "Pierwsze linie mimiczne wokół oczu i na czole." },
   ],
-  ba: [],
+  ba: [
+    { img: "/media/zabiegi/pqage/ba-twarz.jpg", title: "Skóra twarzy", tb: true },
+    { img: "/media/zabiegi/biore/ba-tradzik.jpg", title: "Skóra trądzikowa" },
+    { img: "/media/zabiegi/ross/ba-twarz.jpg", title: "Cała twarz" },
+    { img: "/media/zabiegi/ross/ba-policzki.jpg", title: "Rumień na policzkach" },
+  ],
   how: { art: "acid", variant: "hibi", intro: "Kosmetolog nakłada peeling z kwasem migdałowym i hibiskusem. Protokół dobiera indywidualnie.", lead: "Kwas migdałowy ma duże cząsteczki, więc wnika w skórę powoli i równomiernie. Dzięki temu złuszcza i rozświetla bez podrażnień, a kwasy z hibiskusa wygładzają skórę.", points: ["Duże cząsteczki, wolne wnikanie", "Bez mocnego złuszczania", "Cera wrażliwa i naczyniowa"] },
   visit: [
     { k: "Przed", title: "Oczyszczanie", txt: "Oczyszczamy skórę i oceniamy jej wrażliwość.", img: "/media/zabiegi/hibi/v-oczyszczanie.jpg" },
@@ -2458,7 +2555,12 @@ export const RETINOL: Treatment = {
     { name: "Nierówny koloryt", img: "/media/zabiegi/retin/p-koloryt.jpg", txt: "Przebarwienia, szorstkość i widoczne pory." },
     { name: "Fotostarzenie", img: "/media/zabiegi/retin/p-fotostarzenie.jpg", txt: "Ślady słońca: plamy, zmarszczki i szorstka skóra." },
   ],
-  ba: [{ img: "/media/zabiegi/retin/ba-twarz.jpg", title: "Skóra twarzy" }],
+  ba: [
+    { img: "/media/zabiegi/retin/ba-twarz.jpg", title: "Skóra twarzy" },
+    { img: "/media/zabiegi/fotoodmladzanie/ba-koloryt.jpg", title: "Koloryt i przebarwienia" },
+    { img: "/media/zabiegi/retinol/ba-twarz-cala.jpg", title: "Przebarwienia na twarzy" },
+    { img: "/media/zabiegi/dermapen/ba-koloryt.jpg", title: "Zmarszczki przy oku", tb: true },
+  ],
   how: { art: "acid", variant: "retin", intro: "Kosmetolog nakłada peeling z retinolem i komórkami macierzystymi. Moc dobiera do skóry.", lead: "Retinol przyspiesza odnowę komórek i pobudza produkcję kolagenu. Przez kilka dni skóra się złuszcza, a potem jest gładsza, jędrniejsza i ma bardziej jednolity koloryt.", points: ["Retinol i komórki macierzyste", "Łuszczenie przez kilka dni", "Twarz, dekolt, plecy, brzuch, pośladki"] },
   visit: [
     { k: "Etap 1", title: "Peeling", txt: "Na oczyszczoną skórę kosmetolog nakłada peeling z retinolem.", img: "/media/zabiegi/retin/v-peeling.jpg" },
@@ -2505,7 +2607,12 @@ export const PCASKIN: Treatment = {
     { name: "Rozszerzone pory", img: "/media/zabiegi/pca/p-pory.jpg", txt: "Widoczne pory, także przy cerze różowatej i naczyniowej." },
     { name: "Blizny", img: "/media/zabiegi/pca/p-blizny.jpg", txt: "Płytkie ślady po trądziku i pierwsze oznaki starzenia." },
   ],
-  ba: [{ img: "/media/zabiegi/pca/ba-tradzik.jpg", title: "Cera trądzikowa", tb: true }],
+  ba: [
+    { img: "/media/zabiegi/pca/ba-tradzik.jpg", title: "Cera trądzikowa", tb: true },
+    { img: "/media/zabiegi/tradzik/ba-krosty.jpg", title: "Krosty na policzku", tb: true },
+    { img: "/media/zabiegi/biore/ba-slady.jpg", title: "Ślady po trądziku" },
+    { img: "/media/zabiegi/azel/ba-skora.jpg", title: "Koloryt twarzy" },
+  ],
   how: { art: "acid", variant: "pca", intro: "Kosmetolog nakłada preparat warstwami, kontrolując reakcję skóry. Rodzaj peelingu i moc dobiera na konsultacji.", lead: "Kwasy migdałowy, mlekowy, salicylowy i TCA złuszczają naskórek, oczyszczają pory i pobudzają odnowę skóry. Składniki łagodzące ograniczają podrażnienie.", points: ["Peeling dobrany do problemu", "Delikatne, krótkie złuszczanie", "Wiele peelingów także latem"] },
   visit: [
     { k: "Przed", title: "Konsultacja", txt: "Analizujemy skórę i wybieramy peeling PCA Skin.", img: "/media/zabiegi/pca/v-konsultacja.jpg" },
@@ -2627,7 +2734,14 @@ export const OXYBRAZJA: Treatment = {
     { name: "Nierówny koloryt", img: M("oxy", "p-koloryt"), txt: "Szary odcień i ciemniejsze miejsca." },
     { name: "Cera tłusta i mieszana", img: M("oxy", "p-tlusta"), txt: "Nadmiar sebum i świecenie." },
   ],
-  ba: [{ img: M("oxy", "ba-broda"), title: "Broda i okolice ust", tb: true }],
+  ba: [
+    { img: M("oxy", "ba-broda"), title: "Broda i okolice ust", tb: true },
+    { img: "/media/zabiegi/geneo/ba-nos.jpg", title: "Nos i policzki", tb: true },
+    { img: "/media/zabiegi/geneo/ba-czolo.jpg", title: "Czoło i oczy", tb: true },
+    { img: "/media/zabiegi/mangop/ba-koloryt.jpg", title: "Blask skóry" },
+    { img: "/media/zabiegi/manual/ba-nos.jpg", title: "Nos i czoło" },
+    { img: "/media/zabiegi/nmf/ba-twarz.jpg", title: "Cała twarz" },
+  ],
   how: { art: "care", variant: "oxy", intro: "Kosmetolog prowadzi po twarzy głowicę, z której pod ciśnieniem tlenu wydobywa się mgiełka soli fizjologicznej.", lead: "Strumień złuszcza martwy naskórek i wypłukuje brud z porów, a tlen dotlenia skórę. Oczyszczona skóra lepiej przyjmuje ampułkę, którą wprowadzamy sonoforezą.", points: ["Bez bólu i bez łuszczenia", "Także cera naczyniowa i trądzikowa", "W cenie sonoforeza, ampułka i maska"] },
   visit: [
     { k: "Przed", title: "Oczyszczenie", txt: "Demakijaż i przygotowanie skóry do zabiegu.", img: M("oxy", "v-oczyszczanie") },
@@ -2666,7 +2780,14 @@ export const KAWITACJA: Treatment = {
     { name: "Cera tłusta i mieszana", img: M("kaw", "p-tlusta"), txt: "Nadmiar sebum, świecenie i zaskórniki w strefie T." },
     { name: "Cera wrażliwa", img: M("kaw", "p-wrazliwa"), txt: "Skóra, która źle znosi mocne peelingi i tarcie." },
   ],
-  ba: [],
+  ba: [
+    { img: "/media/zabiegi/mangop/ba-koloryt.jpg", title: "Blask skóry" },
+    { img: "/media/zabiegi/manual/ba-nos.jpg", title: "Nos i policzki" },
+    { img: "/media/zabiegi/mangop/ba-policzek.jpg", title: "Policzek", tb: true },
+    { img: "/media/zabiegi/manual/ba-twarz.jpg", title: "Cała twarz" },
+    { img: "/media/zabiegi/oxy/ba-broda.jpg", title: "Broda i okolice ust", tb: true },
+    { img: "/media/zabiegi/geneo/ba-nos.jpg", title: "Nos i okolice oczu", tb: true },
+  ],
   how: { art: "care", variant: "kaw", intro: "Kosmetolog prowadzi po zwilżonej skórze płaską łopatkę, która drga z częstotliwością ultradźwięków.", lead: "Drgania tworzą w wodzie mikropęcherzyki, które pękają przy skórze. Odrywają martwy naskórek i wypychają sebum z porów, bez tarcia i bez podrażnień.", points: ["Bez bólu i zaczerwienienia", "Także cera wrażliwa i naczyniowa", "W cenie sonoforeza, ampułka i maska"] },
   visit: [
     { k: "Przed", title: "Oczyszczenie", txt: "Demakijaż i zwilżenie skóry.", img: M("kaw", "v-oczyszczanie") },
@@ -2705,7 +2826,13 @@ export const MANUALNE: Treatment = {
     { name: "Niedoskonałości", img: M("manual", "p-niedoskonalosci"), txt: "Grudki i drobne zmiany, które wracają mimo pielęgnacji." },
     { name: "Matowa cera", img: M("manual", "p-matowa"), txt: "Skóra bez blasku, z nierówną powierzchnią." },
   ],
-  ba: [{ img: M("manual", "ba-nos"), title: "Nos i policzki" }, { img: M("manual", "ba-twarz"), title: "Cała twarz" }],
+  ba: [
+    { img: M("manual", "ba-nos"), title: "Nos i policzki" }, { img: M("manual", "ba-twarz"), title: "Cała twarz" },
+    { img: "/media/zabiegi/geneo/ba-nos.jpg", title: "Nos i okolice oczu", tb: true },
+    { img: "/media/zabiegi/geneo/ba-czolo.jpg", title: "Czoło i oczy", tb: true },
+    { img: "/media/zabiegi/geneo/ba-twarz.jpg", title: "Twarz" },
+    { img: "/media/zabiegi/mangop/ba-koloryt.jpg", title: "Blask skóry" },
+  ],
   how: { art: "care", variant: "manual", intro: "Najpierw zmiękczamy naskórek, potem kosmetolog ręcznie usuwa zaskórniki i zanieczyszczenia z porów.", lead: "Zmiękczony naskórek łatwo uwalnia zawartość porów. Po oczyszczeniu nakładamy preparaty PCA Skin, które koją skórę i ograniczają zaczerwienienie.", points: ["Oczyszczanie ręczne, sterylne narzędzia", "Na koniec pielęgnacja PCA Skin", "Zaczerwienienie mija po kilku godzinach"] },
   visit: [
     { k: "Przed", title: "Zmiękczenie", txt: "Oczyszczamy skórę i zmiękczamy naskórek.", img: M("manual", "v-przygotowanie") },
@@ -2783,7 +2910,14 @@ export const KOBIDO: Treatment = {
     { name: "Zmarszczki mimiczne", img: M("kobido", "p-zmarszczki"), txt: "Linie na czole, między brwiami i wokół oczu." },
     { name: "Zmęczenie i stres", img: M("kobido", "p-zmeczona"), txt: "Napięte mięśnie twarzy, zaciśnięta szczęka, szara skóra." },
   ],
-  ba: [],
+  ba: [
+    { img: "/media/zabiegi/elift/ba-twarz.jpg", title: "Twarz" },
+    { img: "/media/zabiegi/neolift/ba-owal.jpg", title: "Owal i policzki" },
+    { img: "/media/zabiegi/neolift/ba-twarz.jpg", title: "Twarz en face" },
+    { img: "/media/zabiegi/elift/ba-policzek.jpg", title: "Policzek i owal" },
+    { img: "/media/zabiegi/storzf/ba-profil.jpg", title: "Owal twarzy" },
+    { img: "/media/zabiegi/manual/ba-twarz.jpg", title: "Cała twarz" },
+  ],
   how: { art: "care", variant: "kobido", intro: "Kosmetolog masuje twarz, szyję, kark i dekolt serią szybkich, rytmicznych ruchów.", lead: "Masaż przyspiesza krążenie i odpływ limfy, więc skóra jest lepiej dotleniona. Rozluźnione mięśnie przestają ściągać skórę w zmarszczki, a twarz wygląda na wypoczętą.", points: ["Twarz, szyja, kark i dekolt", "Bez igieł i urządzeń", "Relaks i lifting w jednym"] },
   visit: [
     { k: "Przed", title: "Oczyszczenie", txt: "Oczyszczamy skórę i przygotowujemy ją do masażu.", img: M("kobido", "v-oczyszczanie") },
@@ -2822,7 +2956,14 @@ export const MASAZ_TWARZY: Treatment = {
     { name: "Drobne zmarszczki", img: M("masaz", "p-zmarszczki"), txt: "Pierwsze linie mimiczne wokół oczu i ust." },
     { name: "Zmęczona cera", img: M("masaz", "p-zmeczona"), txt: "Skóra bez blasku, która wygląda na niewyspaną." },
   ],
-  ba: [],
+  ba: [
+    { img: "/media/zabiegi/neolift/ba-owal.jpg", title: "Owal i policzki" },
+    { img: "/media/zabiegi/neolift/ba-twarz.jpg", title: "Twarz" },
+    { img: "/media/zabiegi/storzf/ba-profil.jpg", title: "Owal twarzy" },
+    { img: "/media/zabiegi/manual/ba-twarz.jpg", title: "Cała twarz" },
+    { img: "/media/zabiegi/elift/ba-twarz.jpg", title: "Twarz en face" },
+    { img: "/media/zabiegi/nmf/ba-twarz.jpg", title: "Blask skóry" },
+  ],
   how: { art: "care", variant: "massage", intro: "Kosmetolog masuje twarz, szyję, kark i dekolt, dobierając techniki do skóry.", lead: "Masaż pobudza krążenie i odpływ limfy. Skóra jest lepiej dotleniona, obrzęki się zmniejszają, a rozluźnione mięśnie łagodzą napięcie.", points: ["30 minut masażu i maska", "Techniki dobrane do skóry", "Łagodny, dla większości osób"] },
   visit: [
     { k: "Przed", title: "Oczyszczenie", txt: "Oczyszczamy skórę i nakładamy preparat do masażu.", img: M("masaz", "v-oczyszczanie") },
@@ -2861,7 +3002,11 @@ export const DOTTORE_NMF: Treatment = {
     { name: "Uczucie ściągnięcia", img: M("nmf", "p-sciagnieta"), txt: "Skóra napięta i szorstka zaraz po myciu." },
     { name: "Cera wrażliwa", img: M("nmf", "p-wrazliwa"), txt: "Osłabiona bariera, skóra łatwo się podrażnia." },
   ],
-  ba: [{ img: M("nmf", "ba-twarz"), title: "Cała twarz" }],
+  ba: [
+    { img: M("nmf", "ba-twarz"), title: "Cała twarz" },
+    { img: "/media/zabiegi/manual/ba-twarz.jpg", title: "Blask skóry" },
+    { img: "/media/zabiegi/mangop/ba-policzek.jpg", title: "Policzek", tb: true },
+  ],
   how: { art: "care", variant: "nmf", intro: "Kosmetolog nakłada kolejne preparaty Dottore, które uzupełniają naturalny czynnik nawilżający skóry.", lead: "NMF to mieszanka aminokwasów i soli, które wiążą wodę w naskórku. Gdy go brakuje, skóra jest sucha i ściągnięta. Zabieg go uzupełnia i wzmacnia barierę ochronną.", points: ["Nawilżenie od pierwszego zabiegu", "Także cera wrażliwa", "Bez przerwy w zajęciach"] },
   visit: [
     { k: "Przed", title: "Oczyszczenie", txt: "Oczyszczamy skórę i oceniamy jej nawilżenie.", img: M("nmf", "v-oczyszczanie") },
@@ -2904,6 +3049,8 @@ export const DOTTORE_ROSSATORE: Treatment = {
   ba: [
     { img: M("ross", "ba-policzki"), title: "Rumień na policzkach" },
     { img: M("ross", "ba-twarz"), title: "Cała twarz" },
+    { img: "/media/zabiegi/naczynka/ba-twarz-mezczyzna.jpg", title: "Zaczerwienienie na nosie i policzkach" },
+    { img: "/media/zabiegi/pqage/ba-twarz.jpg", title: "Skóra twarzy", tb: true },
   ],
   how: { art: "care", variant: "ross", intro: "Kosmetolog nakłada kojące preparaty Dottore dobrane do cery naczyniowej.", lead: "Składniki wzmacniają ściany naczynek, działają przeciwzapalnie i odbudowują barierę skóry. Zaczerwienienie się wycisza, a skóra rzadziej reaguje podrażnieniem.", points: ["Wycisza rumień i zaczerwienienia", "Wzmacnia barierę skóry", "Bez przerwy w zajęciach"] },
   visit: [
@@ -2983,7 +3130,11 @@ export const OXY_TRIO: Treatment = {
     { name: "Utrata blasku", img: M("trio", "p-blask"), txt: "Skóra matowa mimo dobrej pielęgnacji w domu." },
     { name: "Zmęczona skóra", img: M("trio", "p-zmeczona"), txt: "Po stresie, chorobie lub nieprzespanych nocach." },
   ],
-  ba: [],
+  ba: [
+    { img: "/media/zabiegi/manual/ba-twarz.jpg", title: "Cała twarz" },
+    { img: "/media/zabiegi/mangop/ba-policzek.jpg", title: "Policzek", tb: true },
+    { img: "/media/zabiegi/nmf/ba-twarz.jpg", title: "Blask skóry" },
+  ],
   how: { art: "care", variant: "trio", intro: "Kosmetolog prowadzi trzyetapowy protokół PCA Skin: złuszczenie, dotlenienie i odżywienie.", lead: "Delikatne złuszczenie odsłania świeży naskórek. Preparat dotleniający pobudza mikrokrążenie, a antyoksydanty chronią skórę i dodają jej blasku.", points: ["Trzy kroki w jednym zabiegu", "Dla niemal każdego rodzaju cery", "Bez przerwy w zajęciach"] },
   visit: [
     { k: "Etap 1", title: "Złuszczenie", txt: "Oczyszczamy skórę i delikatnie ją złuszczamy.", img: M("trio", "v-oczyszczanie") },
@@ -3023,7 +3174,11 @@ export const STORZ_TWARZ: Treatment = {
     { name: "Oznaki starzenia", img: M("storzf", "p-starzenie"), txt: "Zmarszczki i wiotka skóra na policzkach i szyi." },
     { name: "Cera dojrzała", img: M("storzf", "p-dojrzala"), txt: "Skóra cieńsza, mniej sprężysta i gorzej ukrwiona." },
   ],
-  ba: [{ img: M("storzf", "ba-profil"), title: "Owal twarzy" }],
+  ba: [
+    { img: M("storzf", "ba-profil"), title: "Owal twarzy" },
+    { img: "/media/zabiegi/neolift/ba-owal.jpg", title: "Owal i policzki" },
+    { img: "/media/zabiegi/neolift/ba-twarz.jpg", title: "Twarz" },
+  ],
   how: { art: "care", variant: "storz", intro: "Kosmetolog nakłada żel i prowadzi po twarzy i szyi głowicę, która wysyła falę akustyczną.", lead: "Fala dociera do skóry właściwej i pobudza fibroblasty do produkcji kolagenu i elastyny. Poprawia też mikrokrążenie i dotlenienie tkanek.", points: ["Bez nakłuwania i bez bólu", "Twarz i szyja", "Efekt narasta przez kolejne tygodnie"] },
   visit: [
     { k: "Przed", title: "Przygotowanie", txt: "Oczyszczamy skórę i nakładamy żel.", img: M("storzf", "v-zel") },
@@ -3063,7 +3218,12 @@ export const GENEO: Treatment = {
     { name: "Odwodniona skóra", img: M("geneo", "p-odwodniona"), txt: "Szorstka i ściągnięta, z liniami z przesuszenia." },
     { name: "Pierwsze oznaki starzenia", img: M("geneo", "p-starzenie"), txt: "Skóra traci gładkość i jędrność." },
   ],
-  ba: [{ img: M("geneo", "ba-czolo"), title: "Czoło i oczy", tb: true }, { img: M("geneo", "ba-twarz"), title: "Twarz" }, { img: M("geneo", "ba-nos"), title: "Nos i policzki", tb: true }],
+  ba: [
+    { img: M("geneo", "ba-czolo"), title: "Czoło i oczy", tb: true }, { img: M("geneo", "ba-twarz"), title: "Twarz" }, { img: M("geneo", "ba-nos"), title: "Nos i policzki", tb: true },
+    { img: "/media/zabiegi/oxy/ba-broda.jpg", title: "Broda i okolice ust", tb: true },
+    { img: "/media/zabiegi/nmf/ba-twarz.jpg", title: "Cała twarz" },
+    { img: "/media/zabiegi/manual/ba-twarz.jpg", title: "Blask skóry" },
+  ],
   how: { art: "care", variant: "geneo", intro: "Głowica Geneo z kapsułką złuszcza naskórek. Na skórze powstają bąbelki z tlenem, a składniki aktywne wnikają głębiej.", lead: "Reakcja kapsułki z żelem tworzy na skórze drobne bąbelki. Skóra odpowiada na nie lepszym ukrwieniem i dotlenieniem, a składniki dobrane do cery wnikają w głąb.", points: ["Złuszczenie, tlen i składniki aktywne", "Bez łuszczenia w kolejnych dniach", "Latem z ochroną SPF"] },
   visit: [
     { k: "Etap 1", title: "Złuszczenie", txt: "Głowica Geneo złuszcza naskórek.", img: M("geneo", "v-zluszczanie") },
@@ -3102,7 +3262,13 @@ export const ENDERMOLIFT: Treatment = {
     { name: "Zmęczona cera", img: M("elift", "p-zmeczona"), txt: "Szara skóra i obrzęki, zwłaszcza pod oczami." },
     { name: "Szyja i dekolt", img: M("elift", "p-szyja"), txt: "Wiotka skóra szyi i dekoltu, pierwsze poziome linie." },
   ],
-  ba: [{ img: M("elift", "ba-twarz"), title: "Twarz" }, { img: M("elift", "ba-policzek"), title: "Policzek i owal" }],
+  ba: [
+    { img: M("elift", "ba-twarz"), title: "Twarz" }, { img: M("elift", "ba-policzek"), title: "Policzek i owal" },
+    { img: "/media/zabiegi/nmf/ba-twarz.jpg", title: "Cała twarz" },
+    { img: "/media/zabiegi/neolift/ba-owal.jpg", title: "Owal i policzki" },
+    { img: "/media/zabiegi/neolift/ba-twarz.jpg", title: "Twarz en face" },
+    { img: "/media/zabiegi/storzf/ba-profil.jpg", title: "Owal twarzy" },
+  ],
   how: { art: "care", variant: "lpg", intro: "Kosmetolog prowadzi po twarzy, szyi i dekolcie głowicę LPG z rolkami, które ujmują i rolują skórę.", lead: "Mechaniczna stymulacja pobudza fibroblasty do produkcji kolagenu i elastyny. Poprawia też krążenie i odpływ limfy, więc skóra jest lepiej dotleniona.", points: ["Bez igieł i bez bólu", "Twarz, szyja i dekolt", "Pełny efekt po kilku tygodniach"] },
   visit: [
     { k: "Przed", title: "Oczyszczenie", txt: "Oczyszczamy skórę i wybieramy program.", img: M("elift", "v-oczyszczanie") },
@@ -3141,7 +3307,10 @@ export const NEOLIFT: Treatment = {
     { name: "Zmarszczki", img: M("neolift", "p-zmarszczki"), txt: "Linie na czole, wokół oczu i ust." },
     { name: "Cera dojrzała", img: M("neolift", "p-dojrzala"), txt: "Skóra cieńsza, wiotka i gorzej nawilżona." },
   ],
-  ba: [{ img: M("neolift", "ba-twarz"), title: "Twarz" }, { img: M("neolift", "ba-owal"), title: "Owal i policzki" }],
+  ba: [
+    { img: M("neolift", "ba-twarz"), title: "Twarz" }, { img: M("neolift", "ba-owal"), title: "Owal i policzki" },
+    { img: "/media/zabiegi/storzf/ba-profil.jpg", title: "Owal twarzy" },
+  ],
   how: { art: "care", variant: "neo", intro: "Kosmetolog prowadzi po twarzy głowicę urządzenia. Protokół łączy kilka technologii w jednym zabiegu.", lead: "Energia ogrzewa głębsze warstwy skóry i pobudza fibroblasty do produkcji kolagenu i elastyny. Skóra stopniowo gęstnieje, a owal staje się wyraźniejszy.", points: ["Bez nakłuwania i bez bólu", "Kilka technologii w jednym zabiegu", "Efekt narasta przez kolejne tygodnie"] },
   visit: [
     { k: "Przed", title: "Konsultacja", txt: "Oceniamy skórę i ustalamy plan zabiegów.", img: M("neolift", "v-konsultacja") },

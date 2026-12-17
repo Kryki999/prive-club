@@ -48,6 +48,7 @@ export function Consent() {
   const [mk, setMk] = useState(false);
 
   useEffect(() => {
+    if (location.pathname.startsWith("/panel")) return; // panel bonów: bez banera i bez narzędzi
     const c = read();
     if (c) { apply(c); setAn(c.analytics); setMk(c.marketing); } else setOpen(true);
     const reopen = (e: Event) => { e.preventDefault(); const c2 = read(); setAn(!!c2?.analytics); setMk(!!c2?.marketing); setMore(true); setOpen(true); };

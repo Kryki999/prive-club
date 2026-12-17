@@ -67,6 +67,11 @@ export async function POST(req: Request) {
   const key = process.env.RESEND_API_KEY;
   const to = (process.env.LEAD_TO || "").split(",").map((s) => s.trim()).filter(Boolean);
   if (!key || !to.length) {
+    // na produkcji brak konfiguracji = zgłoszenie by przepadło, więc formularz pokazuje błąd (z numerem telefonu)
+    if (process.env.VERCEL_ENV === "production") {
+      console.error("[lead] BRAK RESEND_API_KEY / LEAD_TO na produkcji. Zgłoszenie:\n" + subject + "\n" + text);
+      return NextResponse.json({ ok: false }, { status: 503 });
+    }
     console.log("[lead] (bez wysyłki, brak RESEND_API_KEY / LEAD_TO)\n" + subject + "\n" + text);
     return NextResponse.json({ ok: true, dev: true });
   }

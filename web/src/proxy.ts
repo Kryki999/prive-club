@@ -26,7 +26,7 @@ export function proxy(req: NextRequest) {
   }
   const res = NextResponse.next();
   const host = (req.headers.get("host") || "").split(":")[0];
-  if (!LIVE_HOSTS.has(host)) res.headers.set("x-robots-tag", "noindex, nofollow");
+  if (!LIVE_HOSTS.has(host) || pathname.startsWith("/panel")) res.headers.set("x-robots-tag", "noindex, nofollow");
   return res;
 }
 
