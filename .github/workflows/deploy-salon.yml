@@ -1,0 +1,37 @@
+# Wdrożenie produkcji na konto Vercel salonu (zespół prive23).
+# Działa obok Twojego prywatnego projektu: każdy push na main wrzuca stronę
+# także na konto salonu. Wymaga jednego sekretu w GitHubie: VERCEL_TOKEN.
+# Przy pierwszym uruchomieniu projekt "prive-club" zakłada się sam.
+name: Deploy - Vercel salonu
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-salon
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --global vercel@latest
+      - name: Podłącz projekt salonu (tworzy go przy pierwszym razie)
+        run: vercel link --yes --project prive-club --scope prive23 --token "$VERCEL_TOKEN"
+      - name: Pobierz ustawienia i zmienne z Vercela
+        run: vercel pull --yes --environment=production --scope prive23 --token "$VERCEL_TOKEN"
+      - name: Zbuduj
+        run: vercel build --prod --scope prive23 --token "$VERCEL_TOKEN"
+      - name: Wdróż na produkcję
+        run: vercel deploy --prebuilt --prod --scope prive23 --token "$VERCEL_TOKEN"
