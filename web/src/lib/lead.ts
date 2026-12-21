@@ -96,3 +96,6 @@ export function whatOf(el: Element | null): string {
   if (location.pathname === "/" || document.querySelector("main[data-book-generic]")) return "";
   return document.querySelector("h1")?.textContent?.replace(/\s+/g, " ").trim() ?? "";
 }
+
+/* temat zgłoszenia ze strony; „Nie wiem jeszcze, chcę porady” i „Konsultacja i plan zabiegów” to brak tematu */
+export const topicOf = (what: string): string => (/^(nie wiem|konsultacja i plan)/i.test(what.trim()) ? "" : what.trim());

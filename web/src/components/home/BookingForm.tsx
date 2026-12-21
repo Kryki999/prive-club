@@ -1,6 +1,6 @@
 "use client";
 /* Finał każdej strony: formularz konsultacji wprost na stronie (bez dodatkowego kliknięcia).
-   Na podstronie zabiegu pole „Czego dotyczy” podpowiada nazwę zabiegu z nagłówka strony. */
+   Na podstronie zabiegu nazwa zabiegu z nagłówka strony trafia do dopisku „Pytasz o” i do maila. */
 import { useEffect, useState } from "react";
 import { ConsultForm } from "@/components/booking/ConsultForm";
 import { whatOf } from "@/lib/lead";

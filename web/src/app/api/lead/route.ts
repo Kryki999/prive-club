@@ -7,7 +7,7 @@
 import { NextResponse } from "next/server";
 import { leadMail, type Src } from "@/lib/lead-mail";
 
-type Body = { name?: string; phone?: string; what?: string; when?: string; consent?: boolean; hp?: string; place?: string; page?: string; pageTitle?: string; source?: Src; device?: string; elapsed?: number };
+type Body = { name?: string; phone?: string; what?: string; msg?: string; when?: string; consent?: boolean; hp?: string; place?: string; page?: string; pageTitle?: string; source?: Src; device?: string; elapsed?: number };
 
 const clip = (s: unknown, n: number) => String(s ?? "").slice(0, n);
 
@@ -26,6 +26,7 @@ export async function POST(req: Request) {
   const { subject, html, text } = leadMail({
     name, phone,
     what: clip(b.what, 120).trim(),
+    msg: clip(b.msg, 500).trim(),
     when: clip(b.when, 40).trim(),
     place: clip(b.place, 160).trim(),
     page: clip(b.page, 400),

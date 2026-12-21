@@ -4,7 +4,7 @@
 import { CATS, KATALOG } from "@/data/katalog";
 
 export type Src = { landing?: string; ref?: string; utm?: Record<string, string>; fbclid?: string; gclid?: string; ts?: string } | null;
-export type LeadMail = { name: string; phone: string; what: string; when: string; place: string; page: string; pageTitle: string; source: Src; device: string; origin: string; now?: Date };
+export type LeadMail = { name: string; phone: string; what: string; msg?: string; when: string; place: string; page: string; pageTitle: string; source: Src; device: string; origin: string; now?: Date };
 
 export const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
@@ -61,7 +61,7 @@ export function leadMail(m: LeadMail): { subject: string; html: string; text: st
   if (m.place) visit.push(["Miejsce na stronie", m.place.replace(/^Sekcja: (.*)$/, "„$1”")]);
   if (m.device) visit.push(["Urządzenie", m.device.charAt(0).toUpperCase() + m.device.slice(1)]);
   const rows = visit.map(([k, v]) => [k, String(v).slice(0, 160)] as const);
-  const topicOut = m.what || "Bez tematu, prosi o poradę";
+  const topicOut = m.what || "Prosi o poradę";
 
   const F = "font-family:Archivo,'Helvetica Neue',Helvetica,Arial,sans-serif;";
   const cell = (k: string, v: string) =>
@@ -80,6 +80,7 @@ export function leadMail(m: LeadMail): { subject: string; html: string; text: st
 <div style="font-size:14px;line-height:20px;color:#6e6169">Nowa prośba o konsultację</div>
 <h1 style="margin:6px 0 0;font-size:30px;line-height:36px;font-weight:800;color:#1b1219;${F}">${esc(m.name)}</h1>
 <div style="padding-top:6px;font-size:18px;line-height:26px;color:#43373f">${esc(topicOut)}</div>
+${m.msg ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:18px"><tr><td style="padding:16px 18px;background:#f3f4f6;border-radius:14px;${F}"><div style="font-size:13px;line-height:18px;color:#6e6169">Wiadomość</div><div style="padding-top:3px;font-size:16px;line-height:24px;color:#1b1219">${esc(m.msg).replace(/\r?\n/g, "<br>")}</div></td></tr></table>` : ""}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px"><tr><td align="center" bgcolor="#1b1219" style="background:#1b1219;border-radius:999px">
 <a href="tel:${esc(tel.href)}" style="display:block;padding:17px 20px;font-size:18px;line-height:22px;font-weight:700;color:#ffffff;text-decoration:none;${F}">Zadzwoń: ${esc(tel.label)}</a>
 </td></tr></table>
@@ -95,7 +96,7 @@ ${rows.map(([k, v], i) => { const b = i ? "border-top:1px solid #e9e6e8;" : ""; 
 </table></td></tr></table></body></html>`;
 
   const text = [
-    `Nowa prośba o konsultację`, ``, `${m.name}`, topicOut, ``, `Telefon: ${tel.label}`, `Kiedy dzwonić: ${m.when || "Dowolnie"}`, `Wysłano: ${sent}`, ``,
+    `Nowa prośba o konsultację`, ``, `${m.name}`, topicOut, ...(m.msg ? [`Wiadomość: ${m.msg}`] : []), ``, `Telefon: ${tel.label}`, `Kiedy dzwonić: ${m.when || "Dowolnie"}`, `Wysłano: ${sent}`, ``,
     `Skąd to zgłoszenie`, ...rows.map(([k, v]) => `${k}: ${v}`), ``, `Ta osoba zgodziła się na kontakt telefoniczny w sprawie zgłoszenia.`,
   ].join("\n");
   return { subject: `Zgłoszenie ze strony: ${m.name}${m.what ? `, ${m.what}` : ""}`.replace(/[\r\n]+/g, " "), html, text };
