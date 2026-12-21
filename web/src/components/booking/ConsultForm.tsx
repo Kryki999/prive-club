@@ -57,7 +57,7 @@ export function ConsultForm({ what = "", place, inline = false, onDone }: { what
         <p className="cf__sub">{hours.callback}</p>
         <div className="cf__next">
           <a className="cf__alt" href={BOOKSY} target="_blank" rel="noopener">Wolisz od razu wybrać termin? <b>Booksy</b><Arrow /></a>
-          {onDone && <button type="button" className="btn btn-ghost btn-sm" onClick={onDone}>Zamknij</button>}
+          {onDone && <button type="button" className="btn btn-primary btn--noic cf__close" onClick={onDone}>Zamknij</button>}
         </div>
       </div>
     );

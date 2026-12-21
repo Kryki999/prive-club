@@ -4412,3 +4412,11 @@ h1, h2, h3, .tp-h, .lc-card__name, .otile__t, .otile__name, .sq__t, .vcard__t, .
   .cpl__list li { font-size: 16px; }
   .cpl__btn { width: 100%; justify-content: space-between; }
 }
+
+/* podziękowanie: „Zamknij” to ciemny przycisk z tekstem na środku (dawny biały ginął na białym tle) */
+.cf__next .cf__close { height: 50px; padding: 0 32px; color: #fff; }
+@media (max-width: 700px) {
+  .bk__box .cf__next { display: grid; justify-items: stretch; width: 100%; gap: 14px; }
+  .bk__box .cf__next .cf__alt { justify-content: center; text-align: center; }
+  .cf__next .cf__close { width: 100%; }
+}

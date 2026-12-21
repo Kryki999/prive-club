@@ -63,7 +63,7 @@ export function SalonGallery({ looks }: { looks: SalonLook[] }) {
         ))}
       </div>
       {list.length > n && (
-        <button type="button" className="btn btn-ghost sgl__more" onClick={() => setN(n + STEP)}>Pokaż więcej fryzur</button>
+        <button type="button" className="btn btn-ghost btn--noic sgl__more" onClick={() => setN(n + STEP)}>Pokaż więcej fryzur</button>
       )}
     </div>
   );
