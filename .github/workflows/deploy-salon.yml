@@ -34,4 +34,4 @@ jobs:
       - name: Zbuduj
         run: vercel build --prod --scope prive23 --token "$VERCEL_TOKEN"
       - name: Wdróż na produkcję
-        run: vercel deploy --prebuilt --prod --scope prive23 --token "$VERCEL_TOKEN"
+        run: vercel deploy --prebuilt --archive=tgz --prod --scope prive23 --token "$VERCEL_TOKEN"
