@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-pielegnacyjna/dottore-rossatore-xpress" name="Dottore Rossatore Xpress" />
+      <PageLd path="/kosmetologia-pielegnacyjna/dottore-rossatore-xpress" name="Dottore Rossatore Xpress" faq={DOTTORE_ROSSATORE.faq} price={DOTTORE_ROSSATORE.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={DOTTORE_ROSSATORE} />

@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/leczenie-wypadajacych-wlosow/dr-cyj" name="Dr Cyj Hair Filler z LED" />
+      <PageLd path="/leczenie-wypadajacych-wlosow/dr-cyj" name="Dr Cyj Hair Filler z LED" faq={DR_CYJ.faq} price={DR_CYJ.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={DR_CYJ} />

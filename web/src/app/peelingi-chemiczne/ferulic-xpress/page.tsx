@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/peelingi-chemiczne/ferulic-xpress" name="Ferulic Xpress" />
+      <PageLd path="/peelingi-chemiczne/ferulic-xpress" name="Ferulic Xpress" faq={FERULIC.faq} price={FERULIC.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={FERULIC} />

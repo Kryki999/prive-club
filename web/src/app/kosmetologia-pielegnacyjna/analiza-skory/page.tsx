@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-pielegnacyjna/analiza-skory" name="Analiza skóry Dermo Detector" />
+      <PageLd path="/kosmetologia-pielegnacyjna/analiza-skory" name="Analiza skóry Dermo Detector" faq={DERMO_DETECTOR.faq} price={DERMO_DETECTOR.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={DERMO_DETECTOR} />

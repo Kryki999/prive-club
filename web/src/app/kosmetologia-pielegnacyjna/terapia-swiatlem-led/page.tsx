@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-pielegnacyjna/terapia-swiatlem-led" name="Terapia światłem LED" />
+      <PageLd path="/kosmetologia-pielegnacyjna/terapia-swiatlem-led" name="Terapia światłem LED" faq={LED.faq} price={LED.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={LED} />

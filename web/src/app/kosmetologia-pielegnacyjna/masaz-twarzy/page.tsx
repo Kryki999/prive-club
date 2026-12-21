@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-pielegnacyjna/masaz-twarzy" name="Masaż twarzy" />
+      <PageLd path="/kosmetologia-pielegnacyjna/masaz-twarzy" name="Masaż twarzy" faq={MASAZ_TWARZY.faq} price={MASAZ_TWARZY.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={MASAZ_TWARZY} />

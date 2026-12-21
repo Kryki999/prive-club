@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/laseroterapia/tradzik" name="Laserowe leczenie trądziku i trądziku różowatego" />
+      <PageLd path="/laseroterapia/tradzik" name="Laserowe leczenie trądziku i trądziku różowatego" faq={TRADZIK.faq} price={TRADZIK.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={TRADZIK} />

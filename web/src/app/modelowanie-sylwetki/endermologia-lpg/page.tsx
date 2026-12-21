@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/modelowanie-sylwetki/endermologia-lpg" name="Endermologia LPG Alliance" />
+      <PageLd path="/modelowanie-sylwetki/endermologia-lpg" name="Endermologia LPG Alliance" faq={LPG.faq} price={LPG.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={LPG} />

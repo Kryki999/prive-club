@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-pielegnacyjna/mikrodermabrazja" name="Mikrodermabrazja" />
+      <PageLd path="/kosmetologia-pielegnacyjna/mikrodermabrazja" name="Mikrodermabrazja" faq={MIKRODERMABRAZJA.faq} price={MIKRODERMABRAZJA.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={MIKRODERMABRAZJA} />

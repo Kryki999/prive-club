@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-pielegnacyjna/dottore-nmf-xpress" name="Dottore NMF Xpress" />
+      <PageLd path="/kosmetologia-pielegnacyjna/dottore-nmf-xpress" name="Dottore NMF Xpress" faq={DOTTORE_NMF.faq} price={DOTTORE_NMF.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={DOTTORE_NMF} />

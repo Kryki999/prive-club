@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/peelingi-chemiczne/mangolift" name="MangoLift Collagen Therapy" />
+      <PageLd path="/peelingi-chemiczne/mangolift" name="MangoLift Collagen Therapy" faq={MANGOLIFT.faq} price={MANGOLIFT.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={MANGOLIFT} />

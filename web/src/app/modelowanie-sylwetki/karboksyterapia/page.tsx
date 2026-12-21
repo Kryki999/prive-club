@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/modelowanie-sylwetki/karboksyterapia" name="Karboksyterapia ciała" />
+      <PageLd path="/modelowanie-sylwetki/karboksyterapia" name="Karboksyterapia ciała" faq={KARBO.faq} price={KARBO.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={KARBO} />

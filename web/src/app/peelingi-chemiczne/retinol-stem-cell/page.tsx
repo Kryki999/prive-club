@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/peelingi-chemiczne/retinol-stem-cell" name="Retinol Stem Cell Frax" />
+      <PageLd path="/peelingi-chemiczne/retinol-stem-cell" name="Retinol Stem Cell Frax" faq={RETINOL.faq} price={RETINOL.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={RETINOL} />

@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-estetyczna/lipoliza-iniekcyjna" name="Lipoliza iniekcyjna" />
+      <PageLd path="/kosmetologia-estetyczna/lipoliza-iniekcyjna" name="Lipoliza iniekcyjna" faq={LIPOLIZA.faq} price={LIPOLIZA.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={LIPOLIZA} />

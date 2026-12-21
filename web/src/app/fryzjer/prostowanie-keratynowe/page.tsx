@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/fryzjer/prostowanie-keratynowe" name="Prostowanie keratynowe" />
+      <PageLd path="/fryzjer/prostowanie-keratynowe" name="Prostowanie keratynowe" faq={KERATYNA.faq} price={KERATYNA.price.from} />
       <Nav base="/" />
       <main className="tp">
         <HairPage t={KERATYNA} />

@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/fryzjer/rekonstrukcja-wlosow" name="Rekonstrukcja włosów" />
+      <PageLd path="/fryzjer/rekonstrukcja-wlosow" name="Rekonstrukcja włosów" faq={REKONSTRUKCJA.faq} price={REKONSTRUKCJA.price.from} />
       <Nav base="/" />
       <main className="tp">
         <HairPage t={REKONSTRUKCJA} />

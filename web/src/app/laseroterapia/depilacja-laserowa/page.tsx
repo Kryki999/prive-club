@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/laseroterapia/depilacja-laserowa" name="Depilacja laserowa SHR" />
+      <PageLd path="/laseroterapia/depilacja-laserowa" name="Depilacja laserowa SHR" faq={DEPILACJA.faq} price={DEPILACJA.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={DEPILACJA} />

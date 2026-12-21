@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/fryzjer/rytual-spa" name="Rytuał SPA dla włosów" />
+      <PageLd path="/fryzjer/rytual-spa" name="Rytuał SPA dla włosów" faq={SPA.faq} price={SPA.price.from} />
       <Nav base="/" />
       <main className="tp">
         <HairPage t={SPA} />

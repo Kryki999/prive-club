@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-pielegnacyjna/oxybrazja" name="Oxybrazja" />
+      <PageLd path="/kosmetologia-pielegnacyjna/oxybrazja" name="Oxybrazja" faq={OXYBRAZJA.faq} price={OXYBRAZJA.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={OXYBRAZJA} />

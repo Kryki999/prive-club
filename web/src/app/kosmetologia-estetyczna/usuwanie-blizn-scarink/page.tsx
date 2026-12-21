@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-estetyczna/usuwanie-blizn-scarink" name="Usuwanie blizn ScarINK" />
+      <PageLd path="/kosmetologia-estetyczna/usuwanie-blizn-scarink" name="Usuwanie blizn ScarINK" faq={SCARINK.faq} price={SCARINK.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={SCARINK} />

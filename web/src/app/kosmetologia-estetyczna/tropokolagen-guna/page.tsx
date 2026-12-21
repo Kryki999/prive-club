@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-estetyczna/tropokolagen-guna" name="Tropokolagen Guna" />
+      <PageLd path="/kosmetologia-estetyczna/tropokolagen-guna" name="Tropokolagen Guna" faq={TROPOKOLAGEN.faq} price={TROPOKOLAGEN.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={TROPOKOLAGEN} />

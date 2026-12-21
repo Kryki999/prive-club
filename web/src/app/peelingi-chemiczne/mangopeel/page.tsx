@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/peelingi-chemiczne/mangopeel" name="MangoPeel DermaQuest" />
+      <PageLd path="/peelingi-chemiczne/mangopeel" name="MangoPeel DermaQuest" faq={MANGOPEEL.faq} price={MANGOPEEL.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={MANGOPEEL} />

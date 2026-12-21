@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/laseroterapia/usuwanie-przebarwien" name="Usuwanie przebarwień laserem" />
+      <PageLd path="/laseroterapia/usuwanie-przebarwien" name="Usuwanie przebarwień laserem" faq={PRZEBARWIENIA.faq} price={PRZEBARWIENIA.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={PRZEBARWIENIA} />

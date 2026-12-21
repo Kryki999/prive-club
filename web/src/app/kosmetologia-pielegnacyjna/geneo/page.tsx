@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-pielegnacyjna/geneo" name="Geneo" />
+      <PageLd path="/kosmetologia-pielegnacyjna/geneo" name="Geneo" faq={GENEO.faq} price={GENEO.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={GENEO} />

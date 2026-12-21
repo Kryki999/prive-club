@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/fryzjer/flising-i-trwala" name="Flising i trwała ondulacja" />
+      <PageLd path="/fryzjer/flising-i-trwala" name="Flising i trwała ondulacja" faq={TRWALA.faq} price={TRWALA.price.from} />
       <Nav base="/" />
       <main className="tp">
         <HairPage t={TRWALA} />

@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/peelingi-chemiczne/biorepeel" name="BioRePeel" />
+      <PageLd path="/peelingi-chemiczne/biorepeel" name="BioRePeel" faq={BIOREPEEL.faq} price={BIOREPEEL.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={BIOREPEEL} />

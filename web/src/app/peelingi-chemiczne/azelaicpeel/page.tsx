@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/peelingi-chemiczne/azelaicpeel" name="AzelaicPeel DermaQuest" />
+      <PageLd path="/peelingi-chemiczne/azelaicpeel" name="AzelaicPeel DermaQuest" faq={AZELAIC.faq} price={AZELAIC.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={AZELAIC} />

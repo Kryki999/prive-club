@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/modelowanie-sylwetki/cavi-lipo-dex" name="Cavi Lipo DEX" />
+      <PageLd path="/modelowanie-sylwetki/cavi-lipo-dex" name="Cavi Lipo DEX" faq={CAVI.faq} price={CAVI.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={CAVI} />

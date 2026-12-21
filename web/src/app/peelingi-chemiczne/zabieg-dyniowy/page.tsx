@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/peelingi-chemiczne/zabieg-dyniowy" name="Zabieg dyniowy DermaQuest" />
+      <PageLd path="/peelingi-chemiczne/zabieg-dyniowy" name="Zabieg dyniowy DermaQuest" faq={DYNIA.faq} price={DYNIA.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={DYNIA} />

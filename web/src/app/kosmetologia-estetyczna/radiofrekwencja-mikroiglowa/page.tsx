@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-estetyczna/radiofrekwencja-mikroiglowa" name="RF mikroigłowa" />
+      <PageLd path="/kosmetologia-estetyczna/radiofrekwencja-mikroiglowa" name="RF mikroigłowa" faq={RF.faq} price={RF.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={RF} />

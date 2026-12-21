@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/laseroterapia/zamykanie-naczynek" name="Laserowe zamykanie naczynek" />
+      <PageLd path="/laseroterapia/zamykanie-naczynek" name="Laserowe zamykanie naczynek" faq={NACZYNKA.faq} price={NACZYNKA.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={NACZYNKA} />

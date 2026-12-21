@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-estetyczna/stymulatory-tkankowe" name="Stymulatory tkankowe" />
+      <PageLd path="/kosmetologia-estetyczna/stymulatory-tkankowe" name="Stymulatory tkankowe" faq={STYMULATORY.faq} price={STYMULATORY.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={STYMULATORY} />

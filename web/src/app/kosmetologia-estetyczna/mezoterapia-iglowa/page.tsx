@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-estetyczna/mezoterapia-iglowa" name="Mezoterapia igłowa" />
+      <PageLd path="/kosmetologia-estetyczna/mezoterapia-iglowa" name="Mezoterapia igłowa" faq={MEZO.faq} price={MEZO.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={MEZO} />

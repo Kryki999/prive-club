@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-estetyczna/osocze-i-fibryna" name="Osocze i fibryna" />
+      <PageLd path="/kosmetologia-estetyczna/osocze-i-fibryna" name="Osocze i fibryna" faq={OSOCZE.faq} price={OSOCZE.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={OSOCZE} />

@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/fryzjer/polerowanie-split-ender" name="Polerowanie włosów Split-Ender" />
+      <PageLd path="/fryzjer/polerowanie-split-ender" name="Polerowanie włosów Split-Ender" faq={SPLIT_ENDER.faq} price={SPLIT_ENDER.price.from} />
       <Nav base="/" />
       <main className="tp">
         <HairPage t={SPLIT_ENDER} />

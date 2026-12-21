@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-pielegnacyjna/peeling-kawitacyjny" name="Peeling kawitacyjny" />
+      <PageLd path="/kosmetologia-pielegnacyjna/peeling-kawitacyjny" name="Peeling kawitacyjny" faq={KAWITACJA.faq} price={KAWITACJA.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={KAWITACJA} />

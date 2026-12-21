@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/modelowanie-sylwetki/fala-uderzeniowa" name="Fala uderzeniowa BTL X-Wave i Storz Medical" />
+      <PageLd path="/modelowanie-sylwetki/fala-uderzeniowa" name="Fala uderzeniowa BTL X-Wave i Storz Medical" faq={FALA.faq} price={FALA.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={FALA} />

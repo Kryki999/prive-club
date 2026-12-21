@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/laseroterapia/fotoodmladzanie" name="Fotoodmładzanie" />
+      <PageLd path="/laseroterapia/fotoodmladzanie" name="Fotoodmładzanie" faq={FOTOODMLADZANIE.faq} price={FOTOODMLADZANIE.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={FOTOODMLADZANIE} />

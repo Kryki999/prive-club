@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/peelingi-chemiczne/pqage" name="PQAge" />
+      <PageLd path="/peelingi-chemiczne/pqage" name="PQAge" faq={PQAGE.faq} price={PQAGE.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={PQAGE} />

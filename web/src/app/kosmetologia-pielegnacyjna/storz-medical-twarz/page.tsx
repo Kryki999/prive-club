@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-pielegnacyjna/storz-medical-twarz" name="Storz Medical na twarz" />
+      <PageLd path="/kosmetologia-pielegnacyjna/storz-medical-twarz" name="Storz Medical na twarz" faq={STORZ_TWARZ.faq} price={STORZ_TWARZ.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={STORZ_TWARZ} />

@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/leczenie-wypadajacych-wlosow/trychopigmentacja" name="Trychopigmentacja" />
+      <PageLd path="/leczenie-wypadajacych-wlosow/trychopigmentacja" name="Trychopigmentacja" faq={TRYCHOPIGMENTACJA.faq} price={TRYCHOPIGMENTACJA.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={TRYCHOPIGMENTACJA} />

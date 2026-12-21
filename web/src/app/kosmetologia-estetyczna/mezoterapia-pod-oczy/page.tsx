@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-estetyczna/mezoterapia-pod-oczy" name="Mezoterapia pod oczy" />
+      <PageLd path="/kosmetologia-estetyczna/mezoterapia-pod-oczy" name="Mezoterapia pod oczy" faq={OCZY.faq} price={OCZY.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={OCZY} />

@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/fryzjer/strefa-dla-mezczyzn" name="Fryzjer męski" />
+      <PageLd path="/fryzjer/strefa-dla-mezczyzn" name="Fryzjer męski" faq={STREFA_MESKA.faq} price={STREFA_MESKA.price.from} />
       <Nav base="/" />
       <main className="tp">
         <HairPage t={STREFA_MESKA} />

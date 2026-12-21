@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/peelingi-chemiczne/prx-t33" name="PRX-T33" />
+      <PageLd path="/peelingi-chemiczne/prx-t33" name="PRX-T33" faq={PRXT33.faq} price={PRXT33.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={PRXT33} />

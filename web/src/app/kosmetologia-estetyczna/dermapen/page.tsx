@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-estetyczna/dermapen" name="Dermapen 4.0" />
+      <PageLd path="/kosmetologia-estetyczna/dermapen" name="Dermapen 4.0" faq={DERMAPEN.faq} price={DERMAPEN.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={DERMAPEN} />

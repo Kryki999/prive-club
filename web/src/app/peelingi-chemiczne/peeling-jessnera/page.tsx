@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/peelingi-chemiczne/peeling-jessnera" name="Peeling Jessnera" />
+      <PageLd path="/peelingi-chemiczne/peeling-jessnera" name="Peeling Jessnera" faq={JESSNER.faq} price={JESSNER.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={JESSNER} />

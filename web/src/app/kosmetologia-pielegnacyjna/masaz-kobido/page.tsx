@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-pielegnacyjna/masaz-kobido" name="Masaż Kobido" />
+      <PageLd path="/kosmetologia-pielegnacyjna/masaz-kobido" name="Masaż Kobido" faq={KOBIDO.faq} price={KOBIDO.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={KOBIDO} />

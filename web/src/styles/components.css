@@ -713,8 +713,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .hx__lead-more { display: none; }
   .hx__ctas { width: 100%; flex-wrap: nowrap; justify-content: flex-start; gap: 8px; }
   .hx__ctas .btn { --btn-h: 46px; flex: none; padding: 0 20px; font-size: 15px; }
-  .hx__ctas .btn__ic { display: none; }
-  .hx__ctas .btn-primary, .hx__ctas .btn-book { background: #fff; color: #1b1219; box-shadow: none; }
+  .hx__ctas .btn-primary .btn__ic { display: none; }
+  .hx__ctas .btn-primary { background: #fff; color: #1b1219; box-shadow: none; }
   .hx__play { display: grid; place-items: center; flex: none; margin-left: auto; width: 46px; height: 46px; border-radius: 50%; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
   .hx__play svg { width: 15px; height: 15px; }
   .hx__film { display: none; }
@@ -1556,6 +1556,31 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
   .hx__watch { gap: 9px; }
   .hx__watch-ic { width: 42px; height: 42px; }
   .hx__watch-t b { font-size: 13px; }
+}
+
+/* Telefon: „Umów wizytę” w hero wygląda jak na komputerze (ciemna pigułka z pierścieniem i białym kółkiem z kalendarzem).
+   Mniejsze odstępy niż na komputerze, żeby oba przyciski mieściły się w jednym rzędzie także na 360 px (Samsung S23). */
+.hx__watch-t small { white-space: nowrap; }
+@media (max-width: 900px) {
+  .hx__ctas .btn-book { gap: 8px; padding: 0 5px 0 17px; }
+  .hx__ctas .btn-book .btn__ic { width: 36px; height: 36px; }
+  .hx__ctas .btn-book .btn__ic svg { width: 15px; height: 15px; }
+}
+@media (max-width: 600px) {
+  .hx__ctas { gap: 14px; }
+  .hx__ctas .btn-book { gap: 7px; padding: 0 5px 0 15px; font-size: 14px; }
+  .hx__ctas .btn-book .btn__ic { width: 34px; height: 34px; }
+  .hx__watch { gap: 9px; padding: 0; }
+  .hx__watch-t small { letter-spacing: .06em; }
+}
+@media (max-width: 380px) {
+  .hx__ctas { gap: 11px; }
+  .hx__ctas .btn-book { gap: 6px; padding: 0 4px 0 13px; font-size: 13.5px; }
+  .hx__ctas .btn-book .btn__ic { width: 31px; height: 31px; }
+  .hx__watch { gap: 8px; }
+  .hx__watch-ic { width: 40px; height: 40px; }
+  .hx__watch-t b { font-size: 13px; }
+  .hx__watch-t small { letter-spacing: .04em; }
 }
 
 /* ═════════════ KOLORYSTYKA v2 — trzy zasady ═════════════

@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-pielegnacyjna/oxygenating-trio-pca" name="Oxygenating Trio PCA" />
+      <PageLd path="/kosmetologia-pielegnacyjna/oxygenating-trio-pca" name="Oxygenating Trio PCA" faq={OXY_TRIO.faq} price={OXY_TRIO.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={OXY_TRIO} />

@@ -10,6 +10,7 @@ export const OLD_REDIRECTS: { source: string; destination: string; permanent: bo
   { source: "/rekonstrukcja-wlosow/rytual-spa-dla-wlosow-w-prive-beautyhair-esencja-luksusowej-pielegnacji{/}?", destination: "/fryzjer/rytual-spa", permanent: true },
   { source: "/rekonstrukcja-wlosow/terapia-true-keratin{/}?", destination: "/fryzjer/true-keratin", permanent: true },
   { source: "/przedluzanie-wlosow{/}?", destination: "/fryzjer/przedluzanie-wlosow", permanent: true },
+  { source: "/bafg_gallery/przedluzanie-wlosow{/}?", destination: "/fryzjer/przedluzanie-wlosow", permanent: true },
   { source: "/fryzjer/polerowanie-wlosow-hair-dusting-split-ender{/}?", destination: "/fryzjer/polerowanie-split-ender", permanent: true },
   { source: "/fryzjer/strzyzenie-modelowanie{/}?", destination: "/fryzjer/strzyzenie-i-modelowanie", permanent: true },
   { source: "/fryzjer/flising-trwala-ondulacja{/}?", destination: "/fryzjer/flising-i-trwala", permanent: true },

@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-pielegnacyjna/neolift" name="NeoLift Fusion Therapy" />
+      <PageLd path="/kosmetologia-pielegnacyjna/neolift" name="NeoLift Fusion Therapy" faq={NEOLIFT.faq} price={NEOLIFT.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={NEOLIFT} />

@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-pielegnacyjna/oczyszczanie-manualne" name="Oczyszczanie manualne twarzy" />
+      <PageLd path="/kosmetologia-pielegnacyjna/oczyszczanie-manualne" name="Oczyszczanie manualne twarzy" faq={MANUALNE.faq} price={MANUALNE.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={MANUALNE} />

@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-pielegnacyjna/endermolift" name="Endermolift LPG" />
+      <PageLd path="/kosmetologia-pielegnacyjna/endermolift" name="Endermolift LPG" faq={ENDERMOLIFT.faq} price={ENDERMOLIFT.price.from} />
       <Nav base="/" />
       <main className="tp">
         <TreatmentPage t={ENDERMOLIFT} />
