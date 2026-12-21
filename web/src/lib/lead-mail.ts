@@ -64,8 +64,6 @@ export function leadMail(m: LeadMail): { subject: string; html: string; text: st
   const topicOut = m.what || "Prosi o poradę";
 
   const F = "font-family:Archivo,'Helvetica Neue',Helvetica,Arial,sans-serif;";
-  const cell = (k: string, v: string) =>
-    `<td width="48%" valign="top" style="padding:16px 18px;background:#f3f4f6;border-radius:14px;${F}"><div style="font-size:13px;line-height:18px;color:#6e6169">${k}</div><div style="padding-top:3px;font-size:16px;line-height:22px;font-weight:600;color:#1b1219">${v}</div></td>`;
 
   const html = `<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>Nowe zgłoszenie</title></head>
@@ -77,17 +75,15 @@ export function leadMail(m: LeadMail): { subject: string; html: string; text: st
 <img src="${esc(m.origin)}/brand/prive-logo-mail.png" width="128" height="62" alt="PRIVÉ Beauty &amp; Hair" style="display:block;border:0;color:#ffffff;${F}font-size:20px">
 </td></tr>
 <tr><td bgcolor="#ffffff" style="background:#ffffff;border-radius:0 0 20px 20px;padding:30px 24px 26px;${F}">
-<div style="font-size:14px;line-height:20px;color:#6e6169">Nowa prośba o konsultację</div>
+<div style="font-size:14px;line-height:20px;color:#6e6169">Nowa prośba o konsultację<br>${esc(sent)}</div>
 <h1 style="margin:6px 0 0;font-size:30px;line-height:36px;font-weight:800;color:#1b1219;${F}">${esc(m.name)}</h1>
 <div style="padding-top:6px;font-size:18px;line-height:26px;color:#43373f">${esc(topicOut)}</div>
-${m.msg ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:18px"><tr><td style="padding:16px 18px;background:#f3f4f6;border-radius:14px;${F}"><div style="font-size:13px;line-height:18px;color:#6e6169">Wiadomość</div><div style="padding-top:3px;font-size:16px;line-height:24px;color:#1b1219">${esc(m.msg).replace(/\r?\n/g, "<br>")}</div></td></tr></table>` : ""}
+${m.msg ? `<div style="padding-top:16px;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:20px;line-height:29px;color:#1b1219">„${esc(m.msg).replace(/\r?\n/g, "<br>")}”</div>` : ""}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px"><tr><td align="center" bgcolor="#1b1219" style="background:#1b1219;border-radius:999px">
 <a href="tel:${esc(tel.href)}" style="display:block;padding:17px 20px;font-size:18px;line-height:22px;font-weight:700;color:#ffffff;text-decoration:none;${F}">Zadzwoń: ${esc(tel.label)}</a>
 </td></tr></table>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px"><tr>
-${cell("Kiedy dzwonić", esc(m.when || "Dowolnie"))}<td width="4%" style="font-size:0;line-height:0">&nbsp;</td>${cell("Wysłano", esc(sent))}
-</tr></table>
-<div style="padding:28px 0 4px;font-size:16px;line-height:22px;font-weight:700;color:#1b1219">Skąd to zgłoszenie</div>
+<div style="padding-top:14px;text-align:center;font-size:15px;line-height:22px;color:#6e6169">Kiedy dzwonić: <b style="color:#1b1219">${esc((m.when || "dowolnie").toLowerCase())}</b></div>
+<div style="margin-top:28px;border-top:1px solid #e9e6e8;padding:22px 0 4px;font-size:16px;line-height:22px;font-weight:700;color:#1b1219">Skąd to zgłoszenie</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 ${rows.map(([k, v], i) => { const b = i ? "border-top:1px solid #e9e6e8;" : ""; return `<tr><td valign="top" width="42%" style="${b}padding:10px 12px 10px 0;font-size:14px;line-height:20px;color:#6e6169;${F}">${esc(k)}</td><td valign="top" style="${b}padding:10px 0;font-size:14px;line-height:20px;color:#1b1219;${F}">${esc(v)}</td></tr>`; }).join("\n")}
 </table>

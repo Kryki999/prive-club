@@ -1,6 +1,6 @@
 "use client";
 /* Krótki formularz konsultacji: imię, telefon, kiedy dzwonić, zgoda i na końcu nieobowiązkowa wiadomość.
-   Zabiegu nie wpisuje się ręcznie: bierzemy go ze strony (what) i pokazujemy tylko jako dopisek „Pytasz o”.
+   Zabiegu nie wpisuje się ręcznie: bierzemy go ze strony (what) i wysyłamy w tle do maila, bez pokazywania w formularzu.
    Wysyła do /api/lead razem z miejscem na stronie i źródłem wejścia. Po wysłaniu ekran „co dalej”. */
 import { useEffect, useRef, useState } from "react";
 import { BOOKSY, OFFER, PHONE, PHONE_L, readSource, salonHours, topicOf, track, type Hours } from "@/lib/lead";
@@ -71,7 +71,6 @@ export function ConsultForm({ what = "", place, inline = false, onDone }: { what
           <p className="cf__sub">{hours.open ? OFFER.sub : `${OFFER.sub} ${hours.callback}`}</p>
         </div>
       )}
-      {topic && <p className="cf__about">Pytasz o: <b>{topic}</b></p>}
       <div className="cf__row">
         <label className="cf__f">
           <span>Imię</span>

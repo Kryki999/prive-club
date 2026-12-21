@@ -79,7 +79,6 @@ export function BookingSheet() {
         {view.v === "choose" ? (
           <div className="bk__choose">
             <h2 className="bk__t">Jak chcesz <em>się umówić?</em></h2>
-            {view.what && <p className="bk__what">Dotyczy: <b>{view.what}</b></p>}
             <div className="bk__opts">
               <button type="button" className="bk__opt bk__opt--main" onClick={() => setView({ ...view, v: "form" })}>
                 <span className="bk__ic"><I id="cal" /></span>
