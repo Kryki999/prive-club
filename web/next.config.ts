@@ -9,6 +9,14 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   // końcowy ukośnik obsługuje proxy.ts — dzięki temu stare adresy WordPressa („/zabieg/”) przekierowują się jednym krokiem
   skipTrailingSlashRedirect: true,
+  // Zdjęcia: Vercel liczy każde przerobienie (plik × szerokość × odnowienie po wygaśnięciu; w darmowym planie 5000 miesięcznie).
+  // Domyślnie wygasały co 4 godziny i miały 16 szerokości, a prawie wszystkie nasze pliki mają najwyżej 1080 px.
+  // Po podmianie zdjęcia daj plikowi nową nazwę, inaczej stara wersja może się pokazywać do 31 dni.
+  images: {
+    minimumCacheTTL: 2678400, // 31 dni
+    deviceSizes: [640, 1080],
+    imageSizes: [96, 384],
+  },
   async redirects() {
     return [
       // wersja z www → bez www (jeden adres strony dla Google)
