@@ -1,5 +1,6 @@
 "use client";
 /* Interaktywne części działu Salon fryzjerski (układ v2): galeria, menu usług, ankieta. */
+import { toView } from "@/lib/to-view";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import type { Feature } from "@/data/kategorie";
@@ -21,7 +22,7 @@ export function HairGallery({ looks }: { looks: SalonLook[] }) {
   return (
     <div className="hgl">
       <div className="hgl__chips" role="group" aria-label="Filtruj fryzury">
-        {tags.map((x) => <button key={x} type="button" aria-pressed={x === t} onClick={() => { setT(x); setN(STEP); }}>{x}</button>)}
+        {tags.map((x) => <button key={x} type="button" aria-pressed={x === t} onClick={(e) => { setT(x); setN(STEP); toView(e.currentTarget); }}>{x}</button>)}
       </div>
       <div className={`hgl__grid${n === STEP ? " is-first" : ""}`}>
         {list.slice(0, n).map((l, k) => (
@@ -35,7 +36,7 @@ export function HairGallery({ looks }: { looks: SalonLook[] }) {
           </button>
         ))}
       </div>
-      {list.length > n && <button type="button" className="btn btn-ghost btn--noic sgl__more" onClick={() => setN(n + STEP)}>Pokaż więcej fryzur</button>}
+      {list.length > n && <button type="button" className="btn btn-ghost sgl__more" onClick={() => setN(n + STEP)}>Pokaż więcej fryzur <span className="btn__ic"><Ic id="i-plus" /></span></button>}
       {v && <PhotoView {...v} onClose={() => setV(null)} />}
     </div>
   );

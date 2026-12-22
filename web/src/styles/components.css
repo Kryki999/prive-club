@@ -102,9 +102,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn-primary:hover { background: var(--accent-hi); }
 
 /* Ghost: obrys — drugi wybór obok primary */
-.btn-ghost { border: 1px solid var(--line-strong); color: var(--ink); }
-.btn-ghost .btn__ic { background: var(--surface-2); }
-.btn-ghost:hover { border-color: var(--ink); }
+/* drugi przycisk: zawsze białe tło, ciemna ramka i ciemne kółko (jak „Zadzwoń”), nigdy przezroczysty na szarym tle */
+.btn-ghost { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn-ghost .btn__ic { background: var(--tint-ink); color: #fff; }
+.btn-ghost:hover { background: var(--tint-ink); color: #fff; }
+.btn-ghost:hover .btn__ic { background: #fff; color: var(--tint-ink); }
 
 /* Glass: TYLKO na zdjęciu/wideo */
 .btn-glass {
@@ -2913,10 +2915,7 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
 .lc-rail__track > .lc-card--cta { aspect-ratio: 4 / 5; min-height: 0; }
 @media (max-width: 900px) {
   .lc-rail__bar { margin: 0 calc(-1 * var(--gutter, 16px)) 14px; }
-  /* telefon: filtry zawijają się do kolejnych linii zamiast chować się w przewijanym pasku */
-  .lc-rail__chips { padding: 0 var(--gutter, 16px); }
   .lc-rail__chips::-webkit-scrollbar { display: none; }
-  .lc-rail__chips button { height: 38px; padding: 0 14px; font-size: 13.5px; }
   .lc-rail__nav { display: none; }
   .lc-rail__track { grid-auto-columns: 74%; margin: 0 calc(-1 * var(--gutter, 16px)); padding: 0 var(--gutter, 16px); scroll-padding: 0 var(--gutter, 16px); gap: 10px; }
   .lc-rail__track > .lc-card { aspect-ratio: 4 / 5; }
@@ -3178,7 +3177,6 @@ html:has(.nv.is-hidden) .oidx, html.mp-focus .oidx { top: 50%; }
   .clb__svg { width: min(62%, 240px); }
   .clb__tabs { margin: 0; padding: 0; }
   .clb__tabs::-webkit-scrollbar { display: none; }
-  .clb__tabs button { height: 38px; padding: 0 14px; font-size: 13.5px; }
   .clb__panel { padding: 18px 16px 20px; gap: 16px; }
 }
 
@@ -4590,3 +4588,19 @@ h1, h2, h3, .tp-h, .lc-card__name, .otile__t, .otile__name, .sq__t, .vcard__t, .
   .pvw__bar > div { display: grid; grid-template-columns: 1.4fr 1fr; }
   .pvw__b { padding: 0 12px; }
 }
+
+/* przyciski kontaktu na dole każdej podstrony */
+.final .pill { gap: 11px; min-height: 52px; padding: 0 22px 0 7px; border: 0; background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); font: 600 15px/1 var(--font-sans); }
+.final .pill svg { box-sizing: border-box; width: 38px; height: 38px; padding: 11px; border-radius: 50%; background: var(--tint-ink); color: #fff; }
+.final .pill:hover { background: var(--tint-ink); color: #fff; }
+.final .pill:hover svg { background: #fff; color: var(--tint-ink); }
+
+/* telefon: filtry w jednej linii, przesuwane palcem; ucięty ostatni podpowiada, że jest ich więcej */
+@media (max-width: 900px) {
+  .lc-rail__chips, .clb__tabs, .lab__tabs.is-row { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .lc-rail__chips::-webkit-scrollbar, .clb__tabs::-webkit-scrollbar, .lab__tabs.is-row::-webkit-scrollbar { display: none; }
+  .lc-rail__chips { flex: 1; min-width: 0; padding: 2px var(--gutter, 16px); }
+  .lc-rail__chips button, .clb__tabs button { flex: none; height: 42px; padding: 0 18px; font-size: 15px; }
+  .lab__tabs.is-row button { flex: none; padding: 0 16px; }
+}
+@media (max-width: 600px) { .final .pill { width: 100%; max-width: 420px; } }

@@ -1,8 +1,7 @@
 "use client";
-/* Interaktywne części wizytówki salonu: cennik dla wybranej długości i galeria fryzur z filtrami. */
-import Image from "next/image";
+/* Interaktywne części wizytówki salonu: cennik dla wybranej długości. */
 import { useState } from "react";
-import type { SalonPriceCard, SalonLook } from "@/data/fryzjer";
+import type { SalonPriceCard } from "@/data/fryzjer";
 import { Ico } from "./HairPrice";
 
 const Arrow = () => <svg aria-hidden="true"><use href="#i-arrow" /></svg>;
@@ -38,36 +37,6 @@ export function SalonPrices({ cards, fold = false }: { cards: SalonPriceCard[]; 
           </div>
         ))}
       </div>
-    </div>
-  );
-}
-
-const STEP = 8;
-export function SalonGallery({ looks }: { looks: SalonLook[] }) {
-  const tags = ["Wszystkie", ...Array.from(new Set(looks.map((l) => l.tag)))];
-  const [t, setT] = useState("Wszystkie");
-  const [n, setN] = useState(STEP);
-  const list = t === "Wszystkie" ? looks : looks.filter((l) => l.tag === t);
-  return (
-    <div className="sgl">
-      <div className="lc-rail__chips sgl__filters" role="group" aria-label="Filtruj fryzury">
-        {tags.map((x) => (
-          <button key={x} type="button" aria-pressed={x === t} onClick={() => { setT(x); setN(STEP); }}>
-            {x} <span>{x === "Wszystkie" ? looks.length : looks.filter((l) => l.tag === x).length}</span>
-          </button>
-        ))}
-      </div>
-      <div className="sgl__grid">
-        {list.slice(0, n).map((l) => (
-          <a className="sgl__item" key={l.img} href={l.href}>
-            <span className="sgl__img"><Image src={l.img} alt={`${l.svc}: ${l.title}`} fill sizes="(max-width: 760px) 50vw, 25vw" />{l.ba && <span className="slt__ba">Przed i po</span>}</span>
-            <span className="sgl__cap"><b>{l.svc}</b><span>{l.title}</span></span>
-          </a>
-        ))}
-      </div>
-      {list.length > n && (
-        <button type="button" className="btn btn-ghost btn--noic sgl__more" onClick={() => setN(n + STEP)}>Pokaż więcej fryzur</button>
-      )}
     </div>
   );
 }

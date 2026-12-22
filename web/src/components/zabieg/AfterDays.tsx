@@ -3,6 +3,7 @@
    po lewej ilustracja, po prawej nagłówek, przyciski etapów i opis wybranego etapu.
    Ilustracja: skóra z porami i plamami. Etapy: plama → ciemnieje → złuszcza się strupkami → blednie → wyrównany koloryt.
    Etapy przełącza tylko klientka przyciskami (bez autoodtwarzania). */
+import { toView } from "@/lib/to-view";
 import { useState } from "react";
 
 export type Day = { k: string; title: string; txt: string; img?: string };
@@ -109,10 +110,10 @@ export function AfterDays({ title, lead, days, note }: { title: [string, string]
       <div className="lab__panel">
         <h2 className="h2 tp-h">{title[0]} <em>{title[1]}</em></h2>
         <p className="tp-sub lab__lead">{lead}</p>
-        <div className="lab__tabs" role="tablist" aria-label="Etapy po zabiegu">
+        <div className="lab__tabs is-row" role="tablist" aria-label="Etapy po zabiegu">
           {days.map((x, i) => (
             <button key={x.k} type="button" role="tab" aria-selected={i === d} className={i === d ? "is-on" : i < d ? "is-done" : undefined}
-              onClick={() => setD(i)}>
+              onClick={(e) => { setD(i); toView(e.currentTarget); }}>
               {x.k}
             </button>
           ))}

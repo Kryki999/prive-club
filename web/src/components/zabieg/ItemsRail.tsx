@@ -1,6 +1,7 @@
 "use client";
 /* Zabiegi działu w poziomej karuzeli z filtrem „co chcesz poprawić” — dla działów z wieloma zabiegami
    (zamiast ściany kart). Pozycje bez goals (np. analiza skóry) widać przy każdym filtrze. */
+import { toView } from "@/lib/to-view";
 import { CONSULT } from "@/data/consult";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -43,9 +44,9 @@ export function ItemsRail({ items, filters }: { items: Category["items"]; filter
     <div className="lc-rail">
       <div className="lc-rail__bar">
         <div className="lc-rail__chips" role="group" aria-label="Filtruj zabiegi">
-          <button type="button" aria-pressed={f === null} onClick={() => setF(null)}>Wszystkie <span>{items.length}</span></button>
+          <button type="button" aria-pressed={f === null} onClick={(e) => { setF(null); toView(e.currentTarget); }}>Wszystkie <span>{items.length}</span></button>
           {filters.map((x) => (
-            <button key={x} type="button" aria-pressed={f === x} onClick={() => setF(f === x ? null : x)}>{x}</button>
+            <button key={x} type="button" aria-pressed={f === x} onClick={(e) => { setF(f === x ? null : x); toView(e.currentTarget); }}>{x}</button>
           ))}
         </div>
         <div className="lc-rail__nav">
