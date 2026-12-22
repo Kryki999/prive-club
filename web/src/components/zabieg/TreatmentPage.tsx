@@ -1,5 +1,6 @@
 import { baStyle } from "@/data/ba-ar";
 import Image from "next/image";
+import { Facts } from "@/components/zabieg/Facts";
 import { ConsultCard } from "./ConsultCard";
 import { TeamPhotos } from "./TeamPhotos";
 import type { Treatment } from "@/data/zabiegi";
@@ -45,11 +46,7 @@ export function TreatmentPage({ t }: { t: Treatment }) {
               <a className="btn btn-book" href="#kontakt" data-book="" data-book-src="Hero podstrony">Umów się <span className="btn__ic"><svg><use href="#i-cal" /></svg></span></a>
               <a className="tp-call" href="tel:+48506815708"><span className="tp-call__ic"><svg><use href="#i-phone" /></svg></span>Zadzwoń</a>
             </div>
-            <ul className="tp-facts">
-              {t.facts.map((f) => (
-                <li key={f.k}><span>{f.k}</span><b>{f.v}</b></li>
-              ))}
-            </ul>
+            <Facts items={t.facts} />
           </div>
           {/* film z zabiegu — otwiera się w odtwarzaczu rolek (kit.ts: a.reel[data-reel]), nie gra w tle */}
           {t.video.title ? (

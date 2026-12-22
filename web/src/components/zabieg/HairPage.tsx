@@ -1,5 +1,6 @@
 import { baStyle } from "@/data/ba-ar";
 import Image from "next/image";
+import { Facts } from "@/components/zabieg/Facts";
 import { TeamPhotos } from "./TeamPhotos";
 import type { HairService } from "@/data/fryzjer";
 import { Knowledge } from "./Knowledge";
@@ -53,7 +54,7 @@ export function HairPage({ t }: { t: HairService }) {
               <a className="btn btn-book" href="#kontakt" data-book="" data-book-src="Hero podstrony">Umów się <span className="btn__ic"><svg><use href="#i-cal" /></svg></span></a>
               <a className="tp-call" href="tel:+48506815708"><span className="tp-call__ic"><svg><use href="#i-phone" /></svg></span>Zadzwoń</a>
             </div>
-            <ul className="tp-facts">{t.facts.map((f) => <li key={f.k}><span>{f.k}</span><b>{f.v}</b></li>)}</ul>
+            <Facts items={t.facts} />
           </div>
           {t.video.title ? (
             <a className="reel tp-film" href="#" data-reel="" data-here="" data-title={t.video.title} data-cat="Salon fryzjerski" aria-label={`Odtwórz film: ${t.name} ${t.nameEm}`}>

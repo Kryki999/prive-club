@@ -2,6 +2,7 @@ import { CONSULT } from "@/data/consult";
 import { baStyle } from "@/data/ba-ar";
 import Image from "next/image";
 import type { Category } from "@/data/kategorie";
+import { Facts } from "@/components/zabieg/Facts";
 import { TpCarousel } from "./TpCarousel";
 import { HairArt } from "./HairArt";
 import { BodyArt } from "./BodyArt";
@@ -45,7 +46,7 @@ export function CategoryPage({ c }: { c: Category }) {
                   (na komputerze osobny przycisk filmu w prawym dolnym rogu) */}
               <a className="reel tp-call lc-hero__call lc-hero__film-m" href="#" data-reel="" data-title={c.video.title} data-cat={c.name} aria-label={`${c.words?.film ?? "Zobacz zabieg"}: film`}><span className="tp-call__ic"><svg><use href="#i-play" /></svg></span>Film</a>
             </div>
-            <ul className="lc-hero__facts">{c.facts.map((f) => <li key={f.k}><span>{f.k}</span><b>{f.v}</b></li>)}</ul>
+            <Facts items={c.facts} className="fx--glass lc-hero__facts" />
           </div>
           <a className="reel lc-hero__film" href="#" data-reel="" data-title={c.video.title} data-cat={c.name} aria-label={`Odtwórz film: ${c.name}`}>
             <span className="lc-hero__film-ic" aria-hidden="true"><svg><use href="#i-play" /></svg></span>
@@ -53,7 +54,7 @@ export function CategoryPage({ c }: { c: Category }) {
           </a>
         </div>
         {/* telefon: konkrety pod filmem, żeby tekst nie zasłaniał kadru */}
-        <ul className="tp-facts lc-hero__facts-m">{c.facts.map((f) => <li key={f.k}><span>{f.k}</span><b>{f.v}</b></li>)}</ul>
+        <Facts items={c.facts} className="lc-hero__facts-m" />
       </section>
 
       {/* 2 · ZABIEGI — wybór po problemie */}
