@@ -20,7 +20,17 @@ function script(src: string) {
   if (document.querySelector(`script[src="${src}"]`)) return;
   const s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s);
 }
+/* brak zgody = usuwamy też cookies, które zostały po wcześniejszej zgodzie (Google i Meta zapisują je na domenie głównej) */
+function clear(c: Choice) {
+  const host = location.hostname, root = host.split(".").slice(-2).join(".");
+  document.cookie.split(";").map((x) => x.split("=")[0].trim()).forEach((n) => {
+    const an = /^(_ga|_gid|_gat)/.test(n), mk = /^(_fbp|_fbc|_gcl)/.test(n);
+    if (!(an && !c.analytics) && !(mk && !c.marketing)) return;
+    ["", `;domain=${host}`, `;domain=.${host}`, `;domain=.${root}`].forEach((d) => { document.cookie = `${n}=;path=/;max-age=0${d}`; });
+  });
+}
 function apply(c: Choice) {
+  clear(c);
   const w = window as W;
   w.gtag?.("consent", "update", {
     analytics_storage: c.analytics ? "granted" : "denied",

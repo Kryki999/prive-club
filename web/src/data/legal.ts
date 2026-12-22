@@ -21,7 +21,7 @@ export const PRIVACY: LegalDoc = {
   slug: "polityka-prywatnosci",
   title: "Polityka prywatności",
   lead: "Jak dbamy o Twoje dane, gdy korzystasz ze strony, wysyłasz zgłoszenie albo umawiasz wizytę.",
-  updated: "8 grudnia 2026",
+  updated: "22 grudnia 2026",
   sections: [
     { h: "1. Kto jest administratorem danych", body: [
       `Administratorem Twoich danych osobowych jest ${ADMIN} (dalej: „my”, „salon”).`,
@@ -29,11 +29,12 @@ export const PRIVACY: LegalDoc = {
     ] },
     { h: "2. Formularz konsultacji na stronie", body: [
       "Gdy wysyłasz formularz „Umów konsultację”, przetwarzamy:",
-      ["imię i numer telefonu,", "informację, czego dotyczy konsultacja, i porę, w której możemy zadzwonić,", "dane techniczne zgłoszenia: podstronę i miejsce na stronie, z którego je wysłano, źródło wejścia na stronę (np. parametry kampanii reklamowej UTM, identyfikator kliknięcia reklamy fbclid lub gclid, adres strony, z której przyszłaś), rodzaj urządzenia oraz datę i godzinę."],
+      ["imię i numer telefonu,", "informację, czego dotyczy konsultacja, i porę, w której możemy zadzwonić,", "treść wiadomości, jeśli wypełnisz pole „Chcesz coś dodać?”,", "dane techniczne zgłoszenia: podstronę i miejsce na stronie, z którego je wysłano, źródło wejścia na stronę (np. parametry kampanii reklamowej UTM, identyfikator kliknięcia reklamy fbclid lub gclid, adres strony, z której przyszłaś), rodzaj urządzenia oraz datę i godzinę."],
       "Cele i podstawy prawne:",
       ["kontakt z Tobą, doradzenie zabiegu i umówienie wizyty na Twoje żądanie, czyli działania przed zawarciem umowy (art. 6 ust. 1 lit. b RODO) oraz Twoja zgoda na kontakt telefoniczny (art. 6 ust. 1 lit. a RODO),", "ocena, które działania i reklamy przyprowadzają do nas klientów, na podstawie naszego prawnie uzasadnionego interesu (art. 6 ust. 1 lit. f RODO)."],
       "Dane ze zgłoszenia przechowujemy do 12 miesięcy od jego wysłania. Jeśli zostaniesz naszą klientką lub klientem, dalej przechowujemy je tak, jak dane klientów salonu (punkt 4).",
       "Podanie danych jest dobrowolne, ale bez numeru telefonu nie będziemy mogli oddzwonić.",
+      "Pole „Chcesz coś dodać?” jest opcjonalne. Prosimy, nie wpisuj w nim informacji o zdrowiu: porozmawiamy o nich przez telefon albo w salonie. Jeśli mimo to je podasz, wykorzystamy je tylko do odpowiedzi na Twoje zgłoszenie, na podstawie Twojej wyraźnej zgody (art. 9 ust. 2 lit. a RODO).",
     ] },
     { h: "3. Kontakt telefoniczny, e-mail i media społecznościowe", body: [
       "Gdy dzwonisz, piszesz e-mail albo wiadomość na Facebooku lub Instagramie, przetwarzamy dane, które nam podasz, żeby odpowiedzieć i załatwić sprawę (art. 6 ust. 1 lit. b i f RODO). Przechowujemy je do czasu załatwienia sprawy, a potem nie dłużej niż 12 miesięcy, chyba że są potrzebne do obsługi wizyty.",
@@ -47,7 +48,7 @@ export const PRIVACY: LegalDoc = {
     ] },
     { h: "5. Komu przekazujemy dane", body: [
       "Twoje dane mogą otrzymać wyłącznie podmioty, które pomagają nam prowadzić stronę i salon, na podstawie umów powierzenia lub jako odrębni administratorzy:",
-      ["Vercel Inc. (hosting strony),", "Resend (wysyłka e-maili ze zgłoszeniami z formularza),", "Google Ireland Ltd. (Google Analytics i reklamy Google, tylko po Twojej zgodzie na cookies),", "Meta Platforms Ireland Ltd. (Piksel Meta i reklamy na Facebooku i Instagramie, tylko po Twojej zgodzie na cookies),", "Booksy International sp. z o.o. (rezerwacje),", "biuro rachunkowe i dostawcy usług IT."],
+      ["Vercel Inc. (hosting strony),", "Resend (wysyłka e-maili ze zgłoszeniami z formularza),", "Google Ireland Ltd. (Google Analytics i reklamy Google, tylko po Twojej zgodzie na cookies, oraz Mapy Google, gdy klikniesz „Pokaż mapę”),", "Meta Platforms Ireland Ltd. (Piksel Meta i reklamy na Facebooku i Instagramie, tylko po Twojej zgodzie na cookies),", "Booksy International sp. z o.o. (rezerwacje),", "biuro rachunkowe i dostawcy usług IT."],
       "Niektórzy z tych dostawców mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym, w szczególności w USA. W takim przypadku dane są chronione na podstawie decyzji Komisji Europejskiej (EU-U.S. Data Privacy Framework) albo standardowych klauzul umownych zatwierdzonych przez Komisję.",
     ] },
     { h: "6. Twoje prawa", body: [
@@ -59,6 +60,9 @@ export const PRIVACY: LegalDoc = {
     { h: "7. Pliki cookies i podobne technologie", body: [
       "Strona korzysta z plików cookies i pamięci przeglądarki. Dzielimy je na trzy grupy:",
       ["Niezbędne: zawsze włączone, bo bez nich strona nie działa poprawnie. Zapamiętują Twój wybór dotyczący cookies (pv_consent, pamięć przeglądarki, 12 miesięcy) oraz źródło wejścia na stronę w ramach jednej wizyty, żeby dołączyć je do zgłoszenia z formularza (pv_src, pamięć sesji, do zamknięcia karty).", "Analityczne: Google Analytics (np. _ga, _ga_*, do 2 lat). Pomagają nam zrozumieć, jak korzystasz ze strony. Włączamy je tylko po Twojej zgodzie.", "Marketingowe: Piksel Meta (np. _fbp, do 3 miesięcy) oraz narzędzia reklamowe Google. Pozwalają mierzyć skuteczność reklam i pokazywać je osobom, które odwiedziły stronę. Włączamy je tylko po Twojej zgodzie."],
+      "Mapa Google na stronie Kontakt wczytuje się dopiero po kliknięciu „Pokaż mapę”. Wtedy Twoja przeglądarka łączy się z Google, które może zapisać własne pliki cookies.",
+      "Po wysłaniu formularza, za Twoją zgodą, przekazujemy do Google Analytics i Meta samą informację, że zgłoszenie zostało wysłane, bez jego treści, danych kontaktowych i nazwy zabiegu. Narzędzia te widzą też adresy odwiedzanych podstron.",
+      "Gdy cofniesz zgodę, wyłączamy te narzędzia i usuwamy ich pliki cookies zapisane przez naszą stronę.",
       "Do czasu wyrażenia zgody narzędzia analityczne i marketingowe nie są wczytywane. Informację o Twoim wyborze przekazujemy do Google w trybie zgody (Consent Mode).",
       "Swój wybór możesz zmienić w każdej chwili przez link „Ustawienia cookies” w stopce strony. Cookies możesz też usunąć albo zablokować w ustawieniach przeglądarki.",
     ] },

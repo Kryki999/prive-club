@@ -1,7 +1,7 @@
 /* Pozyskiwanie klientów: wspólne dane i logika po stronie przeglądarki.
    - godziny otwarcia salonu (czas warszawski) → „Otwarte do 20:00” / „Otwieramy jutro o 8:00”;
    - źródło wejścia (pierwsza strona w sesji, UTM, fbclid, gclid, referrer) → trafia do maila ze zgłoszeniem;
-   - zdarzenia do analityki (dataLayer dla Google, fbq dla Pixela Meta), jeśli są na stronie. */
+   - zdarzenia do analityki (gtag dla Google, fbq dla Pixela Meta), jeśli są na stronie. */
 
 export const PHONE = "+48506815708";
 export const PHONE_L = "506 815 708";
@@ -59,16 +59,22 @@ export function readSource(): Source | null {
   try { const v = sessionStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch { return null; }
 }
 
-/* zdarzenia: Google (dataLayer) i Meta Pixel (fbq), jeśli są wczytane. Lead = wysłane zgłoszenie, Contact = telefon/Booksy. */
-type W = Window & { dataLayer?: unknown[]; fbq?: (...a: unknown[]) => void };
-export function track(event: "lead" | "phone" | "booksy" | "book_open", data: Record<string, string> = {}) {
+/* zdarzenia dla Google Analytics (generate_lead, contact, book_open) i Pixela Meta (Lead, Contact).
+   Nazwy zabiegu nie wysyłamy (może zdradzać coś o zdrowiu). Do Google tylko po zgodzie analitycznej, Pixel istnieje tylko po zgodzie marketingowej. */
+type W = Window & { gtag?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void };
+export function track(event: "lead" | "phone" | "booksy" | "book_open") {
   const w = window as W;
-  try { (w.dataLayer ||= []).push({ event: `pv_${event}`, ...data }); } catch {}
   try {
-    if (w.fbq) {
-      if (event === "lead") w.fbq("track", "Lead", { content_name: data.what || "Konsultacja" });
-      if (event === "phone" || event === "booksy") w.fbq("track", "Contact", { content_name: event });
+    const ok = JSON.parse(localStorage.getItem("pv_consent") || "null")?.analytics;
+    if (ok && process.env.NEXT_PUBLIC_GA_ID) {
+      if (event === "lead") w.gtag?.("event", "generate_lead", { method: "formularz" });
+      else if (event === "book_open") w.gtag?.("event", "book_open");
+      else w.gtag?.("event", "contact", { method: event === "phone" ? "telefon" : "booksy" });
     }
+  } catch {}
+  try {
+    if (event === "lead") w.fbq?.("track", "Lead");
+    if (event === "phone" || event === "booksy") w.fbq?.("track", "Contact", { content_name: event });
   } catch {}
 }
 

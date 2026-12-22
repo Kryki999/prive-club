@@ -42,7 +42,7 @@ export function ConsultForm({ what = "", place, inline = false, onDone }: { what
         }),
       });
       if (!r.ok) throw new Error();
-      track("lead", { what: topic, place });
+      track("lead");
       setState("done");
     } catch {
       setState("err");

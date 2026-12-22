@@ -32,14 +32,14 @@ export function BookingSheet() {
         // zamknij menu, z którego kliknięto (karta ☰ na telefonie, panel „Oferta” na komputerze)
         (document.querySelector('[data-burger][aria-expanded="true"]') as HTMLElement | null)?.click();
         dispatchEvent(new Event("pv:book"));
-        track("book_open", { place, what });
+        track("book_open");
         return;
       }
       const a = t.closest("a");
       if (!a) return;
       const href = a.getAttribute("href") || "";
-      if (href.startsWith("tel:")) track("phone", { place: placeOf(a), page: location.pathname });
-      else if (href.includes("booksy.com")) track("booksy", { place: placeOf(a), page: location.pathname });
+      if (href.startsWith("tel:")) track("phone");
+      else if (href.includes("booksy.com")) track("booksy");
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
