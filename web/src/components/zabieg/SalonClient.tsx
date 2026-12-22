@@ -8,8 +8,10 @@ import { Ico } from "./HairPrice";
 const Arrow = () => <svg aria-hidden="true"><use href="#i-arrow" /></svg>;
 const LEN = ["Krótkie", "Średnie", "Długie", "Bardzo długie"];
 
-export function SalonPrices({ cards }: { cards: SalonPriceCard[] }) {
+/* fold = na telefonie kategorie są zwinięte (otwarta pierwsza), na komputerze zawsze widać wszystko */
+export function SalonPrices({ cards, fold = false }: { cards: SalonPriceCard[]; fold?: boolean }) {
   const [i, setI] = useState(1);
+  const [open, setOpen] = useState<string[]>([cards[0].title]);
   return (
     <div className="spr">
       <div className="spr__bar">
@@ -24,7 +26,8 @@ export function SalonPrices({ cards }: { cards: SalonPriceCard[] }) {
       </div>
       <div className="spr__grid">
         {cards.map((c) => (
-          <div className="spr__card" key={c.title}>
+          <div className={`spr__card${fold ? " spr__card--f" : ""}${open.includes(c.title) ? " is-open" : ""}`} key={c.title}>
+            {fold && <button type="button" className="spr__tg" aria-expanded={open.includes(c.title)} onClick={() => setOpen(open.includes(c.title) ? open.filter((t) => t !== c.title) : [...open, c.title])}>{c.title}<span className="hmn__pm" aria-hidden="true" /></button>}
             <a className="spr__t" href={c.href}>{c.title} <Arrow /></a>
             <ul>
               {c.rows.map((r) => (
