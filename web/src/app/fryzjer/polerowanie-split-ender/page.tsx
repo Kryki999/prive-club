@@ -12,7 +12,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/fryzjer/polerowanie-split-ender", {
   title: "Polerowanie włosów Split-Ender w Gdańsku | Privé Beauty & Hair",
-  description: "Usuwamy rozdwojone końcówki bez skracania włosów. Od 49 zł.",
+  description: "Usuwamy rozdwojone końcówki bez skracania włosów. Polerowanie Split-Ender w salonie w centrum Gdańska, od 49 zł.",
 });
 
 export default function Page() {

@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-pielegnacyjna" name="Kosmetologia pielęgnacyjna i peelingi" service={false} />
+      <PageLd path="/kosmetologia-pielegnacyjna" name="Kosmetologia pielęgnacyjna i peelingi" service={false} faq={CARE.faq} />
       <Nav base="/" />
       <main className="tp">
         <CategoryPage c={CARE} />

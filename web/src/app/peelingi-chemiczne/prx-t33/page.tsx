@@ -12,7 +12,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/peelingi-chemiczne/prx-t33", {
   title: "PRX-T33 w Gdańsku | Privé Beauty & Hair",
-  description: "Biorewitalizacja PRX-T33 bez igieł i bez łuszczenia. Od 350 zł.",
+  description: "Biorewitalizacja skóry PRX-T33 bez igieł i bez łuszczenia. Zabieg w salonie w centrum Gdańska, od 350 zł. Umów konsultację.",
 });
 
 export default function Page() {

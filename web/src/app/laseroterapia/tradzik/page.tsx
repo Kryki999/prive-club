@@ -11,7 +11,7 @@ import { PageLd } from "@/components/Ld";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/laseroterapia/tradzik", {
-  title: "Laserowe leczenie trądziku i trądziku różowatego w Gdańsku | Privé Beauty & Hair",
+  title: "Laserowe leczenie trądziku w Gdańsku | Privé Beauty & Hair",
   description: "Zabieg E-Light na trądzik pospolity i różowaty: mniej zmian zapalnych i rumienia. Twarz, dekolt, plecy, od 199 zł.",
 });
 

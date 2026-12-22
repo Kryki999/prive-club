@@ -11,7 +11,7 @@ import { PageLd } from "@/components/Ld";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/kosmetologia-estetyczna", {
-  title: "Kosmetologia estetyczna w Gdańsku: stymulatory, osocze, mezoterapia, Dermapen 4.0 | Privé Beauty & Hair",
+  title: "Kosmetologia estetyczna w Gdańsku | Privé Beauty & Hair",
   description: "Zabiegi odbudowujące skórę w centrum Gdańska: stymulatory tkankowe, fibryna i osocze, mezoterapia, Dermapen 4.0, RF mikroigłowa, karboksyterapia i ScarINK.",
 });
 
@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/kosmetologia-estetyczna" name="Kosmetologia estetyczna" service={false} />
+      <PageLd path="/kosmetologia-estetyczna" name="Kosmetologia estetyczna" service={false} faq={AESTHETIC.faq} />
       <Nav base="/" />
       <main className="tp">
         <CategoryPage c={AESTHETIC} />

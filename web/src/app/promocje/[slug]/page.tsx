@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = promoBySlug(slug);
   if (!p) return {};
-  return pageMeta(`/promocje/${slug}`, { title: `${p.title.replace(/\*/g, "")}: promocja | Privé Beauty & Hair`, description: p.card });
+  return pageMeta(`/promocje/${slug}`, { title: `${p.title.replace(/\*/g, "")}: promocja | Privé Beauty & Hair`, description: `${p.card.replace(/\*/g, "").replace(/[.\s]*$/, "")}. Promocja w salonie Privé Beauty & Hair w centrum Gdańska, ul. Rajska 1.` });
 }
 
 export default function PromoPage({ params }: { params: Promise<{ slug: string }> }) {

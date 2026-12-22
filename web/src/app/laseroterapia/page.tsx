@@ -11,7 +11,7 @@ import { PageLd } from "@/components/Ld";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/laseroterapia", {
-  title: "Laseroterapia w Gdańsku: naczynka, przebarwienia, trądzik, depilacja | Privé Beauty & Hair",
+  title: "Laseroterapia w Gdańsku: naczynka, trądzik | Privé Beauty & Hair",
   description: "Zabiegi światłem E-Light IPL+RF i depilacja SHR w centrum Gdańska. Prawie bezboleśnie, bez rekonwalescencji, od 199 zł.",
 });
 
@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/laseroterapia" name="Laseroterapia" service={false} />
+      <PageLd path="/laseroterapia" name="Laseroterapia" service={false} faq={LASER.faq} />
       <Nav base="/" />
       <main className="tp">
         <CategoryPage c={LASER} />

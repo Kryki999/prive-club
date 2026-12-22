@@ -11,7 +11,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/regulamin", {
   title: "Regulamin salonu | Privé Beauty & Hair",
-  description: "Zasady korzystania z usług salonu Privé Beauty & Hair w Gdańsku.",
+  description: "Zasady korzystania z usług salonu Privé Beauty & Hair w Gdańsku: rezerwacje, odwołanie wizyty, płatności, reklamacje i pakiety.",
 });
 
 export default function Page() {

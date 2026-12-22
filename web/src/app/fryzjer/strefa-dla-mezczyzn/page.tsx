@@ -12,7 +12,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/fryzjer/strefa-dla-mezczyzn", {
   title: "Fryzjer męski w Gdańsku | Privé Beauty & Hair",
-  description: "Fade, undercut, odsiwianie i trwała męska. Strzyżenie od 60 zł.",
+  description: "Fryzjer męski w centrum Gdańska: fade, undercut, odsiwianie i trwała męska. Strzyżenie od 60 zł, rezerwacja online w Booksy.",
 });
 
 export default function Page() {

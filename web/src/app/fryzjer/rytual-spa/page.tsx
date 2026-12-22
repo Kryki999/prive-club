@@ -12,7 +12,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/fryzjer/rytual-spa", {
   title: "Rytuał SPA dla włosów w Gdańsku | Privé Beauty & Hair",
-  description: "Peeling skóry głowy, maska w parze i masaż głowy. Od 250 zł.",
+  description: "Peeling skóry głowy, maska w parze i masaż głowy. Rytuał SPA dla włosów w salonie w centrum Gdańska, od 250 zł.",
 });
 
 export default function Page() {

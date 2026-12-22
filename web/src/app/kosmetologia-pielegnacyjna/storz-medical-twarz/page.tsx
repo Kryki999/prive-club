@@ -12,7 +12,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/kosmetologia-pielegnacyjna/storz-medical-twarz", {
   title: "Storz Medical na twarz w Gdańsku | Privé Beauty & Hair",
-  description: "Fala akustyczna ujędrnia skórę twarzy i szyi, modeluje owal. 250 zł.",
+  description: "Fala akustyczna Storz Medical ujędrnia skórę twarzy i szyi, modeluje owal. Salon w centrum Gdańska, 250 zł. Umów konsultację.",
 });
 
 export default function Page() {

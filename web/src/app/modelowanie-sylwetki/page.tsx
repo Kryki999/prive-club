@@ -11,7 +11,7 @@ import { PageLd } from "@/components/Ld";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/modelowanie-sylwetki", {
-  title: "Modelowanie sylwetki w Gdańsku: fala uderzeniowa, endermologia, karboksyterapia | Privé Beauty & Hair",
+  title: "Modelowanie sylwetki w Gdańsku | Privé Beauty & Hair",
   description: "Zabiegi na cellulit i ujędrnienie ciała w centrum Gdańska: fala uderzeniowa BTL X-Wave i Storz Medical, endermologia Cavi Lipo DEX i LPG Alliance, karboksyterapia.",
 });
 
@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/modelowanie-sylwetki" name="Modelowanie sylwetki" service={false} />
+      <PageLd path="/modelowanie-sylwetki" name="Modelowanie sylwetki" service={false} faq={MODELING.faq} />
       <Nav base="/" />
       <main className="tp">
         <CategoryPage c={MODELING} />

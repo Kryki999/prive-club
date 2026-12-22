@@ -11,7 +11,7 @@ import { PageLd } from "@/components/Ld";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/modelowanie-sylwetki/fala-uderzeniowa", {
-  title: "Fala uderzeniowa BTL X-Wave i Storz Medical w Gdańsku | Privé Beauty & Hair",
+  title: "Fala uderzeniowa na cellulit w Gdańsku | Privé Beauty & Hair",
   description: "Fala uderzeniowa na cellulit i wiotką skórę: BTL X-Wave i Storz Medical. Brzuch, uda, pośladki, ramiona, od 299 zł.",
 });
 

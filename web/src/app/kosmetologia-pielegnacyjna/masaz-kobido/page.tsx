@@ -12,7 +12,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/kosmetologia-pielegnacyjna/masaz-kobido", {
   title: "Masaż Kobido w Gdańsku | Privé Beauty & Hair",
-  description: "Japoński masaż liftingujący twarzy: jędrność, owal, relaks. 280 zł.",
+  description: "Japoński masaż liftingujący twarzy Kobido: jędrność, owal i relaks. Salon w centrum Gdańska, 280 zł. Rezerwacja online w Booksy.",
 });
 
 export default function Page() {

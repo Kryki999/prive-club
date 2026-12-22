@@ -12,7 +12,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/fryzjer/flising-i-trwala", {
   title: "Flising i trwała ondulacja w Gdańsku | Privé Beauty & Hair",
-  description: "Loki i fale na kilka tygodni, dla kobiet i mężczyzn. Od 400 zł.",
+  description: "Loki i fale na kilka tygodni, dla kobiet i mężczyzn. Flising i trwała ondulacja w salonie w centrum Gdańska, od 400 zł.",
 });
 
 export default function Page() {

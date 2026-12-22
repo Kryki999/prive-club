@@ -11,7 +11,7 @@ import { PageLd } from "@/components/Ld";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/zabiegi-dla-panow", {
-  title: "Zabiegi dla mężczyzn w Gdańsku: depilacja, skóra, sylwetka, włosy | Privé Beauty & Hair",
+  title: "Zabiegi dla mężczyzn w Gdańsku | Privé Beauty & Hair",
   description: "Kosmetologia dla panów w centrum Gdańska: depilacja laserowa, peelingi, stymulatory, lipoliza, endermologia, zabiegi na wypadanie włosów i strzyżenie męskie.",
 });
 
@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/zabiegi-dla-panow" name="Zabiegi dla mężczyzn" service={false} />
+      <PageLd path="/zabiegi-dla-panow" name="Zabiegi dla mężczyzn" service={false} faq={MEN.faq} />
       <Nav base="/" />
       <main className="tp">
         <CategoryPage c={MEN} />

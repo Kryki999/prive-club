@@ -11,15 +11,15 @@ import { PageLd } from "@/components/Ld";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/fryzjer", {
-  title: "Fryzjer w Gdańsku: koloryzacja, keratyna, przedłużanie włosów | Privé Beauty & Hair",
-  description: "Salon fryzjerski w centrum Gdańska: strzyżenie, koloryzacja (balejaż, Air Touch, sombre), prostowanie keratynowe, przedłużanie i rekonstrukcja włosów. Strefa dla mężczyzn.",
+  title: "Fryzjer w Gdańsku: koloryzacja i keratyna | Privé Beauty & Hair",
+  description: "Salon fryzjerski w centrum Gdańska: strzyżenie, koloryzacja (balejaż, Air Touch, sombre), prostowanie keratynowe, przedłużanie i rekonstrukcja włosów.",
 });
 
 export default function Page() {
   return (
     <>
       <IconSprite />
-      <PageLd path="/fryzjer" name="Salon fryzjerski" service={false} />
+      <PageLd path="/fryzjer" name="Salon fryzjerski" service={false} faq={HAIRSALON.faq} />
       <Nav base="/" />
       <main className="tp">
         <CategoryPage c={HAIRSALON} />

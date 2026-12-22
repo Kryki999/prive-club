@@ -12,7 +12,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/peelingi-chemiczne/mangolift", {
   title: "MangoLift Collagen Therapy w Gdańsku | Privé Beauty & Hair",
-  description: "Zabieg DermaQuest z mango i witaminą C: jędrność i blask. Od 350 zł.",
+  description: "MangoLift, zabieg DermaQuest z mango i witaminą C: jędrność i blask skóry. Salon w centrum Gdańska, od 350 zł.",
 });
 
 export default function Page() {

@@ -12,7 +12,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/kosmetologia-estetyczna/lipoliza-iniekcyjna", {
   title: "Lipoliza iniekcyjna w Gdańsku | Privé Beauty & Hair",
-  description: "Lipoliza podbródka, brzucha, ud i pośladków bez skalpela. Od 350 zł.",
+  description: "Lipoliza podbródka, brzucha, ud i pośladków bez skalpela. Zabieg w salonie w centrum Gdańska, od 350 zł. Umów konsultację.",
 });
 
 export default function Page() {
