@@ -79,9 +79,11 @@ export function Consent() {
 
   if (!open) return null;
   return (
-    <div className="ck" role="dialog" aria-label="Ustawienia plików cookies" aria-live="polite">
+    <div className={more ? "ck" : "ck ck--mini"} role="dialog" aria-label="Ustawienia plików cookies" aria-live="polite">
       <p className="ck__t">Pliki cookies</p>
       <p className="ck__p">Niezbędne pliki działają zawsze. Analityczne i marketingowe (Google, Meta) włączymy tylko za Twoją zgodą. Pomagają nam ulepszać stronę i mierzyć skuteczność reklam. <a href="/polityka-prywatnosci#s7">Więcej w polityce prywatności</a></p>
+      {/* telefon: krótki pasek, żeby nie zasłaniał tytułu i przycisków; pełny opis po „Ustawienia” */}
+      <p className="ck__p ck__p--s">Za Twoją zgodą używamy cookies Google i Meta do statystyk i mierzenia reklam. <a href="/polityka-prywatnosci#s7">Polityka</a> · <button type="button" onClick={() => setMore(true)}>Ustawienia</button></p>
       {more && (
         <div className="ck__opts">
           <label className="ck__opt is-off"><span><b>Niezbędne</b>Zapamiętują Twój wybór i działanie formularza.</span><input type="checkbox" checked disabled /></label>

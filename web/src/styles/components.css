@@ -4151,6 +4151,14 @@ html.nmg-open .nv { transform: none !important; }
 .ck__b--main { background: var(--tint-ink, #1b1219); color: #fff; box-shadow: none; }
 .ck__b--link { grid-column: 1 / -1; height: 36px; background: none; box-shadow: none; text-decoration: underline; text-underline-offset: 3px; color: var(--ink-2); }
 @media (max-width: 900px) { .ck { left: 8px; right: 8px; bottom: 8px; width: auto; padding: 16px; border-radius: 20px; } }
+.ck__p--s { display: none; }
+@media (max-width: 900px) {
+  .ck--mini { gap: 10px; padding: 12px 14px 14px; }
+  .ck--mini > .ck__t, .ck--mini > .ck__p:not(.ck__p--s), .ck--mini .ck__b--link { display: none; }
+  .ck--mini > .ck__p--s { display: block; font-size: 13.5px; line-height: 1.45; }
+  .ck__p--s button { padding: 6px 2px; margin: -6px -2px; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  .ck--mini .ck__b { height: 44px; }
+}
 
 /* ═══ Strona 404 ═══ */
 .nf { padding: calc(var(--header-h) + clamp(40px, 7vw, 96px)) 0 var(--section-y); }
