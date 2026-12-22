@@ -4,6 +4,7 @@ import "@/styles/components.css";
 import "@/styles/bodymap.css";
 import "./globals.css";
 import { Consent } from "@/components/Consent";
+import { VercelStats } from "@/components/VercelStats";
 import { SITE } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -28,7 +29,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Consent Mode v2: zanim wczyta się cokolwiek od Google, wszystkie zgody są „denied”. Baner (Consent.tsx) je aktualizuje. */}
         <script dangerouslySetInnerHTML={{ __html: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});" }} />
       </head>
-      <body className="page-v2">{children}<Consent /></body>
+      <body className="page-v2">{children}<Consent />
+        <VercelStats /></body>
     </html>
   );
 }

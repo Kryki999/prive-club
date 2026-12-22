@@ -48,7 +48,7 @@ export const PRIVACY: LegalDoc = {
     ] },
     { h: "5. Komu przekazujemy dane", body: [
       "Twoje dane mogą otrzymać wyłącznie podmioty, które pomagają nam prowadzić stronę i salon, na podstawie umów powierzenia lub jako odrębni administratorzy:",
-      ["Vercel Inc. (hosting strony),", "Resend (wysyłka e-maili ze zgłoszeniami z formularza),", "Google Ireland Ltd. (Google Analytics i reklamy Google, tylko po Twojej zgodzie na cookies, oraz Mapy Google, gdy klikniesz „Pokaż mapę”),", "Meta Platforms Ireland Ltd. (Piksel Meta i reklamy na Facebooku i Instagramie, tylko po Twojej zgodzie na cookies),", "Booksy International sp. z o.o. (rezerwacje),", "biuro rachunkowe i dostawcy usług IT."],
+      ["Vercel Inc. (hosting strony i zbiorcze statystyki odwiedzin bez plików cookies),", "Resend (wysyłka e-maili ze zgłoszeniami z formularza),", "Google Ireland Ltd. (Google Analytics i reklamy Google, tylko po Twojej zgodzie na cookies, oraz Mapy Google, gdy klikniesz „Pokaż mapę”),", "Meta Platforms Ireland Ltd. (Piksel Meta i reklamy na Facebooku i Instagramie, tylko po Twojej zgodzie na cookies),", "Booksy International sp. z o.o. (rezerwacje),", "biuro rachunkowe i dostawcy usług IT."],
       "Niektórzy z tych dostawców mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym, w szczególności w USA. W takim przypadku dane są chronione na podstawie decyzji Komisji Europejskiej (EU-U.S. Data Privacy Framework) albo standardowych klauzul umownych zatwierdzonych przez Komisję.",
     ] },
     { h: "6. Twoje prawa", body: [
@@ -63,7 +63,8 @@ export const PRIVACY: LegalDoc = {
       "Mapa Google na stronie Kontakt wczytuje się dopiero po kliknięciu „Pokaż mapę”. Wtedy Twoja przeglądarka łączy się z Google, które może zapisać własne pliki cookies.",
       "Po wysłaniu formularza, za Twoją zgodą, przekazujemy do Google Analytics i Meta samą informację, że zgłoszenie zostało wysłane, bez jego treści, danych kontaktowych i nazwy zabiegu. Narzędzia te widzą też adresy odwiedzanych podstron.",
       "Gdy cofniesz zgodę, wyłączamy te narzędzia i usuwamy ich pliki cookies zapisane przez naszą stronę.",
-      "Do czasu wyrażenia zgody narzędzia analityczne i marketingowe nie są wczytywane. Informację o Twoim wyborze przekazujemy do Google w trybie zgody (Consent Mode).",
+      "Korzystamy też z Vercel Web Analytics. To zbiorcze statystyki odwiedzin (np. liczba wejść, podstrona, kraj, rodzaj urządzenia, strona, z której ktoś przyszedł). Nie zapisują plików cookies i nie służą do rozpoznawania konkretnych osób, dlatego działają bez zgody na cookies. Podstawą jest nasz prawnie uzasadniony interes: wiedza, jak działa strona (art. 6 ust. 1 lit. f RODO).",
+      "Do czasu wyrażenia zgody Google Analytics i narzędzia marketingowe nie są wczytywane. Informację o Twoim wyborze przekazujemy do Google w trybie zgody (Consent Mode).",
       "Swój wybór możesz zmienić w każdej chwili przez link „Ustawienia cookies” w stopce strony. Cookies możesz też usunąć albo zablokować w ustawieniach przeglądarki.",
     ] },
     { h: "8. Zmiany polityki prywatności", body: [
