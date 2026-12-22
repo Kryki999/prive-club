@@ -77,6 +77,12 @@ export const OLD_REDIRECTS: { source: string; destination: string; permanent: bo
   { source: "/product-category/vouchery{/}?", destination: "/", permanent: false },
   { source: "/jak-pakujemy-vouchery-podarunkowe{/}?", destination: "/", permanent: false },
   { source: "/en{/}?", destination: "/", permanent: true },
+  // angielska wersja starej strony (prowadzą do niej reklamy Google): najbliższa polska podstrona, 302, bo angielska może kiedyś wrócić. Kolejność ma znaczenie.
+  { source: "/en/laserotherapy/laser-depilation{/}?", destination: "/laseroterapia/depilacja-laserowa", permanent: false },
+  { source: "/en/friend/coloring{/}?", destination: "/fryzjer/koloryzacja", permanent: false },
+  { source: "/en/laserotherapy/:rest*", destination: "/laseroterapia", permanent: false },
+  { source: "/en/friend/:rest*", destination: "/fryzjer", permanent: false },
+  { source: "/en/:rest*", destination: "/", permanent: false },
   // makijaż permanentny: tymczasowo (302) strona główna; przy starcie osobnej strony PMU zamienić na 301 do niej
   { source: "/makijaz-permanentny{/}?", destination: "/", permanent: false },
 ];
