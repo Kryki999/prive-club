@@ -1,10 +1,12 @@
 "use client";
 /* Zgoda na cookies (baner) + wczytywanie narzędzi dopiero po zgodzie.
    - Google Analytics 4: NEXT_PUBLIC_GA_ID (np. G-XXXX), tylko po zgodzie „analityczne”.
+   - Google Ads (pomiar konwersji): ADS_ID z lib/lead.ts, tylko po zgodzie „marketingowe”.
    - Piksel Meta: NEXT_PUBLIC_META_PIXEL_ID, tylko po zgodzie „marketingowe”.
    Domyślny stan zgód Google (Consent Mode v2: wszystko „denied”) ustawia skrypt w layout.tsx, zanim cokolwiek się wczyta.
    Wybór zapisujemy w localStorage (pv_consent) na 12 miesięcy. Link „Ustawienia cookies” w stopce otwiera baner ponownie. */
 import { useEffect, useState } from "react";
+import { ADS_ID } from "@/lib/lead";
 
 type Choice = { analytics: boolean; marketing: boolean; ts: number; v: 1 };
 const KEY = "pv_consent";
@@ -38,9 +40,13 @@ function apply(c: Choice) {
     ad_user_data: c.marketing ? "granted" : "denied",
     ad_personalization: c.marketing ? "granted" : "denied",
   });
-  if (GA && c.analytics) {
-    script(`https://www.googletagmanager.com/gtag/js?id=${GA}`);
-    w.gtag?.("js", new Date()); w.gtag?.("config", GA);
+  // jeden skrypt Google dla obu narzędzi; które działają, decydują zgody
+  const google = [GA && c.analytics && GA, c.marketing && ADS_ID].filter(Boolean) as string[];
+  if (google.length) {
+    script(`https://www.googletagmanager.com/gtag/js?id=${google[0]}`);
+    w.gtag?.("js", new Date());
+    // Google Ads: tylko konwersje, bez wysyłania listy oglądanych podstron
+    google.forEach((id) => (id === ADS_ID ? w.gtag?.("config", id, { send_page_view: false }) : w.gtag?.("config", id)));
   }
   if (PIXEL && c.marketing && !w.fbq) {
     const f = function (...a: unknown[]) { (f.q ||= []).push(a); } as ((...a: unknown[]) => void) & { q?: unknown[]; queue?: unknown[]; callMethod?: unknown; loaded?: boolean; version?: string; push?: unknown };

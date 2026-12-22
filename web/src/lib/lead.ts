@@ -59,18 +59,34 @@ export function readSource(): Source | null {
   try { const v = sessionStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch { return null; }
 }
 
+/* Google Ads, konto PRIVE: identyfikator i etykiety działań powodujących konwersję (Cele → Konwersje → działanie → fragment kodu zdarzenia).
+   Są jawne, nie są hasłami. Pusta etykieta = tego działania jeszcze nie wysyłamy. Nie mylić z kontem kliniki. */
+export const ADS_ID = "AW-992486955";
+const ADS_LABELS: Record<"lead" | "phone" | "booksy", string> = {
+  lead: "Gz6-CL67w74dEKvMoNkD", // „Formularz”
+  phone: "nOGMCLi7w74dEKvMoNkD", // „Kliknięcia/kopia - telefon”
+  booksy: "qhw0CMG7w74dEKvMoNkD", // „Booksy”
+};
+
 /* zdarzenia dla Google Analytics (generate_lead, contact, book_open) i Pixela Meta (Lead, Contact).
-   Nazwy zabiegu nie wysyłamy (może zdradzać coś o zdrowiu). Do Google tylko po zgodzie analitycznej, Pixel istnieje tylko po zgodzie marketingowej. */
+   Nazwy zabiegu nie wysyłamy (może zdradzać coś o zdrowiu). Do Analytics tylko po zgodzie analitycznej, do Google Ads i Pixela tylko po zgodzie marketingowej. */
 type W = Window & { gtag?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void };
 export function track(event: "lead" | "phone" | "booksy" | "book_open") {
   const w = window as W;
+  let ok: { analytics?: boolean; marketing?: boolean } | null = null;
+  try { ok = JSON.parse(localStorage.getItem("pv_consent") || "null"); } catch {}
   try {
-    const ok = JSON.parse(localStorage.getItem("pv_consent") || "null")?.analytics;
-    if (ok && process.env.NEXT_PUBLIC_GA_ID) {
-      if (event === "lead") w.gtag?.("event", "generate_lead", { method: "formularz" });
-      else if (event === "book_open") w.gtag?.("event", "book_open");
-      else w.gtag?.("event", "contact", { method: event === "phone" ? "telefon" : "booksy" });
+    const GA = process.env.NEXT_PUBLIC_GA_ID;
+    if (ok?.analytics && GA) {
+      // send_to: zdarzenia Analytics idą tylko do Analytics, nie do Google Ads
+      if (event === "lead") w.gtag?.("event", "generate_lead", { method: "formularz", send_to: GA });
+      else if (event === "book_open") w.gtag?.("event", "book_open", { send_to: GA });
+      else w.gtag?.("event", "contact", { method: event === "phone" ? "telefon" : "booksy", send_to: GA });
     }
+  } catch {}
+  try {
+    const label = event === "book_open" ? "" : ADS_LABELS[event];
+    if (ok?.marketing && label) w.gtag?.("event", "conversion", { send_to: `${ADS_ID}/${label}`, value: 1.0, currency: "PLN" });
   } catch {}
   try {
     if (event === "lead") w.fbq?.("track", "Lead");
