@@ -15,7 +15,7 @@ import { PeelPicker } from "./PeelPicker";
 import { Knowledge } from "./Knowledge";
 import { FiberArt } from "./FiberArt";
 import { HairNeeds } from "./HairNeeds";
-import { SalonTop, SalonMore } from "./Salon";
+import { HairSalon } from "./HairSalon";
 import { ColorLab } from "./ColorLab";
 import { MythFlip } from "./MythFlip";
 
@@ -57,8 +57,11 @@ export function CategoryPage({ c }: { c: Category }) {
         <Facts items={c.facts} className="lc-hero__facts-m" />
       </section>
 
+      {/* FRYZJER: własny układ (HairSalon.tsx) */}
+      {c.salon && <HairSalon c={c} />}
+
       {/* 2 · ZABIEGI — wybór po problemie */}
-      <section className="tp-sec" id="zabiegi">
+      {!c.salon && <section className="tp-sec" id="zabiegi">
         <div className="tp-in">
           <div className="tp-head"><h2 className="h2 tp-h">Z czym możemy <em>Ci pomóc</em></h2><p className="tp-sub">{c.words?.itemsLead ?? "Wybierz problem, a pokażemy, jak wygląda zabieg, ile trwa seria i ile kosztuje."}</p></div>
           {c.filters ? <ItemsRail items={c.items} filters={c.filters} /> : (
@@ -83,10 +86,7 @@ export function CategoryPage({ c }: { c: Category }) {
           </div>
           )}
         </div>
-      </section>
-
-      {/* 2a · FRYZJER: najczęściej wybierane usługi */}
-      {c.salon && <SalonTop />}
+      </section>}
 
       {/* 2b · JAK TO DZIAŁA — animacja (opcjonalna) */}
       {c.how && !guide && (
@@ -139,7 +139,7 @@ export function CategoryPage({ c }: { c: Category }) {
           </div>
         </section>
       )}
-      {c.feature?.kind === "needs" && (
+      {!c.salon && c.feature?.kind === "needs" && (
         <section className="tp-sec" id="dobierz">
           <div className="tp-in">
             <div className="tp-head"><h2 className="h2 tp-h">{c.feature.title[0]} <em>{c.feature.title[1]}</em></h2><p className="tp-sub">{c.feature.lead}</p></div>
@@ -180,9 +180,6 @@ export function CategoryPage({ c }: { c: Category }) {
         </>
       ))(c.targets)}
 
-      {/* 3c · FRYZJER: cennik dla długości, galeria fryzur, zespół */}
-      {c.salon && <SalonMore />}
-
       {c.ba.length > 0 && (
         <>
       {/* 4 · EFEKTY */}
@@ -215,7 +212,7 @@ export function CategoryPage({ c }: { c: Category }) {
       )}
 
       {/* 4c · JAK WYBRAĆ — tylko w układzie „guide” */}
-      {guide && c.guide && (
+      {guide && c.guide && !c.salon && (
         <section className="tp-sec">
           <div className="tp-in lc-guide">
             <div className="lc-guide__head">

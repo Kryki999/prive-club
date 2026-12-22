@@ -1,6 +1,7 @@
 "use client";
 /* Salon fryzjerski: „Techniki koloryzacji” — wybór techniki → na rysunku włosów widać, gdzie trafia kolor
    (jednolity, balejaż, sombre/ombre, Air Touch, wielotonowa, dekoloryzacja), obok opis i widełki cen ze starej strony. */
+import { toView } from "@/lib/to-view";
 import { useState } from "react";
 import type { Feature } from "@/data/kategorie";
 
@@ -65,7 +66,7 @@ export function ColorLab({ f, link = true }: { f: Pick<F, "list" | "href" | "not
       <div className="clb__panel">
         <div className="clb__tabs" role="tablist" aria-label="Techniki koloryzacji">
           {f.list.map((x, i) => (
-            <button key={x.id} type="button" role="tab" aria-selected={i === k} onClick={() => setK(i)}>{x.name}</button>
+            <button key={x.id} type="button" role="tab" aria-selected={i === k} onClick={(e) => { setK(i); toView(e.currentTarget); }}>{x.name}</button>
           ))}
         </div>
         <div className="clb__info" key={t.id}>
