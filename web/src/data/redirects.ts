@@ -84,6 +84,36 @@ const EN_REDIRECTS = [
   { source: "/en/:rest*", destination: "/", permanent: false },
 ];
 
+/* Najstarsze adresy (sprzed poprzedniej wersji strony): nadal są w linkach pod reklamami Google Ads. Bez nich reklama kończy się na 404. */
+const OLDEST: Record<string, string> = {
+  "kosmetologia/depilacja-laserowa": "/laseroterapia/depilacja-laserowa",
+  "kosmetologia/zamykanie-naczynek": "/laseroterapia/zamykanie-naczynek",
+  "kosmetologia/usuwanie-przebarwien": "/laseroterapia/usuwanie-przebarwien",
+  "kosmetologia/leczenie-tradziku": "/laseroterapia/tradzik",
+  "kosmetologia/karboksyterapia": "/kosmetologia-estetyczna/karboksyterapia",
+  "kosmetologia/mezoterapia-iglowa": "/kosmetologia-estetyczna/mezoterapia-iglowa",
+  "kosmetologia/mezoterapia-iglowa-twarzy-gdansk": "/kosmetologia-estetyczna/mezoterapia-iglowa",
+  "kosmetologia/mezoterapia-iglowa-pod-oczy": "/kosmetologia-estetyczna/mezoterapia-pod-oczy",
+  "kosmetologia/oxybrazja": "/kosmetologia-pielegnacyjna/oxybrazja",
+  "kosmetologia/peeling-kawitacyjny": "/kosmetologia-pielegnacyjna/peeling-kawitacyjny",
+  "kosmetologia/mikrodermabrazja-korundowa": "/kosmetologia-pielegnacyjna/mikrodermabrazja",
+  "kosmetologia/mikrodermabrazja-diamentowa": "/kosmetologia-pielegnacyjna/mikrodermabrazja",
+  "kosmetologia/cavi-lipo-dex": "/modelowanie-sylwetki/cavi-lipo-dex",
+  "kosmetologia/zabiegi-pielegnacyjne-ciala": "/modelowanie-sylwetki",
+  "kosmetologia/dr-cyj-hair-filler": "/leczenie-wypadajacych-wlosow/dr-cyj",
+  "kosmetologia/prostowanie-keratynowe-wlosow-gdansk": "/fryzjer/prostowanie-keratynowe",
+  "medycyna-estetyczna/osocze-bogatoplytkowe-gdansk": "/kosmetologia-estetyczna/osocze-i-fibryna",
+  "medycyna-estetyczna/lysienie-androgenowe-leczenie-wypadania-wlosow": "/leczenie-wypadajacych-wlosow",
+  "koloryzacje-wlosow-gdansk-modne-koloryzacje-wlosow-2021-koloryzacja-wlosow-blond": "/fryzjer/koloryzacja",
+};
+const OLDEST_REDIRECTS = [
+  ...Object.entries(OLDEST).map(([from, destination]) => ({ source: `/${from}{/}?`, destination, permanent: true })),
+  // makijaż permanentny: jak niżej, tymczasowo strona główna
+  { source: "/kosmetologia/:pmu(makijaz-permanentny.*)", destination: "/", permanent: false },
+  { source: "/kosmetologia/:rest*", destination: "/kosmetologia-pielegnacyjna", permanent: false },
+  { source: "/medycyna-estetyczna/:rest*", destination: "/kosmetologia-estetyczna", permanent: false },
+];
+
 export const OLD_REDIRECTS: { source: string; destination: string; permanent: boolean }[] = [
   { source: "/prostowanie-keratynowe{/}?", destination: "/fryzjer/prostowanie-keratynowe", permanent: true },
   { source: "/nanoplastia-gdansk-nanoplastyka-wlosow-gdansk{/}?", destination: "/fryzjer/prostowanie-keratynowe", permanent: true },
@@ -164,6 +194,7 @@ export const OLD_REDIRECTS: { source: string; destination: string; permanent: bo
   { source: "/fryzjer/flising{/}?", destination: "/fryzjer/flising-i-trwala", permanent: true },
   { source: "/peelingi-chemiczne/sky-bio-peel{/}?", destination: "/kosmetologia-pielegnacyjna", permanent: true },
   ...EN_REDIRECTS,
+  ...OLDEST_REDIRECTS,
   // makijaż permanentny: tymczasowo (302) strona główna; przy starcie osobnej strony PMU zamienić na 301 do niej
   { source: "/makijaz-permanentny{/}?", destination: "/", permanent: false },
 ];
