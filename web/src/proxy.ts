@@ -6,6 +6,8 @@ import { NextResponse, type NextRequest } from "next/server";
       Po podpięciu domeny strona sama zaczyna być widoczna dla Google, bez zmian w kodzie. */
 const GONE = [
   /^\/pl\/casino/,
+  /-a-\d{5,7}\/?$/, // fałszywy sklep po włamaniu (tysiące adresów typu „…-a-912345”)
+  /^\/(shop|s)\/.+/,
   /^\/(test-y|body-female|body-male|body-section|cart|checkout|my-account|tytul-bloga-5-pl|2256-2)\/?$/,
   /^\/category\//,
   /^\/wp-(admin|content|includes|login\.php|json)/,
