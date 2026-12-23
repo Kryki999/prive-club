@@ -1,7 +1,7 @@
 "use client";
 /* Vercel Web Analytics: zbiorcze statystyki odwiedzin bez plików cookies. Panel bonów (/panel) pomijamy, bo adresy zawierają kody bonów.
    Z adresu usuwamy identyfikatory kliknięć reklam (gclid, fbclid itp.), zostają tylko utm_*.
-   Licznik wejść z Google Ads: gdy adres ma gclid/gbraid/wbraid, dokładamy jedną odsłonę umownej strony AD_PATH. W Vercelu widać ją na liście
+   Licznik wejść z Google Ads: gdy adres ma gclid/gbraid/wbraid albo gad_* (niektóre przeglądarki usuwają gclid), dokładamy jedną odsłonę umownej strony AD_PATH. W Vercelu widać ją na liście
    stron; liczba odsłon = ile kliknięć reklamy otworzyło stronę. Sam identyfikator kliknięcia nigdzie nie jest wysyłany. */
 import { Analytics } from "@vercel/analytics/next";
 import { pageview } from "@vercel/analytics";
@@ -12,7 +12,7 @@ let fromAd = false;
 if (typeof window !== "undefined") {
   const q = new URLSearchParams(location.search);
   const nav = performance.getEntriesByType?.("navigation")[0] as PerformanceNavigationTiming | undefined;
-  fromAd = ["gclid", "gbraid", "wbraid"].some((k) => q.has(k)) && nav?.type !== "reload" && nav?.type !== "back_forward";
+  fromAd = ["gclid", "gbraid", "wbraid", "gad_source", "gad_campaignid"].some((k) => q.has(k)) && nav?.type !== "reload" && nav?.type !== "back_forward";
 }
 
 export function VercelStats() {

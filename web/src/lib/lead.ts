@@ -3,6 +3,8 @@
    - źródło wejścia (pierwsza strona w sesji, UTM, fbclid, gclid, referrer) → trafia do maila ze zgłoszeniem;
    - zdarzenia do analityki (gtag dla Google, fbq dla Pixela Meta), jeśli są na stronie. */
 
+import { pageview } from "@vercel/analytics";
+
 export const PHONE = "+48506815708";
 export const PHONE_L = "506 815 708";
 export const BOOKSY = "https://booksy.com/pl-pl/98864_prive-beauty-hair_salon-kosmetyczny_20383_gdansk";
@@ -68,11 +70,25 @@ const ADS_LABELS: Record<"lead" | "phone" | "booksy", string> = {
   booksy: "qhw0CMG7w74dEKvMoNkD", // „Booksy”
 };
 
+/* Licznik kontaktów w Vercel Analytics (bez cookies, więc liczy też osoby bez zgody): umowna strona /licznik-kontakt-<co>-<skąd>.
+   Wysyłamy tylko rodzaj kontaktu i ogólne źródło; żadnego numeru kliknięcia ani nazwy zabiegu. Raz na otwarcie strony dla danego rodzaju. */
+const counted = new Set<string>();
+function countContact(event: "lead" | "phone" | "booksy") {
+  if (counted.has(event)) return;
+  counted.add(event);
+  const s = readSource(), q = s?.landing ?? "";
+  const from = s?.gclid || /[?&](gclid|gbraid|wbraid|gad_source|gad_campaignid)=/.test(q) ? "google-ads"
+    : s?.fbclid || /facebook\.com|instagram\.com/.test(s?.ref ?? "") ? "meta" : "inne";
+  const path = `/licznik-kontakt-${{ lead: "formularz", phone: "telefon", booksy: "booksy" }[event]}-${from}`;
+  pageview({ route: path, path });
+}
+
 /* zdarzenia dla Google Analytics (generate_lead, contact, book_open) i Pixela Meta (Lead, Contact).
    Nazwy zabiegu nie wysyłamy (może zdradzać coś o zdrowiu). Do Analytics tylko po zgodzie analitycznej, do Google Ads i Pixela tylko po zgodzie marketingowej. */
 type W = Window & { gtag?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void };
 export function track(event: "lead" | "phone" | "booksy" | "book_open") {
   const w = window as W;
+  try { if (event !== "book_open") countContact(event); } catch {}
   let ok: { analytics?: boolean; marketing?: boolean } | null = null;
   try { ok = JSON.parse(localStorage.getItem("pv_consent") || "null"); } catch {}
   try {
