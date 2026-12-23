@@ -6,7 +6,7 @@
    Domyślny stan zgód Google (Consent Mode v2: wszystko „denied”) ustawia skrypt w layout.tsx, zanim cokolwiek się wczyta.
    Wybór zapisujemy w localStorage (pv_consent) na 12 miesięcy. Link „Ustawienia cookies” w stopce otwiera baner ponownie. */
 import { useEffect, useState } from "react";
-import { ADS_ID } from "@/lib/lead";
+import { ADS_ID, readSource } from "@/lib/lead";
 
 type Choice = { analytics: boolean; marketing: boolean; ts: number; v: 1 };
 const KEY = "pv_consent";
@@ -31,8 +31,21 @@ function clear(c: Choice) {
     ["", `;domain=${host}`, `;domain=.${host}`, `;domain=.${root}`].forEach((d) => { document.cookie = `${n}=;path=/;max-age=0${d}`; });
   });
 }
+/* Zgoda wyrażona dopiero na kolejnej podstronie: w adresie nie ma już gclid, więc Google Ads nie wiedziałby, że to wejście z reklamy.
+   Numer kliknięcia z pierwszej strony tej wizyty (pv_src) zapisujemy w tym samym pliku cookie, którego używa Google (_gcl_aw, 90 dni). Tylko po zgodzie marketingowej. */
+function keepAdClick() {
+  if (/[?&]gclid=/.test(location.search)) return; // jest w adresie: zapisze go sam skrypt Google
+  const src = readSource(), id = src?.gclid;
+  if (!src || !id || !/^[\w-]{10,300}$/.test(id)) return;
+  const ts = Math.floor(Date.parse(src.ts) / 1000);
+  const old = Number(document.cookie.match(/(?:^|; )_gcl_aw=GCL\.(\d+)\./)?.[1] ?? 0);
+  if (!ts || old >= ts) return;
+  const root = location.hostname.split(".").slice(-2).join(".");
+  document.cookie = `_gcl_aw=GCL.${ts}.${id};path=/;max-age=${90 * 24 * 3600};SameSite=Lax${location.hostname === "localhost" ? "" : `;domain=.${root}`}`;
+}
 function apply(c: Choice) {
   clear(c);
+  if (c.marketing) keepAdClick();
   const w = window as W;
   w.gtag?.("consent", "update", {
     analytics_storage: c.analytics ? "granted" : "denied",
