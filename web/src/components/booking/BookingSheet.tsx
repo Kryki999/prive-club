@@ -6,7 +6,7 @@
    Telefon: arkusz od dołu, komputer: okno na środku. Przy okazji liczy kliknięcia w telefon i Booksy w całej witrynie. */
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { BOOKSY, OFFER, PHONE, PHONE_L, captureSource, placeOf, salonHours, track, whatOf, type Hours } from "@/lib/lead";
+import { BOOKSY, OFFER, PHONE, PHONE_L, captureSource, countStep, placeOf, salonHours, track, whatOf, type Hours } from "@/lib/lead";
 import { ConsultForm } from "./ConsultForm";
 
 type View = { v: "choose" | "form"; what: string; place: string } | null;
@@ -33,13 +33,16 @@ export function BookingSheet() {
         (document.querySelector('[data-burger][aria-expanded="true"]') as HTMLElement | null)?.click();
         dispatchEvent(new Event("pv:book"));
         track("book_open");
+        countStep("umow-1-otwarcie");
+        if (b.getAttribute("data-book") === "form") countStep("umow-2-wybor-formularz");
         return;
       }
       const a = t.closest("a");
       if (!a) return;
       const href = a.getAttribute("href") || "";
-      if (href.startsWith("tel:")) track("phone");
-      else if (href.includes("booksy.com")) track("booksy");
+      const inPanel = !!t.closest(".bk__opt");
+      if (href.startsWith("tel:")) { if (inPanel) countStep("umow-2-wybor-telefon"); track("phone"); }
+      else if (href.includes("booksy.com")) { if (inPanel) countStep("umow-2-wybor-booksy"); track("booksy"); }
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
@@ -80,7 +83,7 @@ export function BookingSheet() {
           <div className="bk__choose">
             <h2 className="bk__t">Jak chcesz <em>się umówić?</em></h2>
             <div className="bk__opts">
-              <button type="button" className="bk__opt bk__opt--main" onClick={() => setView({ ...view, v: "form" })}>
+              <button type="button" className="bk__opt bk__opt--main" onClick={() => { countStep("umow-2-wybor-formularz"); setView({ ...view, v: "form" }); }}>
                 <span className="bk__ic"><I id="cal" /></span>
                 <span className="bk__ot"><b>{OFFER.title}</b><span>Zostaw numer, oddzwonimy i doradzimy. Bez zobowiązań.</span></span>
                 <span className="bk__tag">Najprościej</span>

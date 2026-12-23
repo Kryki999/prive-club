@@ -3,7 +3,7 @@
    Zabiegu nie wpisuje się ręcznie: bierzemy go ze strony (what) i wysyłamy w tle do maila, bez pokazywania w formularzu.
    Wysyła do /api/lead razem z miejscem na stronie i źródłem wejścia. Po wysłaniu ekran „co dalej”. */
 import { useEffect, useRef, useState } from "react";
-import { BOOKSY, OFFER, PHONE, PHONE_L, readSource, salonHours, topicOf, track, type Hours } from "@/lib/lead";
+import { BOOKSY, OFFER, PHONE, PHONE_L, countStep, readSource, salonHours, topicOf, track, type Hours } from "@/lib/lead";
 
 const WHEN = ["Jak najszybciej", "Rano", "Po południu", "Wieczorem"];
 const Arrow = () => <svg aria-hidden="true"><use href="#i-arrow" /></svg>;
@@ -64,7 +64,7 @@ export function ConsultForm({ what = "", place, inline = false, onDone }: { what
   }
 
   return (
-    <form className={`cf${inline ? " cf--inline" : ""}`} onSubmit={send} noValidate>
+    <form className={`cf${inline ? " cf--inline" : ""}`} onSubmit={send} onInput={() => countStep("umow-3-formularz-zaczety")} noValidate>
       {!inline && (
         <div className="cf__head">
           <h3 className="cf__t">{OFFER.title}</h3>

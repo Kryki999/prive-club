@@ -73,14 +73,24 @@ const ADS_LABELS: Record<"lead" | "phone" | "booksy", string> = {
 /* Licznik kontaktów w Vercel Analytics (bez cookies, więc liczy też osoby bez zgody): umowna strona /licznik-kontakt-<co>-<skąd>.
    Wysyłamy tylko rodzaj kontaktu i ogólne źródło; żadnego numeru kliknięcia ani nazwy zabiegu. Raz na otwarcie strony dla danego rodzaju. */
 const counted = new Set<string>();
-function countContact(event: "lead" | "phone" | "booksy") {
-  if (counted.has(event)) return;
-  counted.add(event);
+function countOnce(name: string) {
+  if (counted.has(name)) return;
+  counted.add(name);
   const s = readSource(), q = s?.landing ?? "";
   const from = s?.gclid || /[?&](gclid|gbraid|wbraid|gad_source|gad_campaignid)=/.test(q) ? "google-ads"
     : s?.fbclid || /facebook\.com|instagram\.com/.test(s?.ref ?? "") ? "meta" : "inne";
-  const path = `/licznik-kontakt-${{ lead: "formularz", phone: "telefon", booksy: "booksy" }[event]}-${from}`;
+  const path = `/licznik-${name}-${from}`;
   pageview({ route: path, path });
+}
+const countContact = (event: "lead" | "phone" | "booksy") => countOnce(`kontakt-${{ lead: "formularz", phone: "telefon", booksy: "booksy" }[event]}`);
+
+/* Droga do kontaktu, te same zasady co wyżej:
+     umow-1-otwarcie          → otwarto panel „Umów się”,
+     umow-2-wybor-<co>        → co wybrano w panelu (telefon, booksy, formularz; przycisk prowadzący od razu do formularza też liczy się jako wybór formularza),
+     umow-3-formularz-zaczety → zaczęto wypełniać formularz (w panelu albo na dole strony).
+   Koniec drogi to kontakt-<co>: liczy każdy telefon, Booksy i wysłany formularz, także kliknięte poza panelem. */
+export function countStep(step: "umow-1-otwarcie" | "umow-2-wybor-telefon" | "umow-2-wybor-booksy" | "umow-2-wybor-formularz" | "umow-3-formularz-zaczety") {
+  try { countOnce(step); } catch {}
 }
 
 /* zdarzenia dla Google Analytics (generate_lead, contact, book_open) i Pixela Meta (Lead, Contact).
